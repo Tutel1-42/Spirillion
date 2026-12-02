@@ -1,0 +1,717 @@
+"use client";
+
+import {
+  type FormEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { motion } from "motion/react";
+import {
+  AlertTriangle,
+  ArrowRight,
+  Calendar,
+  Play,
+  SkipForward,
+  Sparkles,
+  Trophy,
+} from "lucide-react";
+import {
+  CATALOG_PATCH_VERSION,
+  ROUNDS_PER_RUN,
+  type GameMode,
+  type GuessOutcome,
+  type PuzzleSummary,
+  type RevealResponse,
+  type SessionState,
+} from "@spirillion/shared";
+import {
+  ApiClientError,
+  advanceNextRound,
+  fetchReveal,
+  generateIdempotencyKey,
+  startSession,
+  submitGuess,
+  submitTimeout,
+} from "@/lib/api-client";
+import { useLocalStats } from "@/lib/local-stats";
+import { CountdownTimer } from "./CountdownTimer";
+import { RevealPanel } from "./RevealPanel";
+import { RoundProgressTrack } from "./RoundProgressTrack";
+import { CATEGORY_META, RARITY_STYLES } from "./rarity-ui";
+
+interface GameBoardProps {
+  mode: GameMode;
+  initialPuzzle: PuzzleSummary;
+  initialSession?: SessionState | null;
+}
+
+interface FeedbackState {
+  outcome: GuessOutcome | "error";
+  message: string;
+}
+
+export function GameBoard({
+  mode,
+  initialPuzzle,
+  initialSession = null,
+}: GameBoardProps) {
+  const { recordCompletedRun } = useLocalStats();
+
+  const [session, setSession] = useState<SessionState | null>(initialSession);
+  const [reveal, setReveal] = useState<RevealResponse | null>(null);
+  const [loadingReveal, setLoadingReveal] = useState(false);
+
+  const [guessInput, setGuessInput] = useState("");
+  const [feedback, setFeedback] = useState<FeedbackState | null>(null);
+  const [shakeCount, setShakeCount] = useState(0);
+
+  const [isStarting, setIsStarting] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isAdvancing, setIsAdvancing] = useState(false);
+  const [errorBanner, setErrorBanner] = useState<string | null>(null);
+
+  const inputRef = useRef<HTMLInputElement>(null);
+  const pendingGuessKeyRef = useRef<{ input: string; key: string } | null>(null);
+  const pendingTimeoutKeyRef = useRef<{ roundIndex: number; key: string } | null>(
+    null,
+  );
+
+  // Sync if props change (e.g., navigation between packs)
+  useEffect(() => {
+    setSession(initialSession);
+    setReveal(null);
+    setGuessInput("");
+    setFeedback(null);
+    setErrorBanner(null);
+  }, [initialPuzzle.id, initialSession]);
+
+  // Fetch post-game reveal whenever session transitions to completed
+  useEffect(() => {
+    if (!session || session.status !== "completed") {
+      return;
+    }
+
+    let cancelled = false;
+    setLoadingReveal(true);
+    setErrorBanner(null);
+
+    fetchReveal(session.sessionId)
+      .then((data) => {
+        if (cancelled) {
+          return;
+        }
+        setReveal(data);
+        recordCompletedRun({
+          sessionId: data.sessionId,
+          puzzleSlug: data.puzzleSlug,
+          puzzleTitle: data.puzzleTitle,
+          mode: data.mode,
+          totalScore: data.totalScore,
+          completedAt: data.completedAt,
+          scheduledDate: data.scheduledDate,
+        });
+      })
+      .catch((err) => {
+        if (cancelled) {
+          return;
+        }
+        setErrorBanner(
+          err instanceof Error
+            ? err.message
+            : "Failed to load post-game reveal.",
+        );
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoadingReveal(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [session, recordCompletedRun]);
+
+  // Auto-focus guess input when an active round starts
+  useEffect(() => {
+    if (
+      session?.status === "active" &&
+      session.currentRoundStatus === "active"
+    ) {
+      inputRef.current?.focus();
+    }
+  }, [session?.sessionId, session?.currentRoundIndex, session?.currentRoundStatus, session?.status]);
+
+  const handleStartRun = useCallback(async () => {
+    if (isStarting) {
+      return;
+    }
+    setIsStarting(true);
+    setErrorBanner(null);
+    setReveal(null);
+    setFeedback(null);
+    setGuessInput("");
+    pendingGuessKeyRef.current = null;
+    pendingTimeoutKeyRef.current = null;
+
+    try {
+      const started = await startSession({
+        puzzleId: initialPuzzle.id,
+        mode,
+      });
+      setSession(started);
+    } catch (err) {
+      setErrorBanner(
+        err instanceof Error ? err.message : "Could not start Spire run.",
+      );
+    } finally {
+      setIsStarting(false);
+    }
+  }, [initialPuzzle.id, isStarting, mode]);
+
+  const handleGuessSubmit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (
+      !session ||
+      session.status !== "active" ||
+      session.currentRoundStatus !== "active" ||
+      isSubmitting
+    ) {
+      return;
+    }
+
+    const trimmed = guessInput.trim();
+    if (!trimmed) {
+      setFeedback({
+        outcome: "invalid",
+        message: "Type a Slay the Spire 2 card, relic, potion, or enemy name.",
+      });
+      setShakeCount((c) => c + 1);
+      return;
+    }
+
+    const idempotencyKey =
+      pendingGuessKeyRef.current &&
+      pendingGuessKeyRef.current.input === trimmed
+        ? pendingGuessKeyRef.current.key
+        : generateIdempotencyKey();
+    pendingGuessKeyRef.current = { input: trimmed, key: idempotencyKey };
+
+    setIsSubmitting(true);
+    setErrorBanner(null);
+
+    try {
+      const result = await submitGuess(
+        session.sessionId,
+        trimmed,
+        idempotencyKey,
+      );
+      setSession(result.session);
+
+      if (result.outcome === "valid" || result.outcome === "timeout") {
+        pendingGuessKeyRef.current = null;
+        setFeedback(null);
+        setGuessInput("");
+      } else {
+        // Invalid, duplicate, or ambiguous: non-penalizing hint; keep round active
+        pendingGuessKeyRef.current = null;
+        setFeedback({
+          outcome: result.outcome,
+          message: result.message,
+        });
+        if (result.outcome === "invalid") {
+          setShakeCount((c) => c + 1);
+        }
+        inputRef.current?.focus();
+      }
+    } catch (err) {
+      if (err instanceof ApiClientError) {
+        setErrorBanner(err.message);
+      } else {
+        setErrorBanner("Network error submitting guess. Please try again.");
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleTimeoutOrSkip = useCallback(
+    async (skip: boolean) => {
+      if (
+        !session ||
+        session.status !== "active" ||
+        session.currentRoundStatus !== "active" ||
+        isSubmitting
+      ) {
+        return;
+      }
+
+      const key =
+        pendingTimeoutKeyRef.current &&
+        pendingTimeoutKeyRef.current.roundIndex === session.currentRoundIndex
+          ? pendingTimeoutKeyRef.current.key
+          : generateIdempotencyKey();
+      pendingTimeoutKeyRef.current = {
+        roundIndex: session.currentRoundIndex,
+        key,
+      };
+
+      setIsSubmitting(true);
+      setErrorBanner(null);
+      setFeedback(null);
+
+      try {
+        const result = await submitTimeout(session.sessionId, skip, key);
+        pendingTimeoutKeyRef.current = null;
+        setGuessInput("");
+        setSession(result.session);
+      } catch (err) {
+        setErrorBanner(
+          err instanceof Error
+            ? err.message
+            : "Could not resolve round timeout.",
+        );
+      } finally {
+        setIsSubmitting(false);
+      }
+    },
+    [isSubmitting, session],
+  );
+
+  const handleNextRound = useCallback(async () => {
+    if (
+      !session ||
+      session.status !== "active" ||
+      session.currentRoundStatus !== "revealed" ||
+      isAdvancing
+    ) {
+      return;
+    }
+
+    setIsAdvancing(true);
+    setErrorBanner(null);
+    setFeedback(null);
+    setGuessInput("");
+    pendingGuessKeyRef.current = null;
+    pendingTimeoutKeyRef.current = null;
+
+    try {
+      const next = await advanceNextRound(session.sessionId);
+      setSession(next.session);
+    } catch (err) {
+      setErrorBanner(
+        err instanceof Error ? err.message : "Could not advance to next round.",
+      );
+    } finally {
+      setIsAdvancing(false);
+    }
+  }, [isAdvancing, session]);
+
+  // Allow pressing Enter to advance while viewing a revealed round
+  useEffect(() => {
+    if (
+      !session ||
+      session.status !== "active" ||
+      session.currentRoundStatus !== "revealed"
+    ) {
+      return;
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Enter" && !event.repeat) {
+        event.preventDefault();
+        void handleNextRound();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [handleNextRound, session]);
+
+  const latestRevealedRound = useMemo(() => {
+    if (!session || session.rounds.length === 0) {
+      return null;
+    }
+    return (
+      session.rounds.find((r) => r.roundIndex === session.currentRoundIndex) ??
+      session.rounds[session.rounds.length - 1] ??
+      null
+    );
+  }, [session]);
+
+  // 1. Completed state -> Final Reveal
+  if (session?.status === "completed") {
+    if (loadingReveal && !reveal) {
+      return (
+        <div className="spire-panel rounded-2xl p-8 text-center space-y-3">
+          <div className="inline-block h-8 w-8 rounded-full border-2 border-[#d4af37] border-t-transparent animate-spin" />
+          <p className="text-sm text-slate-300">
+            Calculating Spire percentiles and deep-cut stats...
+          </p>
+        </div>
+      );
+    }
+
+    if (reveal) {
+      return (
+        <RevealPanel
+          reveal={reveal}
+          onPlayAgain={mode === "archive" ? handleStartRun : undefined}
+          isStartingNewRun={isStarting}
+        />
+      );
+    }
+
+    return (
+      <div className="spire-panel rounded-2xl p-6 text-center space-y-4">
+        <p className="text-red-300 text-sm">
+          {errorBanner ?? "Unable to load reveal summary."}
+        </p>
+        <button
+          type="button"
+          onClick={() => setSession({ ...session })}
+          className="rounded-lg bg-[#d4af37] px-4 py-2 text-sm font-semibold text-[#090c12] cursor-pointer"
+        >
+          Retry Reveal
+        </button>
+      </div>
+    );
+  }
+
+  // 2. Briefing state (before starting run)
+  if (!session) {
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25 }}
+        className="space-y-6"
+      >
+        <section className="spire-panel rounded-2xl p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 px-3 py-1 text-xs font-semibold text-[#d4af37]">
+                <Calendar className="w-3.5 h-3.5" />
+                <span>
+                  {mode === "daily" ? "Daily Spire Challenge" : "Archive Practice Pack"}
+                </span>
+              </span>
+              <span className="inline-flex items-center rounded-full border border-purple-400/35 bg-purple-500/10 px-2.5 py-1 text-xs font-medium text-purple-200">
+                Beta {initialPuzzle.patchVersion || CATALOG_PATCH_VERSION}
+              </span>
+            </div>
+
+            {initialPuzzle.scheduledDate && (
+              <span className="font-mono-tabular text-xs text-slate-400">
+                {initialPuzzle.scheduledDate}
+              </span>
+            )}
+          </div>
+
+          <h1 className="font-display text-2xl sm:text-4xl font-bold text-[#f3ede0] tracking-wide">
+            {initialPuzzle.title}
+          </h1>
+          <p className="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl">
+            {initialPuzzle.description}
+          </p>
+
+          {errorBanner && (
+            <div className="mt-4 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+              {errorBanner}
+            </div>
+          )}
+
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              data-testid="start-run-btn"
+              disabled={isStarting}
+              onClick={handleStartRun}
+              className="inline-flex items-center gap-2.5 rounded-xl bg-[#d4af37] px-6 py-3 text-sm sm:text-base font-bold text-[#090c12] hover:bg-[#e1be4f] disabled:opacity-60 transition-all cursor-pointer spire-gold-glow"
+            >
+              <Play className="w-4 h-4 fill-current" />
+              <span>
+                {isStarting ? "Entering the Spire..." : "Start 7-Round Run"}
+              </span>
+            </button>
+            <span className="text-xs sm:text-sm text-slate-400">
+              30 seconds per round • Rarer picks earn up to 1,500 pts
+            </span>
+          </div>
+        </section>
+
+        <section className="spire-panel-subtle rounded-2xl p-5 sm:p-6">
+          <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-300 mb-3.5">
+            7-Round Preview
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {initialPuzzle.prompts.map((prompt) => {
+              const cat = CATEGORY_META[prompt.categoryHint];
+              const Icon = cat.Icon;
+              return (
+                <div
+                  key={prompt.promptId + prompt.roundIndex}
+                  className="rounded-xl border border-slate-800/80 bg-[#0b1019]/85 p-3 flex items-start gap-3"
+                >
+                  <div className="h-8 w-8 rounded-lg bg-[#161e2e] border border-[#c8a252]/25 flex items-center justify-center text-[#d4af37] shrink-0">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-mono-tabular text-slate-400">
+                      Round {prompt.roundIndex + 1} • {cat.label}
+                    </div>
+                    <div className="text-sm font-medium text-[#f3ede0] truncate">
+                      {prompt.title}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      </motion.div>
+    );
+  }
+
+  // 3. Active / Round Revealed state
+  const currentPrompt = session.currentRoundPrompt;
+  const catMeta = CATEGORY_META[currentPrompt.categoryHint];
+  const CategoryIcon = catMeta.Icon;
+  const isRevealed = session.currentRoundStatus === "revealed";
+  const isFinalRound = session.currentRoundIndex >= ROUNDS_PER_RUN - 1;
+
+  return (
+    <div className="space-y-5">
+      {/* Progress Track & Score / Timer Header */}
+      <div className="spire-panel-subtle rounded-2xl p-4 sm:p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="rounded-xl border border-[#d4af37]/30 bg-[#0b1019] px-3 py-1.5 flex items-center gap-2">
+              <Trophy className="w-4 h-4 text-[#d4af37]" />
+              <span className="text-xs text-slate-400">Score</span>
+              <span
+                data-testid="live-total-score"
+                className="font-mono-tabular text-base font-bold text-[#f3ede0]"
+              >
+                {session.totalScore.toLocaleString()}
+              </span>
+            </div>
+            <span className="hidden sm:inline text-xs text-slate-400 truncate max-w-[220px]">
+              {session.puzzleTitle}
+            </span>
+          </div>
+
+          <CountdownTimer
+            expiresAt={session.currentRoundExpiresAt}
+            serverNow={session.serverNow}
+            isActive={session.currentRoundStatus === "active"}
+            roundKey={`${session.sessionId}-${session.currentRoundIndex}`}
+            onExpire={() => void handleTimeoutOrSkip(false)}
+          />
+        </div>
+
+        <RoundProgressTrack
+          prompts={session.prompts}
+          rounds={session.rounds}
+          currentRoundIndex={session.currentRoundIndex}
+          isRunCompleted={false}
+        />
+      </div>
+
+      {errorBanner && (
+        <div className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+          {errorBanner}
+        </div>
+      )}
+
+      {/* Main Prompt Card */}
+      <motion.section
+        key={`round-card-${session.currentRoundIndex}`}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}
+        className="spire-panel rounded-2xl p-6 sm:p-8"
+      >
+        <div className="flex items-center justify-between gap-2 mb-4">
+          <span
+            data-testid="round-indicator"
+            className="inline-flex items-center gap-2 rounded-full border border-[#d4af37]/35 bg-[#d4af37]/10 px-3 py-1 text-xs font-semibold text-[#d4af37]"
+          >
+            <CategoryIcon className="w-3.5 h-3.5" />
+            <span>
+              Round {session.currentRoundIndex + 1} / {ROUNDS_PER_RUN}
+            </span>
+            <span className="text-[#c8a252]/70">•</span>
+            <span>{catMeta.label}</span>
+          </span>
+        </div>
+
+        <h1
+          data-testid="prompt-title"
+          className="font-display text-2xl sm:text-3xl font-bold text-[#f3ede0]"
+        >
+          {currentPrompt.title}
+        </h1>
+        <p className="mt-1.5 text-sm sm:text-base text-slate-300">
+          {currentPrompt.subtitle}
+        </p>
+
+        {!isRevealed ? (
+          <form onSubmit={handleGuessSubmit} className="mt-6 space-y-4">
+            <div
+              key={shakeCount}
+              className={shakeCount > 0 ? "animate-shake" : ""}
+            >
+              <label htmlFor="spire-guess-input" className="sr-only">
+                Your Slay the Spire 2 guess
+              </label>
+              <input
+                ref={inputRef}
+                id="spire-guess-input"
+                data-testid="guess-input"
+                type="text"
+                autoComplete="off"
+                autoCorrect="off"
+                spellCheck={false}
+                placeholder="Type an exact or close Slay the Spire 2 name..."
+                value={guessInput}
+                onChange={(e) => setGuessInput(e.target.value)}
+                disabled={isSubmitting}
+                className="w-full rounded-xl border border-[#c8a252]/35 bg-[#090c12]/90 px-4 py-3.5 text-base text-[#f3ede0] placeholder:text-slate-500 focus:border-[#d4af37] focus:outline-none focus:ring-2 focus:ring-[#d4af37]/25 transition-all"
+              />
+            </div>
+
+            {feedback && (
+              <div
+                data-testid="guess-feedback"
+                role="status"
+                className={`rounded-xl border px-4 py-2.5 text-sm flex items-center gap-2.5 ${
+                  feedback.outcome === "duplicate" ||
+                  feedback.outcome === "ambiguous"
+                    ? "border-amber-500/45 bg-amber-500/10 text-amber-200"
+                    : "border-rose-500/45 bg-rose-500/10 text-rose-200"
+                }`}
+              >
+                <AlertTriangle className="w-4 h-4 shrink-0" />
+                <span>{feedback.message}</span>
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <button
+                type="submit"
+                data-testid="submit-guess-btn"
+                disabled={isSubmitting}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#d4af37] px-6 py-3 text-sm font-bold text-[#090c12] hover:bg-[#e1be4f] disabled:opacity-60 transition-colors cursor-pointer spire-gold-glow"
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>{isSubmitting ? "Checking..." : "Submit"}</span>
+              </button>
+
+              <button
+                type="button"
+                data-testid="skip-round-btn"
+                disabled={isSubmitting}
+                onClick={() => void handleTimeoutOrSkip(true)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#111723] px-4 py-3 text-sm font-medium text-slate-300 hover:border-red-500/50 hover:text-red-300 disabled:opacity-60 transition-colors cursor-pointer"
+              >
+                <SkipForward className="w-4 h-4" />
+                <span>Skip (0 pts)</span>
+              </button>
+            </div>
+          </form>
+        ) : (
+          latestRevealedRound && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.2 }}
+              data-testid="round-revealed-panel"
+              className={`mt-6 rounded-2xl border bg-[#0b1019]/95 p-5 sm:p-6 space-y-4 ${
+                RARITY_STYLES[latestRevealedRound.rarityTier].borderClass
+              }`}
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span className="text-xs uppercase tracking-wider text-slate-400">
+                    {latestRevealedRound.status === "locked"
+                      ? "Locked Answer"
+                      : "Round Missed"}
+                  </span>
+                  <h2
+                    data-testid="revealed-entity-name"
+                    className="font-display text-2xl font-bold text-[#f3ede0] mt-0.5"
+                  >
+                    {latestRevealedRound.entityName ?? "Missed (0 pts)"}
+                  </h2>
+                </div>
+
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <span
+                    data-testid="revealed-rarity-badge"
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${
+                      RARITY_STYLES[latestRevealedRound.rarityTier].badgeClass
+                    }`}
+                  >
+                    <span>
+                      {RARITY_STYLES[latestRevealedRound.rarityTier].emoji}
+                    </span>
+                    <span>
+                      {RARITY_STYLES[latestRevealedRound.rarityTier].label}
+                    </span>
+                  </span>
+                  <span
+                    data-testid="revealed-points"
+                    className="font-mono-tabular text-xl font-extrabold text-[#d4af37]"
+                  >
+                    +{latestRevealedRound.pointsAwarded.toLocaleString()} pts
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-4">
+                <div className="text-xs sm:text-sm text-slate-400">
+                  {latestRevealedRound.effectiveRate !== null ? (
+                    <span>
+                      Effective pick rate:{" "}
+                      <strong className="font-mono-tabular text-slate-200">
+                        {(latestRevealedRound.effectiveRate * 100).toFixed(1)}%
+                      </strong>
+                      {latestRevealedRound.matchType === "fuzzy" && (
+                        <span className="ml-2 text-[#d4af37]">
+                          (Fuzzy match)
+                        </span>
+                      )}
+                    </span>
+                  ) : (
+                    <span>No points awarded for this round.</span>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  data-testid="next-round-btn"
+                  disabled={isAdvancing}
+                  onClick={() => void handleNextRound()}
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#d4af37] px-5 py-2.5 text-sm font-bold text-[#090c12] hover:bg-[#e1be4f] disabled:opacity-60 transition-colors cursor-pointer spire-gold-glow"
+                >
+                  <span>
+                    {isAdvancing
+                      ? "Loading..."
+                      : isFinalRound
+                        ? "View Final Reveal"
+                        : "Next Round"}
+                  </span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </motion.div>
+          )
+        )}
+      </motion.section>
+    </div>
+  );
+}

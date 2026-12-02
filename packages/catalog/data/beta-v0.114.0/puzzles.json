@@ -1,0 +1,128 @@
+[
+  {
+    "id": "daily-spire-standard-1",
+    "slug": "daily-spire-standard-1",
+    "title": "Ascension Roll Call",
+    "description": "A balanced 7-round Spire tour mixing classic class cards, relics, potions, and Act 1 threats.",
+    "mode": "daily",
+    "branch": "beta",
+    "patchVersion": "v0.114.0",
+    "roundPromptIds": [
+      "prompt-ironclad-card",
+      "prompt-relic-any",
+      "prompt-silent-card",
+      "prompt-potion",
+      "prompt-defect-card",
+      "prompt-act1-enemy",
+      "prompt-boss"
+    ]
+  },
+  {
+    "id": "daily-beta-spotlight-2",
+    "slug": "daily-beta-spotlight-2",
+    "title": "Beta v0.114.0 Spotlight",
+    "description": "Tests your knowledge of The Fool, Necrobinder, Regent, Ancients, and deep Spire encounters.",
+    "mode": "daily",
+    "branch": "beta",
+    "patchVersion": "v0.114.0",
+    "roundPromptIds": [
+      "prompt-fool-card",
+      "prompt-new-class-card",
+      "prompt-exhaust-card",
+      "prompt-relic-ancient-or-boss",
+      "prompt-act2-enemy",
+      "prompt-power-card",
+      "prompt-elite"
+    ]
+  },
+  {
+    "id": "daily-endgame-gauntlet-3",
+    "slug": "daily-endgame-gauntlet-3",
+    "title": "Heart & Glory Gauntlet",
+    "description": "High-stakes mechanics and late-act monsters for seasoned Spire climbers.",
+    "mode": "daily",
+    "branch": "beta",
+    "patchVersion": "v0.114.0",
+    "roundPromptIds": [
+      "prompt-poison-or-orb-card",
+      "prompt-block-card",
+      "prompt-shiv-or-discard-card",
+      "prompt-relic-ancient-or-boss",
+      "prompt-act3-enemy",
+      "prompt-potion",
+      "prompt-boss"
+    ]
+  },
+  {
+    "id": "archive-foundations",
+    "slug": "archive-foundations",
+    "title": "Spire Foundations",
+    "description": "Practice run spanning core card types, starter classes, relics, and potions.",
+    "mode": "archive",
+    "branch": "beta",
+    "patchVersion": "v0.114.0",
+    "roundPromptIds": [
+      "prompt-attack-card",
+      "prompt-skill-card",
+      "prompt-power-card",
+      "prompt-relic-any",
+      "prompt-potion",
+      "prompt-ironclad-card",
+      "prompt-silent-card"
+    ]
+  },
+  {
+    "id": "archive-fool-and-friends",
+    "slug": "archive-fool-and-friends",
+    "title": "The Fool & New Horizons",
+    "description": "Focused practice on StS 2 Beta v0.114.0 additions and newly introduced Spire acts.",
+    "mode": "archive",
+    "branch": "beta",
+    "patchVersion": "v0.114.0",
+    "roundPromptIds": [
+      "prompt-fool-card",
+      "prompt-new-class-card",
+      "prompt-act1-enemy",
+      "prompt-act2-enemy",
+      "prompt-act3-enemy",
+      "prompt-elite",
+      "prompt-boss"
+    ]
+  },
+  {
+    "id": "archive-archetype-mastery",
+    "slug": "archive-archetype-mastery",
+    "title": "Archetype Mastery",
+    "description": "Deep-dive into Exhaust, Block, Poison, Orbs, Shivs, and Relic synergies.",
+    "mode": "archive",
+    "branch": "beta",
+    "patchVersion": "v0.114.0",
+    "roundPromptIds": [
+      "prompt-exhaust-card",
+      "prompt-block-card",
+      "prompt-poison-or-orb-card",
+      "prompt-shiv-or-discard-card",
+      "prompt-power-card",
+      "prompt-relic-ancient-or-boss",
+      "prompt-defect-card"
+    ]
+  },
+  {
+    "id": "archive-boss-rush",
+    "slug": "archive-boss-rush",
+    "title": "Act-by-Act Bestiary",
+    "description": "Navigate Overgrowth, Underdocks, Hive, and Glory monsters alongside crucial survival tools.",
+    "mode": "archive",
+    "branch": "beta",
+    "patchVersion": "v0.114.0",
+    "roundPromptIds": [
+      "prompt-act1-enemy",
+      "prompt-act2-enemy",
+      "prompt-act3-enemy",
+      "prompt-elite",
+      "prompt-boss",
+      "prompt-potion",
+      "prompt-relic-any"
+    ]
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "name": "@spirillion/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run src/__tests__/in-memory-concurrency.test.ts",
+    "test:integration": "vitest run src/__tests__/postgres-redis.integration.test.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/migrate.ts",
+    "db:seed": "tsx src/seed.ts"
+  },
+  "dependencies": {
+    "@spirillion/catalog": "*",
+    "@spirillion/engine": "*",
+    "@spirillion/shared": "*",
+    "drizzle-orm": "^0.39.3",
+    "ioredis": "^5.5.0",
+    "postgres": "^3.4.5"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.30.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

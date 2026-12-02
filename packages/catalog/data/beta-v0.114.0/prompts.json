@@ -1,0 +1,198 @@
+[
+  {
+    "id": "prompt-ironclad-card",
+    "title": "Name an Ironclad Card",
+    "subtitle": "Any card belonging to the Ironclad pool",
+    "categoryHint": "card",
+    "filter": {
+      "categories": ["card"],
+      "characters": ["ironclad"]
+    }
+  },
+  {
+    "id": "prompt-silent-card",
+    "title": "Name a Silent Card",
+    "subtitle": "Any card belonging to the Silent pool",
+    "categoryHint": "card",
+    "filter": {
+      "categories": ["card"],
+      "characters": ["silent"]
+    }
+  },
+  {
+    "id": "prompt-defect-card",
+    "title": "Name a Defect Card",
+    "subtitle": "Any card belonging to the Defect pool",
+    "categoryHint": "card",
+    "filter": {
+      "categories": ["card"],
+      "characters": ["defect"]
+    }
+  },
+  {
+    "id": "prompt-fool-card",
+    "title": "Name a Fool Card",
+    "subtitle": "Beta v0.114.0 cards for The Fool",
+    "categoryHint": "card",
+    "filter": {
+      "categories": ["card"],
+      "characters": ["fool"]
+    }
+  },
+  {
+    "id": "prompt-new-class-card",
+    "title": "Name a Necrobinder, Regent, or Fool Card",
+    "subtitle": "Cards from the new Slay the Spire 2 classes",
+    "categoryHint": "card",
+    "filter": {
+      "categories": ["card"],
+      "characters": ["necrobinder", "regent", "fool"]
+    }
+  },
+  {
+    "id": "prompt-exhaust-card",
+    "title": "Name a Card with Exhaust",
+    "subtitle": "Any card that exhausts or is built around Exhaust",
+    "categoryHint": "card",
+    "filter": {
+      "categories": ["card"],
+      "tagsAny": ["exhaust"]
+    }
+  },
+  {
+    "id": "prompt-power-card",
+    "title": "Name a Power Card",
+    "subtitle": "Any Power card from any playable class",
+    "categoryHint": "card",
+    "filter": {
+      "categories": ["card"],
+      "tagsAny": ["power"]
+    }
+  },
+  {
+    "id": "prompt-attack-card",
+    "title": "Name an Attack Card",
+    "subtitle": "Any Attack card from any playable class",
+    "categoryHint": "card",
+    "filter": {
+      "categories": ["card"],
+      "tagsAny": ["attack"]
+    }
+  },
+  {
+    "id": "prompt-skill-card",
+    "title": "Name a Skill Card",
+    "subtitle": "Any Skill card from any playable class",
+    "categoryHint": "card",
+    "filter": {
+      "categories": ["card"],
+      "tagsAny": ["skill"]
+    }
+  },
+  {
+    "id": "prompt-block-card",
+    "title": "Name a Card that Gains Block",
+    "subtitle": "Attacks, Skills, or Powers that grant or scale Block",
+    "categoryHint": "card",
+    "filter": {
+      "categories": ["card"],
+      "tagsAny": ["block"]
+    }
+  },
+  {
+    "id": "prompt-relic-any",
+    "title": "Name a Relic",
+    "subtitle": "Any Starter, Common, Uncommon, Rare, Boss, or Ancient relic",
+    "categoryHint": "relic",
+    "filter": {
+      "categories": ["relic"]
+    }
+  },
+  {
+    "id": "prompt-relic-ancient-or-boss",
+    "title": "Name a Boss or Ancient Relic",
+    "subtitle": "Relics granted by Boss chests or the Ancients",
+    "categoryHint": "relic",
+    "filter": {
+      "categories": ["relic"],
+      "rarities": ["boss", "ancient"]
+    }
+  },
+  {
+    "id": "prompt-potion",
+    "title": "Name a Potion",
+    "subtitle": "Any brewable or lootable combat potion",
+    "categoryHint": "potion",
+    "filter": {
+      "categories": ["potion"]
+    }
+  },
+  {
+    "id": "prompt-boss",
+    "title": "Name a Slay the Spire 2 Boss",
+    "subtitle": "Act bosses across Overgrowth, Underdocks, Hive, and Glory",
+    "categoryHint": "boss",
+    "filter": {
+      "categories": ["boss"]
+    }
+  },
+  {
+    "id": "prompt-elite",
+    "title": "Name a Slay the Spire 2 Elite",
+    "subtitle": "Elite encounters across all Slay the Spire 2 acts",
+    "categoryHint": "elite",
+    "filter": {
+      "categories": ["elite"]
+    }
+  },
+  {
+    "id": "prompt-act1-enemy",
+    "title": "Name an Act 1 Enemy, Elite, or Boss",
+    "subtitle": "Encounters found in Overgrowth or Underdocks",
+    "categoryHint": "mixed",
+    "filter": {
+      "categories": ["enemy", "elite", "boss"],
+      "acts": ["act1_overgrowth", "act1_underdocks"]
+    }
+  },
+  {
+    "id": "prompt-act2-enemy",
+    "title": "Name an Act 2 Hive Enemy, Elite, or Boss",
+    "subtitle": "Encounters lurking inside The Hive",
+    "categoryHint": "mixed",
+    "filter": {
+      "categories": ["enemy", "elite", "boss"],
+      "acts": ["act2_hive"]
+    }
+  },
+  {
+    "id": "prompt-act3-enemy",
+    "title": "Name an Act 3 Glory Enemy, Elite, or Boss",
+    "subtitle": "Encounters guarding The Glory",
+    "categoryHint": "mixed",
+    "filter": {
+      "categories": ["enemy", "elite", "boss"],
+      "acts": ["act3_glory"]
+    }
+  },
+  {
+    "id": "prompt-poison-or-orb-card",
+    "title": "Name a Poison or Orb Card",
+    "subtitle": "Cards tied to Poison stacks or channeling/evoking Orbs",
+    "categoryHint": "card",
+    "filter": {
+      "categories": ["card"],
+      "tagsAny": ["poison", "orb"]
+    }
+  },
+  {
+    "id": "prompt-shiv-or-discard-card",
+    "title": "Name a Shiv or Discard Card",
+    "subtitle": "Cards that generate Shivs or trigger Discard synergies",
+    "categoryHint": "card",
+    "filter": {
+      "categories": ["card"],
+      "tagsAny": ["shiv", "discard"]
+    }
+  }
+]

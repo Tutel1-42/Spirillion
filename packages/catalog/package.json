@@ -1,0 +1,26 @@
+{
+  "name": "@spirillion/catalog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "catalog:validate": "tsx src/cli-validate.ts",
+    "catalog:import": "tsx src/cli-import.ts",
+    "catalog:sync": "tsx src/cli-sync-codex.ts"
+  },
+  "dependencies": {
+    "@spirillion/engine": "*",
+    "@spirillion/shared": "*",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}
