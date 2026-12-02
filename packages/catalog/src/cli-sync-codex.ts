@@ -1,10 +1,22 @@
 import { writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { normalizeInput } from "@spirillion/engine";
 import { CATALOG_PATCH_VERSION, type CharacterId } from "@spirillion/shared";
 import { loadCatalogFromDir } from "./compiler.js";
 import { type CatalogEntity, CatalogEntitySchema } from "./schema.js";
 import { validateCatalog } from "./validator.js";
+
+interface CodexVersionEntry {
+  version: string;
+  is_latest?: boolean;
+  is_beta?: boolean;
+}
+
+const LEGACY_SKIP_MONSTER_IDS = new Set<string>(["DOOR"]);
+const EXTRA_ALIASES_BY_ENTITY_ID: Record<string, string[]> = {
+  "boss-doormaker": ["Door Maker", "Door"],
+};
 
 interface CodexCard {
   id: string;
@@ -284,13 +296,75 @@ async function main(): Promise<void> {
     fetchJson<CodexMonster[]>(`${baseUrl}/monsters?lang=eng&version=${encodeURIComponent(version)}`),
   ]);
 
-  const entities: CatalogEntity[] = [
+  const currentEntities: CatalogEntity[] = [
     ...cards.map(transformCard),
     ...relics.map(transformRelic),
     ...potions.map(transformPotion),
     ...monsters.map(transformMonster).filter((e): e is CatalogEntity => e !== null),
   ];
 
+  const seenIds = new Set<string>(currentEntities.map((e) => e.id));
+  const seenCategoryNames = new Set<string>(
+    currentEntities.map((e) => `${e.category}:${normalizeInput(e.name, { stripArticles: false })}`),
+  );
+
+  const legacyEntities: CatalogEntity[] = [];
+  try {
+    const versionList = await fetchJson<CodexVersionEntry[]>(`${baseUrl}/versions`);
+    const targetIdx = versionList.findIndex((entry) => entry.version === version);
+    const historicalVersions =
+      targetIdx >= 0
+        ? versionList.slice(targetIdx + 1)
+        : versionList.filter((entry) => entry.version !== version);
+
+    let newerVersion = version;
+    for (const hist of historicalVersions) {
+      const [hCards, hRelics, hPotions, hMonsters] = await Promise.all([
+        fetchJson<CodexCard[]>(`${baseUrl}/cards?lang=eng&version=${encodeURIComponent(hist.version)}`).catch(() => []),
+        fetchJson<CodexRelic[]>(`${baseUrl}/relics?lang=eng&version=${encodeURIComponent(hist.version)}`).catch(() => []),
+        fetchJson<CodexPotion[]>(`${baseUrl}/potions?lang=eng&version=${encodeURIComponent(hist.version)}`).catch(() => []),
+        fetchJson<CodexMonster[]>(`${baseUrl}/monsters?lang=eng&version=${encodeURIComponent(hist.version)}`).catch(() => []),
+      ]);
+
+      const candidates: CatalogEntity[] = [
+        ...hCards.map(transformCard),
+        ...hRelics.map(transformRelic),
+        ...hPotions.map(transformPotion),
+        ...hMonsters
+          .filter((m) => !LEGACY_SKIP_MONSTER_IDS.has(m.id.toUpperCase()))
+          .map(transformMonster)
+          .filter((e): e is CatalogEntity => e !== null),
+      ];
+
+      for (const candidate of candidates) {
+        const normKey = `${candidate.category}:${normalizeInput(candidate.name, { stripArticles: false })}`;
+        if (seenIds.has(candidate.id) || seenCategoryNames.has(normKey)) {
+          continue;
+        }
+        seenIds.add(candidate.id);
+        seenCategoryNames.add(normKey);
+
+        const extraAliases = EXTRA_ALIASES_BY_ENTITY_ID[candidate.id] ?? [];
+        const mergedAliases = Array.from(new Set([...candidate.aliases, ...extraAliases]));
+        const mergedTags = Array.from(new Set([...candidate.tags, "legacy"]));
+
+        legacyEntities.push({
+          ...candidate,
+          tags: mergedTags,
+          aliases: mergedAliases,
+          prior: Math.min(candidate.prior, 0.04),
+          legacy: true,
+          removedInPatch: newerVersion,
+        });
+      }
+
+      newerVersion = hist.version;
+    }
+  } catch (err) {
+    console.warn("Warning: could not fetch historical Spire Codex versions for legacy entities:", err);
+  }
+
+  const entities: CatalogEntity[] = [...currentEntities, ...legacyEntities];
   entities.sort((a, b) => a.id.localeCompare(b.id));
   const validatedEntities = entities.map((e) => CatalogEntitySchema.parse(e));
 
@@ -300,7 +374,7 @@ async function main(): Promise<void> {
 
   writeFileSync(outPath, `${JSON.stringify(validatedEntities, null, 2)}\n`, "utf8");
   console.log(
-    `Wrote ${validatedEntities.length} entities (${cards.length} cards, ${relics.length} relics, ${potions.length} potions, ${entities.length - cards.length - relics.length - potions.length} monsters) to ${outPath}`,
+    `Wrote ${validatedEntities.length} entities (${cards.length} cards, ${relics.length} relics, ${potions.length} potions, ${currentEntities.length - cards.length - relics.length - potions.length} monsters, ${legacyEntities.length} legacy) to ${outPath}`,
   );
 
   const snapshot = loadCatalogFromDir(dataDir, {

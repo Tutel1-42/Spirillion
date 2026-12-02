@@ -1,9 +1,10 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import type { CatalogSnapshot } from "@spirillion/catalog";
 import {
   DuplicateDailySessionError,
   type StorageBundle,
   type StoredPuzzleRecord,
+  type StoredRunFeedbackRecord,
   type StoredSessionRecord,
 } from "@spirillion/db";
 import {
@@ -21,11 +22,14 @@ import {
   API_ERROR_CODES,
   CATALOG_BRANCH,
   CATALOG_PATCH_VERSION,
+  FeedbackStatusSchema,
   MAX_TOTAL_SCORE,
   ROUNDS_PER_RUN,
   StartSessionRequestSchema,
+  SubmitFeedbackRequestSchema,
   GuessRequestSchema,
   TimeoutRequestSchema,
+  type AdminFeedbackListResponse,
   type ApiError,
   type ApiErrorCode,
   type ArchiveListResponse,
@@ -36,9 +40,13 @@ import {
   type PromptSummary,
   type PuzzleSummary,
   type RevealExampleEntity,
+  type RevealRarityTier,
   type RevealResponse,
   type RevealRoundBreakdown,
+  type RevealTierBucket,
+  type RunFeedbackSummary,
   type SessionState,
+  type SubmitFeedbackResponse,
 } from "@spirillion/shared";
 import { Hono, type Context } from "hono";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
@@ -62,6 +70,7 @@ export interface CreateSpirillionAppDeps {
   compiledRoundsCache?: Map<string, CompiledRoundData>;
   now?: () => number;
   rateLimitMax?: number;
+  adminKey?: string;
 }
 
 type AppVariables = {
@@ -93,6 +102,27 @@ function buildErrorPayload(
   return {
     error: details !== undefined ? { code, message, details } : { code, message },
   };
+}
+
+function toRunFeedbackSummary(
+  record: StoredRunFeedbackRecord,
+): RunFeedbackSummary {
+  return {
+    id: record.id,
+    sessionId: record.sessionId,
+    puzzleId: record.puzzleId,
+    rating: record.rating,
+    suggestionText: record.suggestionText,
+    status: record.status,
+    createdAt: record.createdAt.toISOString(),
+    updatedAt: record.updatedAt.toISOString(),
+  };
+}
+
+function constantTimeSecretEqual(expected: string, provided: string): boolean {
+  const expectedDigest = createHash("sha256").update(expected).digest();
+  const providedDigest = createHash("sha256").update(provided).digest();
+  return timingSafeEqual(expectedDigest, providedDigest);
 }
 
 function hashStringSeed(input: string): number {
@@ -536,6 +566,7 @@ export function createSpirillionApp(
     const responsePayload: GuessResponse = {
       outcome: evalResult.outcome,
       message: evalResult.message,
+      suggestedAnswer: evalResult.suggestedAnswer ?? null,
       roundResult: evalResult.roundResult,
       session: evalResult.state,
     };
@@ -813,6 +844,7 @@ export function createSpirillionApp(
             rarityTier: scored.rarityTier,
             effectiveRate: scored.effectiveRate,
             points: scored.points,
+            ...(entity.legacy ? { legacy: true } : {}),
           };
         },
       );
@@ -826,8 +858,18 @@ export function createSpirillionApp(
         })
         .slice(0, 3);
 
-      const missedAncient = scoredEntities
-        .filter((entity) => entity.entityId !== playerResult.entityId)
+      const nonLegacyCandidates = scoredEntities.filter(
+        (entity) =>
+          entity.entityId !== playerResult.entityId &&
+          !compiledRound.entitiesById.get(entity.entityId)?.legacy,
+      );
+      const missedPool =
+        nonLegacyCandidates.length > 0
+          ? nonLegacyCandidates
+          : scoredEntities.filter(
+              (entity) => entity.entityId !== playerResult.entityId,
+            );
+      const missedAncient = missedPool
         .sort((a, b) => {
           if (a.effectiveRate !== b.effectiveRate) {
             return a.effectiveRate - b.effectiveRate;
@@ -835,6 +877,55 @@ export function createSpirillionApp(
           return a.name.localeCompare(b.name);
         })
         .slice(0, 4);
+
+      const allAnswers: RevealExampleEntity[] = [...scoredEntities].sort(
+        (a, b) => {
+          if (a.effectiveRate !== b.effectiveRate) {
+            return a.effectiveRate - b.effectiveRate;
+          }
+          return a.name.localeCompare(b.name);
+        },
+      );
+
+      const tierOrder: readonly RevealRarityTier[] = [
+        "common",
+        "uncommon",
+        "rare",
+        "ancient",
+      ];
+      const rarityBreakdown: RevealTierBucket[] = tierOrder.map((tier) => {
+        const matching = allAnswers.filter(
+          (entity) => entity.rarityTier === tier,
+        );
+        const ascending = tier === "rare" || tier === "ancient";
+        matching.sort((a, b) => {
+          if (a.effectiveRate !== b.effectiveRate) {
+            return ascending
+              ? a.effectiveRate - b.effectiveRate
+              : b.effectiveRate - a.effectiveRate;
+          }
+          return a.name.localeCompare(b.name);
+        });
+
+        const examples = matching.slice(0, 4);
+        if (playerResult.entityId) {
+          const playerInTier = matching.find(
+            (entity) => entity.entityId === playerResult.entityId,
+          );
+          if (
+            playerInTier &&
+            !examples.some((entity) => entity.entityId === playerInTier.entityId)
+          ) {
+            examples[examples.length - 1] = playerInTier;
+          }
+        }
+
+        return {
+          tier,
+          totalCount: matching.length,
+          examples,
+        };
+      });
 
       roundsBreakdown.push({
         roundIndex,
@@ -845,6 +936,8 @@ export function createSpirillionApp(
         totalValidCount: Math.max(1, compiledRound.answers.length),
         topCommon,
         missedAncient,
+        rarityBreakdown,
+        allAnswers,
       });
     }
 
@@ -884,6 +977,11 @@ export function createSpirillionApp(
       })),
     });
 
+    const [existingFeedbackRecord, puzzleRating] = await Promise.all([
+      runtime.storage.feedbackRepo.getFeedbackBySessionId(session.id),
+      runtime.storage.feedbackRepo.getPuzzleRatingStats(puzzle.id),
+    ]);
+
     const payload: RevealResponse = {
       sessionId: session.id,
       puzzleId: puzzle.id,
@@ -903,6 +1001,102 @@ export function createSpirillionApp(
       rounds: roundsBreakdown,
       shareText,
       completedAt: (session.completedAt ?? new Date(nowMs)).toISOString(),
+      existingFeedback: existingFeedbackRecord
+        ? toRunFeedbackSummary(existingFeedbackRecord)
+        : null,
+      puzzleRating,
+    };
+
+    return c.json(payload, 200);
+  });
+
+  api.post("/sessions/:id/feedback", async (c) => {
+    const runtime = c.get("runtime");
+    const playerTokenHash = c.get("playerTokenHash");
+    const sessionId = c.req.param("id");
+    const body = await parseJsonBody(c, SubmitFeedbackRequestSchema);
+
+    const { session, puzzle } = await loadOwnedSessionOrThrow(
+      runtime,
+      sessionId,
+      playerTokenHash,
+    );
+
+    if (session.status !== "completed") {
+      throw new HttpApiError(
+        409,
+        API_ERROR_CODES.CONFLICT,
+        "Feedback can only be submitted after completing all 7 rounds.",
+      );
+    }
+
+    const saved = await runtime.storage.feedbackRepo.upsertFeedback({
+      id: randomUUID(),
+      sessionId: session.id,
+      puzzleId: puzzle.id,
+      playerTokenHash,
+      rating: body.rating ?? null,
+      suggestionText: body.suggestionText ?? null,
+    });
+    const puzzleRating =
+      await runtime.storage.feedbackRepo.getPuzzleRatingStats(puzzle.id);
+
+    const payload: SubmitFeedbackResponse = {
+      feedback: toRunFeedbackSummary(saved),
+      puzzleRating,
+    };
+
+    return c.json(payload, 200);
+  });
+
+  api.get("/admin/feedback", async (c) => {
+    const expectedKey =
+      deps?.adminKey ?? process.env.SPIRILLION_ADMIN_KEY?.trim();
+    const authHeader = c.req.header("authorization") ?? "";
+    const providedKey = authHeader.startsWith("Bearer ")
+      ? authHeader.slice("Bearer ".length).trim()
+      : "";
+
+    if (
+      !expectedKey ||
+      !providedKey ||
+      !constantTimeSecretEqual(expectedKey, providedKey)
+    ) {
+      throw new HttpApiError(
+        403,
+        API_ERROR_CODES.FORBIDDEN,
+        "Valid admin bearer key is required.",
+      );
+    }
+
+    const runtime = c.get("runtime");
+    const rawLimit = Number(c.req.query("limit") ?? "100");
+    const limit = Number.isFinite(rawLimit)
+      ? Math.min(500, Math.max(1, Math.trunc(rawLimit)))
+      : 100;
+
+    const rawStatus = c.req.query("status");
+    let statusFilter: z.infer<typeof FeedbackStatusSchema> | undefined;
+    if (rawStatus) {
+      const parsedStatus = FeedbackStatusSchema.safeParse(rawStatus);
+      if (!parsedStatus.success) {
+        throw new HttpApiError(
+          400,
+          API_ERROR_CODES.VALIDATION_ERROR,
+          "Invalid feedback status filter.",
+        );
+      }
+      statusFilter = parsedStatus.data;
+    }
+
+    const records = await runtime.storage.feedbackRepo.listFeedback({
+      limit,
+      status: statusFilter,
+    });
+    const items = records.map(toRunFeedbackSummary);
+    const payload: AdminFeedbackListResponse = {
+      items,
+      total: items.length,
     };
 
     return c.json(payload, 200);

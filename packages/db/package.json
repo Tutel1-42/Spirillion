@@ -18,14 +18,15 @@
     "@spirillion/catalog": "*",
     "@spirillion/engine": "*",
     "@spirillion/shared": "*",
-    "drizzle-orm": "^0.39.3",
+    "drizzle-orm": "^0.45.4",
     "ioredis": "^5.5.0",
-    "postgres": "^3.4.5"
+    "postgres": "^3.4.5",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "drizzle-kit": "^0.30.4",
+    "drizzle-kit": "^0.31.11",
     "tsx": "^4.19.2",
     "typescript": "^5.7.3",
-    "vitest": "^3.0.5"
+    "vitest": "^4.1.12"
   }
 }

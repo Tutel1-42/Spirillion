@@ -94,3 +94,43 @@ body {
 .animate-spire-pulse-gold {
   animation: spire-pulse-gold 1.8s ease-in-out infinite;
 }
+
+@keyframes spire-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-spire-shimmer {
+  animation: spire-shimmer 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes spire-twinkle {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.animate-spire-twinkle {
+  animation: spire-twinkle 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shake,
+  .animate-spire-pulse-gold,
+  .animate-spire-shimmer,
+  .animate-spire-twinkle {
+    animation: none;
+  }
+}

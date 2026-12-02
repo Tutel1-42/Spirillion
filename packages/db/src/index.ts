@@ -2,6 +2,7 @@ export * from "./schema.js";
 export * from "./ports.js";
 export * from "./repositories/in-memory.js";
 export * from "./repositories/postgres-catalog.js";
+export * from "./repositories/postgres-feedback.js";
 export * from "./repositories/postgres-session.js";
 export * from "./repositories/redis-stats.js";
 export * from "./client.js";

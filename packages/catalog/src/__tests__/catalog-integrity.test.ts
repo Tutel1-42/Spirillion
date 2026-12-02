@@ -105,6 +105,68 @@ describe("catalog integrity (Beta v0.114.0)", () => {
     });
   });
 
+  it("accepts legacy and removed Slay the Spire 2 entities like Doormaker and Scare", () => {
+    const snapshot = loadDefaultCatalog();
+
+    const legacyEntities = snapshot.entities.filter((e) => e.legacy === true);
+    expect(legacyEntities.length).toBeGreaterThanOrEqual(6);
+    for (const entity of legacyEntities) {
+      expect(entity.tags).toContain("legacy");
+    }
+
+    const buildDict = (promptId: string) => {
+      const prompt = snapshot.prompts.find((p) => p.id === promptId);
+      expect(prompt).toBeDefined();
+      return compileRoundDictionary(
+        compilePromptAnswers(prompt!, snapshot.entities).map((e) => ({
+          entityId: e.id,
+          canonicalName: e.name,
+          aliases: e.aliases,
+        })),
+      );
+    };
+
+    const bossDict = buildDict("prompt-boss");
+    const act3Dict = buildDict("prompt-act3-enemy");
+    for (const dict of [bossDict, act3Dict]) {
+      for (const input of ["Doormaker", "Door Maker", "The Doormaker", "Door"]) {
+        expect(matchGuess(input, dict)).toMatchObject({
+          kind: "matched",
+          entityId: "boss-doormaker",
+          matchType: "exact",
+        });
+      }
+    }
+
+    expect(matchGuess("Scare", buildDict("prompt-silent-card"))).toMatchObject({
+      kind: "matched",
+      entityId: "card-scare",
+      matchType: "exact",
+    });
+    expect(matchGuess("Scare", buildDict("prompt-exhaust-card"))).toMatchObject({
+      kind: "matched",
+      entityId: "card-scare",
+      matchType: "exact",
+    });
+    expect(matchGuess("Grapple", buildDict("prompt-ironclad-card"))).toMatchObject({
+      kind: "matched",
+      entityId: "card-grapple",
+      matchType: "exact",
+    });
+    expect(matchGuess("Rapid Shot", buildDict("prompt-fool-card"))).toMatchObject({
+      kind: "matched",
+      entityId: "card-rapid-shot",
+      matchType: "exact",
+    });
+    expect(
+      matchGuess("Prepare", buildDict("prompt-shiv-or-discard-card")),
+    ).toMatchObject({
+      kind: "matched",
+      entityId: "card-prepare",
+      matchType: "exact",
+    });
+  });
+
   it("imports valid canonical-json and spire-codex payloads and rejects malformed ones", () => {
     const canonicalPayload = [
       {

@@ -42,6 +42,26 @@
     "branch": "beta"
   },
   {
+    "id": "boss-doormaker",
+    "name": "Doormaker",
+    "category": "boss",
+    "character": "none",
+    "act": "act3_glory",
+    "tags": [
+      "boss",
+      "act3_glory",
+      "legacy"
+    ],
+    "aliases": [
+      "Door Maker",
+      "Door"
+    ],
+    "prior": 0.04,
+    "branch": "beta",
+    "legacy": true,
+    "removedInPatch": "v0.105.0"
+  },
+  {
     "id": "boss-kin-follower",
     "name": "Kin Follower",
     "category": "boss",
@@ -980,6 +1000,19 @@
     "branch": "beta"
   },
   {
+    "id": "card-bloodletting",
+    "name": "Bloodletting",
+    "category": "card",
+    "character": "ironclad",
+    "rarity": "uncommon",
+    "tags": [
+      "skill"
+    ],
+    "aliases": [],
+    "prior": 0.136,
+    "branch": "beta"
+  },
+  {
     "id": "card-blood-wall",
     "name": "Blood Wall",
     "category": "card",
@@ -991,19 +1024,6 @@
     ],
     "aliases": [],
     "prior": 0.35,
-    "branch": "beta"
-  },
-  {
-    "id": "card-bloodletting",
-    "name": "Bloodletting",
-    "category": "card",
-    "character": "ironclad",
-    "rarity": "uncommon",
-    "tags": [
-      "skill"
-    ],
-    "aliases": [],
-    "prior": 0.136,
     "branch": "beta"
   },
   {
@@ -1066,6 +1086,19 @@
     "branch": "beta"
   },
   {
+    "id": "card-bodyguard",
+    "name": "Bodyguard",
+    "category": "card",
+    "character": "necrobinder",
+    "rarity": "basic",
+    "tags": [
+      "skill"
+    ],
+    "aliases": [],
+    "prior": 0.626,
+    "branch": "beta"
+  },
+  {
     "id": "card-body-slam",
     "name": "Body Slam",
     "category": "card",
@@ -1077,19 +1110,6 @@
     ],
     "aliases": [],
     "prior": 0.298,
-    "branch": "beta"
-  },
-  {
-    "id": "card-bodyguard",
-    "name": "Bodyguard",
-    "category": "card",
-    "character": "necrobinder",
-    "rarity": "basic",
-    "tags": [
-      "skill"
-    ],
-    "aliases": [],
-    "prior": 0.626,
     "branch": "beta"
   },
   {
@@ -1463,21 +1483,6 @@
     "branch": "beta"
   },
   {
-    "id": "card-byrd-swoop",
-    "name": "Byrd Swoop",
-    "category": "card",
-    "character": "none",
-    "rarity": "event",
-    "tags": [
-      "attack",
-      "non_class_pool",
-      "event"
-    ],
-    "aliases": [],
-    "prior": 0.018,
-    "branch": "beta"
-  },
-  {
     "id": "card-byrdonis-egg",
     "name": "Byrdonis Egg",
     "category": "card",
@@ -1490,6 +1495,21 @@
     ],
     "aliases": [],
     "prior": 0.015,
+    "branch": "beta"
+  },
+  {
+    "id": "card-byrd-swoop",
+    "name": "Byrd Swoop",
+    "category": "card",
+    "character": "none",
+    "rarity": "event",
+    "tags": [
+      "attack",
+      "non_class_pool",
+      "event"
+    ],
+    "aliases": [],
+    "prior": 0.018,
     "branch": "beta"
   },
   {
@@ -2376,6 +2396,20 @@
     "branch": "beta"
   },
   {
+    "id": "card-darkness",
+    "name": "Darkness",
+    "category": "card",
+    "character": "defect",
+    "rarity": "uncommon",
+    "tags": [
+      "skill",
+      "orb"
+    ],
+    "aliases": [],
+    "prior": 0.124,
+    "branch": "beta"
+  },
+  {
     "id": "card-dark-shackles",
     "name": "Dark Shackles",
     "category": "card",
@@ -2388,20 +2422,6 @@
     ],
     "aliases": [],
     "prior": 0.12,
-    "branch": "beta"
-  },
-  {
-    "id": "card-darkness",
-    "name": "Darkness",
-    "category": "card",
-    "character": "defect",
-    "rarity": "uncommon",
-    "tags": [
-      "skill",
-      "orb"
-    ],
-    "aliases": [],
-    "prior": 0.124,
     "branch": "beta"
   },
   {
@@ -2466,19 +2486,6 @@
     "branch": "beta"
   },
   {
-    "id": "card-death-march",
-    "name": "Death March",
-    "category": "card",
-    "character": "necrobinder",
-    "rarity": "uncommon",
-    "tags": [
-      "attack"
-    ],
-    "aliases": [],
-    "prior": 0.182,
-    "branch": "beta"
-  },
-  {
     "id": "card-deathbringer",
     "name": "Deathbringer",
     "category": "card",
@@ -2490,6 +2497,19 @@
     ],
     "aliases": [],
     "prior": 0.082,
+    "branch": "beta"
+  },
+  {
+    "id": "card-death-march",
+    "name": "Death March",
+    "category": "card",
+    "character": "necrobinder",
+    "rarity": "uncommon",
+    "tags": [
+      "attack"
+    ],
+    "aliases": [],
+    "prior": 0.182,
     "branch": "beta"
   },
   {
@@ -3070,6 +3090,20 @@
     "branch": "beta"
   },
   {
+    "id": "card-dualcast",
+    "name": "Dualcast",
+    "category": "card",
+    "character": "defect",
+    "rarity": "basic",
+    "tags": [
+      "skill",
+      "orb"
+    ],
+    "aliases": [],
+    "prior": 0.638,
+    "branch": "beta"
+  },
+  {
     "id": "card-dual-wield",
     "name": "Dual Wield",
     "category": "card",
@@ -3082,20 +3116,6 @@
     ],
     "aliases": [],
     "prior": 0.042,
-    "branch": "beta"
-  },
-  {
-    "id": "card-dualcast",
-    "name": "Dualcast",
-    "category": "card",
-    "character": "defect",
-    "rarity": "basic",
-    "tags": [
-      "skill",
-      "orb"
-    ],
-    "aliases": [],
-    "prior": 0.638,
     "branch": "beta"
   },
   {
@@ -3854,6 +3874,22 @@
     "branch": "beta"
   },
   {
+    "id": "card-follow-through",
+    "name": "Follow Through",
+    "category": "card",
+    "character": "silent",
+    "rarity": "common",
+    "tags": [
+      "attack",
+      "legacy"
+    ],
+    "aliases": [],
+    "prior": 0.035,
+    "branch": "beta",
+    "legacy": true,
+    "removedInPatch": "v0.105.0"
+  },
+  {
     "id": "card-folly",
     "name": "Folly",
     "category": "card",
@@ -4197,19 +4233,6 @@
     "branch": "beta"
   },
   {
-    "id": "card-go-for-the-eyes",
-    "name": "Go for the Eyes",
-    "category": "card",
-    "character": "defect",
-    "rarity": "common",
-    "tags": [
-      "attack"
-    ],
-    "aliases": [],
-    "prior": 0.266,
-    "branch": "beta"
-  },
-  {
     "id": "card-god-byrd",
     "name": "God Byrd",
     "category": "card",
@@ -4222,6 +4245,19 @@
     ],
     "aliases": [],
     "prior": 0.031,
+    "branch": "beta"
+  },
+  {
+    "id": "card-go-for-the-eyes",
+    "name": "Go for the Eyes",
+    "category": "card",
+    "character": "defect",
+    "rarity": "common",
+    "tags": [
+      "attack"
+    ],
+    "aliases": [],
+    "prior": 0.266,
     "branch": "beta"
   },
   {
@@ -4251,18 +4287,21 @@
     "branch": "beta"
   },
   {
-    "id": "card-grave-warden",
-    "name": "Grave Warden",
+    "id": "card-grapple",
+    "name": "Grapple",
     "category": "card",
-    "character": "necrobinder",
-    "rarity": "common",
+    "character": "ironclad",
+    "rarity": "uncommon",
     "tags": [
-      "skill",
-      "block"
+      "attack",
+      "block",
+      "legacy"
     ],
     "aliases": [],
-    "prior": 0.264,
-    "branch": "beta"
+    "prior": 0.035,
+    "branch": "beta",
+    "legacy": true,
+    "removedInPatch": "v0.103.0"
   },
   {
     "id": "card-graveblast",
@@ -4277,6 +4316,20 @@
     ],
     "aliases": [],
     "prior": 0.284,
+    "branch": "beta"
+  },
+  {
+    "id": "card-grave-warden",
+    "name": "Grave Warden",
+    "category": "card",
+    "character": "necrobinder",
+    "rarity": "common",
+    "tags": [
+      "skill",
+      "block"
+    ],
+    "aliases": [],
+    "prior": 0.264,
     "branch": "beta"
   },
   {
@@ -5180,6 +5233,32 @@
     "addedInPatch": "v0.114.0"
   },
   {
+    "id": "card-kingly-kick",
+    "name": "Kingly Kick",
+    "category": "card",
+    "character": "regent",
+    "rarity": "uncommon",
+    "tags": [
+      "attack"
+    ],
+    "aliases": [],
+    "prior": 0.197,
+    "branch": "beta"
+  },
+  {
+    "id": "card-kingly-punch",
+    "name": "Kingly Punch",
+    "category": "card",
+    "character": "regent",
+    "rarity": "uncommon",
+    "tags": [
+      "attack"
+    ],
+    "aliases": [],
+    "prior": 0.104,
+    "branch": "beta"
+  },
+  {
     "id": "card-ki-rest",
     "name": "Ki Rest",
     "category": "card",
@@ -5225,32 +5304,6 @@
     "prior": 0.251,
     "branch": "beta",
     "addedInPatch": "v0.114.0"
-  },
-  {
-    "id": "card-kingly-kick",
-    "name": "Kingly Kick",
-    "category": "card",
-    "character": "regent",
-    "rarity": "uncommon",
-    "tags": [
-      "attack"
-    ],
-    "aliases": [],
-    "prior": 0.197,
-    "branch": "beta"
-  },
-  {
-    "id": "card-kingly-punch",
-    "name": "Kingly Punch",
-    "category": "card",
-    "character": "regent",
-    "rarity": "uncommon",
-    "tags": [
-      "attack"
-    ],
-    "aliases": [],
-    "prior": 0.104,
-    "branch": "beta"
   },
   {
     "id": "card-knife-trap",
@@ -5364,6 +5417,19 @@
     "branch": "beta"
   },
   {
+    "id": "card-legion-of-bone",
+    "name": "Legion of Bone",
+    "category": "card",
+    "character": "necrobinder",
+    "rarity": "uncommon",
+    "tags": [
+      "skill"
+    ],
+    "aliases": [],
+    "prior": 0.164,
+    "branch": "beta"
+  },
+  {
     "id": "card-leg-sweep",
     "name": "Leg Sweep",
     "category": "card",
@@ -5375,19 +5441,6 @@
     ],
     "aliases": [],
     "prior": 0.152,
-    "branch": "beta"
-  },
-  {
-    "id": "card-legion-of-bone",
-    "name": "Legion of Bone",
-    "category": "card",
-    "character": "necrobinder",
-    "rarity": "uncommon",
-    "tags": [
-      "skill"
-    ],
-    "aliases": [],
-    "prior": 0.164,
     "branch": "beta"
   },
   {
@@ -6192,20 +6245,6 @@
     "branch": "beta"
   },
   {
-    "id": "card-no-escape",
-    "name": "No Escape",
-    "category": "card",
-    "character": "necrobinder",
-    "rarity": "uncommon",
-    "tags": [
-      "skill",
-      "doom"
-    ],
-    "aliases": [],
-    "prior": 0.183,
-    "branch": "beta"
-  },
-  {
     "id": "card-nock",
     "name": "Nock",
     "category": "card",
@@ -6220,6 +6259,20 @@
     "prior": 0.345,
     "branch": "beta",
     "addedInPatch": "v0.114.0"
+  },
+  {
+    "id": "card-no-escape",
+    "name": "No Escape",
+    "category": "card",
+    "character": "necrobinder",
+    "rarity": "uncommon",
+    "tags": [
+      "skill",
+      "doom"
+    ],
+    "aliases": [],
+    "prior": 0.183,
+    "branch": "beta"
   },
   {
     "id": "card-normality",
@@ -6789,17 +6842,21 @@
     "branch": "beta"
   },
   {
-    "id": "card-prep-time",
-    "name": "Prep Time",
+    "id": "card-prepare",
+    "name": "Prepare",
     "category": "card",
-    "character": "colorless",
-    "rarity": "uncommon",
+    "character": "silent",
+    "rarity": "common",
     "tags": [
-      "power"
+      "skill",
+      "discard",
+      "legacy"
     ],
     "aliases": [],
-    "prior": 0.137,
-    "branch": "beta"
+    "prior": 0.035,
+    "branch": "beta",
+    "legacy": true,
+    "removedInPatch": "v0.101.0"
   },
   {
     "id": "card-prepared",
@@ -6813,6 +6870,19 @@
     ],
     "aliases": [],
     "prior": 0.387,
+    "branch": "beta"
+  },
+  {
+    "id": "card-prep-time",
+    "name": "Prep Time",
+    "category": "card",
+    "character": "colorless",
+    "rarity": "uncommon",
+    "tags": [
+      "power"
+    ],
+    "aliases": [],
+    "prior": 0.137,
     "branch": "beta"
   },
   {
@@ -7087,6 +7157,21 @@
     "branch": "beta"
   },
   {
+    "id": "card-rainbow",
+    "name": "Rainbow",
+    "category": "card",
+    "character": "defect",
+    "rarity": "rare",
+    "tags": [
+      "skill",
+      "exhaust",
+      "orb"
+    ],
+    "aliases": [],
+    "prior": 0.102,
+    "branch": "beta"
+  },
+  {
     "id": "card-rain-shot",
     "name": "Rain Shot",
     "category": "card",
@@ -7101,21 +7186,6 @@
     "prior": 0.282,
     "branch": "beta",
     "addedInPatch": "v0.114.0"
-  },
-  {
-    "id": "card-rainbow",
-    "name": "Rainbow",
-    "category": "card",
-    "character": "defect",
-    "rarity": "rare",
-    "tags": [
-      "skill",
-      "exhaust",
-      "orb"
-    ],
-    "aliases": [],
-    "prior": 0.102,
-    "branch": "beta"
   },
   {
     "id": "card-rally",
@@ -7143,6 +7213,24 @@
     "aliases": [],
     "prior": 0.122,
     "branch": "beta"
+  },
+  {
+    "id": "card-rapid-shot",
+    "name": "Rapid Shot",
+    "category": "card",
+    "character": "fool",
+    "rarity": "uncommon",
+    "tags": [
+      "attack",
+      "arrow",
+      "beta_v0114",
+      "legacy"
+    ],
+    "aliases": [],
+    "prior": 0.03,
+    "branch": "beta",
+    "legacy": true,
+    "removedInPatch": "v0.114.0"
   },
   {
     "id": "card-rattle",
@@ -7593,6 +7681,23 @@
     "branch": "beta"
   },
   {
+    "id": "card-scare",
+    "name": "Scare",
+    "category": "card",
+    "character": "silent",
+    "rarity": "uncommon",
+    "tags": [
+      "skill",
+      "exhaust",
+      "legacy"
+    ],
+    "aliases": [],
+    "prior": 0.035,
+    "branch": "beta",
+    "legacy": true,
+    "removedInPatch": "v0.110.0"
+  },
+  {
     "id": "card-scavenge",
     "name": "Scavenge",
     "category": "card",
@@ -7843,6 +7948,20 @@
     "branch": "beta"
   },
   {
+    "id": "card-shadowmeld",
+    "name": "Shadowmeld",
+    "category": "card",
+    "character": "silent",
+    "rarity": "rare",
+    "tags": [
+      "skill",
+      "block"
+    ],
+    "aliases": [],
+    "prior": 0.096,
+    "branch": "beta"
+  },
+  {
     "id": "card-shadow-shield",
     "name": "Shadow Shield",
     "category": "card",
@@ -7869,20 +7988,6 @@
     ],
     "aliases": [],
     "prior": 0.112,
-    "branch": "beta"
-  },
-  {
-    "id": "card-shadowmeld",
-    "name": "Shadowmeld",
-    "category": "card",
-    "character": "silent",
-    "rarity": "rare",
-    "tags": [
-      "skill",
-      "block"
-    ],
-    "aliases": [],
-    "prior": 0.096,
     "branch": "beta"
   },
   {
@@ -8312,6 +8417,19 @@
     "branch": "beta"
   },
   {
+    "id": "card-soulbound",
+    "name": "Soulbound",
+    "category": "card",
+    "character": "necrobinder",
+    "rarity": "uncommon",
+    "tags": [
+      "power"
+    ],
+    "aliases": [],
+    "prior": 0.081,
+    "branch": "beta"
+  },
+  {
     "id": "card-soul-storm",
     "name": "Soul Storm",
     "category": "card",
@@ -8323,19 +8441,6 @@
     ],
     "aliases": [],
     "prior": 0.09,
-    "branch": "beta"
-  },
-  {
-    "id": "card-soulbound",
-    "name": "Soulbound",
-    "category": "card",
-    "character": "necrobinder",
-    "rarity": "uncommon",
-    "tags": [
-      "power"
-    ],
-    "aliases": [],
-    "prior": 0.081,
     "branch": "beta"
   },
   {
@@ -10719,20 +10824,6 @@
     "branch": "beta"
   },
   {
-    "id": "enemy-axe-ruby-raider",
-    "name": "Axe Raider",
-    "category": "enemy",
-    "character": "none",
-    "act": "act1_overgrowth",
-    "tags": [
-      "enemy",
-      "act1_overgrowth"
-    ],
-    "aliases": [],
-    "prior": 0.053,
-    "branch": "beta"
-  },
-  {
     "id": "enemy-axebot",
     "name": "Axebot",
     "category": "enemy",
@@ -10744,6 +10835,20 @@
     ],
     "aliases": [],
     "prior": 0.097,
+    "branch": "beta"
+  },
+  {
+    "id": "enemy-axe-ruby-raider",
+    "name": "Axe Raider",
+    "category": "enemy",
+    "character": "none",
+    "act": "act1_overgrowth",
+    "tags": [
+      "enemy",
+      "act1_overgrowth"
+    ],
+    "aliases": [],
+    "prior": 0.053,
     "branch": "beta"
   },
   {
@@ -12483,20 +12588,6 @@
     "branch": "beta"
   },
   {
-    "id": "potion-pot-of-ghouls",
-    "name": "Pot of Ghouls",
-    "category": "potion",
-    "character": "necrobinder",
-    "rarity": "rare",
-    "tags": [
-      "rare",
-      "potion"
-    ],
-    "aliases": [],
-    "prior": 0.048,
-    "branch": "beta"
-  },
-  {
     "id": "potion-potion-of-binding",
     "name": "Potion of Binding",
     "category": "potion",
@@ -12550,6 +12641,20 @@
     ],
     "aliases": [],
     "prior": 0.026,
+    "branch": "beta"
+  },
+  {
+    "id": "potion-pot-of-ghouls",
+    "name": "Pot of Ghouls",
+    "category": "potion",
+    "character": "necrobinder",
+    "rarity": "rare",
+    "tags": [
+      "rare",
+      "potion"
+    ],
+    "aliases": [],
+    "prior": 0.048,
     "branch": "beta"
   },
   {
@@ -13197,6 +13302,20 @@
     "branch": "beta"
   },
   {
+    "id": "relic-bookmark",
+    "name": "Bookmark",
+    "category": "relic",
+    "character": "necrobinder",
+    "rarity": "rare",
+    "tags": [
+      "rare",
+      "necrobinder"
+    ],
+    "aliases": [],
+    "prior": 0.054,
+    "branch": "beta"
+  },
+  {
     "id": "relic-book-of-five-rings",
     "name": "Book of Five Rings",
     "category": "relic",
@@ -13222,20 +13341,6 @@
     ],
     "aliases": [],
     "prior": 0.139,
-    "branch": "beta"
-  },
-  {
-    "id": "relic-bookmark",
-    "name": "Bookmark",
-    "category": "relic",
-    "character": "necrobinder",
-    "rarity": "rare",
-    "tags": [
-      "rare",
-      "necrobinder"
-    ],
-    "aliases": [],
-    "prior": 0.054,
     "branch": "beta"
   },
   {
@@ -14359,20 +14464,6 @@
     "branch": "beta"
   },
   {
-    "id": "relic-gold-plated-cables",
-    "name": "Gold-Plated Cables",
-    "category": "relic",
-    "character": "defect",
-    "rarity": "uncommon",
-    "tags": [
-      "uncommon",
-      "defect"
-    ],
-    "aliases": [],
-    "prior": 0.095,
-    "branch": "beta"
-  },
-  {
     "id": "relic-golden-compass",
     "name": "Golden Compass",
     "category": "relic",
@@ -14398,6 +14489,20 @@
     ],
     "aliases": [],
     "prior": 0.056,
+    "branch": "beta"
+  },
+  {
+    "id": "relic-gold-plated-cables",
+    "name": "Gold-Plated Cables",
+    "category": "relic",
+    "character": "defect",
+    "rarity": "uncommon",
+    "tags": [
+      "uncommon",
+      "defect"
+    ],
+    "aliases": [],
+    "prior": 0.095,
     "branch": "beta"
   },
   {
@@ -15059,20 +15164,6 @@
     "branch": "beta"
   },
   {
-    "id": "relic-mini-regent",
-    "name": "Mini Regent",
-    "category": "relic",
-    "character": "regent",
-    "rarity": "rare",
-    "tags": [
-      "rare",
-      "regent"
-    ],
-    "aliases": [],
-    "prior": 0.07,
-    "branch": "beta"
-  },
-  {
     "id": "relic-miniature-cannon",
     "name": "Miniature Cannon",
     "category": "relic",
@@ -15098,6 +15189,20 @@
     ],
     "aliases": [],
     "prior": 0.073,
+    "branch": "beta"
+  },
+  {
+    "id": "relic-mini-regent",
+    "name": "Mini Regent",
+    "category": "relic",
+    "character": "regent",
+    "rarity": "rare",
+    "tags": [
+      "rare",
+      "regent"
+    ],
+    "aliases": [],
+    "prior": 0.07,
     "branch": "beta"
   },
   {
@@ -15633,20 +15738,6 @@
     "branch": "beta"
   },
   {
-    "id": "relic-pen-nib",
-    "name": "Pen Nib",
-    "category": "relic",
-    "character": "none",
-    "rarity": "uncommon",
-    "tags": [
-      "uncommon",
-      "shared"
-    ],
-    "aliases": [],
-    "prior": 0.147,
-    "branch": "beta"
-  },
-  {
     "id": "relic-pendulum",
     "name": "Pendulum",
     "category": "relic",
@@ -15658,6 +15749,20 @@
     ],
     "aliases": [],
     "prior": 0.253,
+    "branch": "beta"
+  },
+  {
+    "id": "relic-pen-nib",
+    "name": "Pen Nib",
+    "category": "relic",
+    "character": "none",
+    "rarity": "uncommon",
+    "tags": [
+      "uncommon",
+      "shared"
+    ],
+    "aliases": [],
+    "prior": 0.147,
     "branch": "beta"
   },
   {
@@ -15983,20 +16088,6 @@
     "branch": "beta"
   },
   {
-    "id": "relic-regal-pillow",
-    "name": "Regal Pillow",
-    "category": "relic",
-    "character": "none",
-    "rarity": "common",
-    "tags": [
-      "common",
-      "shared"
-    ],
-    "aliases": [],
-    "prior": 0.289,
-    "branch": "beta"
-  },
-  {
     "id": "relic-regalite",
     "name": "Regalite",
     "category": "relic",
@@ -16011,6 +16102,20 @@
     "branch": "beta"
   },
   {
+    "id": "relic-regal-pillow",
+    "name": "Regal Pillow",
+    "category": "relic",
+    "character": "none",
+    "rarity": "common",
+    "tags": [
+      "common",
+      "shared"
+    ],
+    "aliases": [],
+    "prior": 0.289,
+    "branch": "beta"
+  },
+  {
     "id": "relic-reptile-trinket",
     "name": "Reptile Trinket",
     "category": "relic",
@@ -16022,6 +16127,20 @@
     ],
     "aliases": [],
     "prior": 0.101,
+    "branch": "beta"
+  },
+  {
+    "id": "relic-ringing-triangle",
+    "name": "Ringing Triangle",
+    "category": "relic",
+    "character": "none",
+    "rarity": "shop",
+    "tags": [
+      "shop",
+      "shared"
+    ],
+    "aliases": [],
+    "prior": 0.057,
     "branch": "beta"
   },
   {
@@ -16050,20 +16169,6 @@
     ],
     "aliases": [],
     "prior": 0.502,
-    "branch": "beta"
-  },
-  {
-    "id": "relic-ringing-triangle",
-    "name": "Ringing Triangle",
-    "category": "relic",
-    "character": "none",
-    "rarity": "shop",
-    "tags": [
-      "shop",
-      "shared"
-    ],
-    "aliases": [],
-    "prior": 0.057,
     "branch": "beta"
   },
   {

@@ -224,4 +224,82 @@ describe("state-machine transitions", () => {
       expect(advAfter.errorCode).toBe(API_ERROR_CODES.SESSION_COMPLETED);
     }
   });
+
+  it("returns suggestion on fuzzy match without locking, locks on exact follow-up, and flags duplicate on fuzzy reuse", () => {
+    const fuzzyDict = compileRoundDictionary([
+      { entityId: "relic_paels_flesh", canonicalName: "Pael's Flesh", aliases: [] },
+      { entityId: "card_bash", canonicalName: "Bash", aliases: [] },
+    ]);
+
+    const lookup = (entityId: string) => {
+      if (entityId === "relic_paels_flesh") {
+        return { canonicalName: "Pael's Flesh", guessCount: 2, totalPlayers: 50, prior: 0.04 };
+      }
+      return undefined;
+    };
+
+    const t0 = Date.parse("2026-12-02T00:00:00.000Z");
+    const initial = createInitialRunState({
+      sessionId: "sess_fuzzy",
+      puzzleId: "puz_1",
+      puzzleSlug: "daily-1",
+      puzzleTitle: "Relic Recall",
+      mode: "daily",
+      branch: "beta",
+      patchVersion: "v0.114.0",
+      prompts: makePrompts(),
+      startedAtMs: t0,
+    });
+
+    // Fuzzy input "pael flesh" should suggest "Pael's Flesh" and keep round active
+    const sugRes = evaluateRoundGuess({
+      state: initial,
+      rawInput: "pael flesh",
+      dictionary: fuzzyDict,
+      nowMs: t0 + 2_000,
+      getCandidateInfo: lookup,
+    });
+    expect(sugRes.ok).toBe(true);
+    if (!sugRes.ok) throw new Error("Expected ok");
+    expect(sugRes.outcome).toBe("suggestion");
+    expect(sugRes.suggestedAnswer).toBe("Pael's Flesh");
+    expect(sugRes.message).toContain("Pael's Flesh");
+    expect(sugRes.roundResult).toBeNull();
+    expect(sugRes.state.currentRoundStatus).toBe("active");
+    expect(sugRes.state.totalScore).toBe(0);
+
+    // Submitting the exact suggested answer locks the round and awards points
+    const lockedRes = evaluateRoundGuess({
+      state: sugRes.state,
+      rawInput: "Pael's Flesh",
+      dictionary: fuzzyDict,
+      nowMs: t0 + 3_000,
+      getCandidateInfo: lookup,
+    });
+    expect(lockedRes.ok).toBe(true);
+    if (!lockedRes.ok) throw new Error("Expected ok");
+    expect(lockedRes.outcome).toBe("valid");
+    expect(lockedRes.roundResult?.entityId).toBe("relic_paels_flesh");
+    expect(lockedRes.roundResult?.entityName).toBe("Pael's Flesh");
+    expect(lockedRes.state.currentRoundStatus).toBe("revealed");
+    expect(lockedRes.state.totalScore).toBeGreaterThan(0);
+
+    // Advancing to round 1 and typing the fuzzy version "pael flesh" again returns duplicate (not suggestion)
+    const adv = advanceRound({ state: lockedRes.state, nowMs: t0 + 5_000 });
+    expect(adv.ok).toBe(true);
+    if (!adv.ok) throw new Error("Expected ok");
+
+    const dupFuzzy = evaluateRoundGuess({
+      state: adv.state,
+      rawInput: "pael flesh",
+      dictionary: fuzzyDict,
+      nowMs: t0 + 6_000,
+      getCandidateInfo: lookup,
+    });
+    expect(dupFuzzy.ok).toBe(true);
+    if (!dupFuzzy.ok) throw new Error("Expected ok");
+    expect(dupFuzzy.outcome).toBe("duplicate");
+    expect(dupFuzzy.roundResult).toBeNull();
+    expect(dupFuzzy.state.currentRoundStatus).toBe("active");
+  });
 });

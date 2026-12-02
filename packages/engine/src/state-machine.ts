@@ -104,6 +104,7 @@ export type EvaluateRoundGuessResult =
       ok: true;
       outcome: GuessOutcome;
       message: string;
+      suggestedAnswer?: string | null;
       roundResult: LockedRoundResult | null;
       state: SessionState;
     }
@@ -240,6 +241,17 @@ export function evaluateRoundGuess(
     candidateInfo?.canonicalName ??
     dictionary.entitiesById.get(match.entityId)?.canonicalName ??
     match.entityId;
+
+  if (match.matchType === "fuzzy") {
+    return {
+      ok: true,
+      outcome: "suggestion",
+      message: `Did you mean "${canonicalName}"?`,
+      suggestedAnswer: canonicalName,
+      roundResult: null,
+      state: withServerNow(state, nowMs),
+    };
+  }
 
   const scored = scoreGuess({
     guessCount: candidateInfo?.guessCount ?? 0,

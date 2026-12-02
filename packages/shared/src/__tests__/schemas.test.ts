@@ -3,6 +3,7 @@ import {
   CATALOG_BRANCH,
   CATALOG_PATCH_VERSION,
   GuessRequestSchema,
+  GuessResponseSchema,
   RARITY_META,
   RARITY_TIERS,
   ROUND_DURATION_MS,
@@ -58,6 +59,43 @@ describe("@spirillion/shared constants & schemas", () => {
       totalScore: 0,
       rounds: [],
       prompts,
+    });
+    expect(parsed.success).toBe(true);
+  });
+
+  it("validates GuessResponseSchema with suggestion outcome and suggestedAnswer", () => {
+    const prompts = Array.from({ length: 7 }, (_, i) => ({
+      roundIndex: i,
+      promptId: `p-${i}`,
+      title: `Prompt ${i + 1}`,
+      subtitle: "Sub",
+      categoryHint: "relic" as const,
+    }));
+
+    const parsed = GuessResponseSchema.safeParse({
+      outcome: "suggestion",
+      message: 'Did you mean "Pael\'s Flesh"?',
+      suggestedAnswer: "Pael's Flesh",
+      roundResult: null,
+      session: {
+        sessionId: "sess-1",
+        puzzleId: "puz-1",
+        puzzleSlug: "daily-1",
+        puzzleTitle: "Daily Run",
+        mode: "daily",
+        branch: "beta",
+        patchVersion: "v0.114.0",
+        status: "active",
+        currentRoundIndex: 0,
+        currentRoundStatus: "active",
+        currentRoundPrompt: prompts[0],
+        currentRoundStartedAt: "2026-12-02T00:00:00.000Z",
+        currentRoundExpiresAt: "2026-12-02T00:00:30.000Z",
+        serverNow: "2026-12-02T00:00:05.000Z",
+        totalScore: 0,
+        rounds: [],
+        prompts,
+      },
     });
     expect(parsed.success).toBe(true);
   });

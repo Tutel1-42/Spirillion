@@ -32,7 +32,9 @@ export function RoundProgressTrack({
 
         let nodeStyle =
           "bg-[#111723] border-slate-700/80 text-slate-500";
-        let titleText = `Round ${index + 1}: ${prompt.title}`;
+        let titleText = isCurrent
+          ? `Round ${index + 1}: ${prompt.title}`
+          : `Round ${index + 1}: Sealed`;
 
         if (result) {
           const style = RARITY_STYLES[result.rarityTier];

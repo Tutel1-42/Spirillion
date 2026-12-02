@@ -82,9 +82,18 @@ export const GUESS_OUTCOMES = [
   "invalid",
   "duplicate",
   "ambiguous",
+  "suggestion",
   "timeout",
 ] as const;
 export type GuessOutcome = (typeof GUESS_OUTCOMES)[number];
+
+export const FEEDBACK_STATUSES = [
+  "new",
+  "reviewed",
+  "accepted",
+  "dismissed",
+] as const;
+export type FeedbackStatus = (typeof FEEDBACK_STATUSES)[number];
 
 export const API_ERROR_CODES = {
   VALIDATION_ERROR: "VALIDATION_ERROR",

@@ -7,6 +7,8 @@ import type {
   RevealResponse,
   SessionState,
   StartSessionRequest,
+  SubmitFeedbackRequest,
+  SubmitFeedbackResponse,
 } from "@spirillion/shared";
 
 export class ApiClientError extends Error {
@@ -132,6 +134,19 @@ export function fetchReveal(sessionId: string): Promise<RevealResponse> {
     {
       method: "GET",
       cache: "no-store",
+    },
+  );
+}
+
+export function submitRunFeedback(
+  sessionId: string,
+  payload: SubmitFeedbackRequest,
+): Promise<SubmitFeedbackResponse> {
+  return requestJson<SubmitFeedbackResponse>(
+    `/api/v1/sessions/${encodeURIComponent(sessionId)}/feedback`,
+    {
+      method: "POST",
+      body: JSON.stringify(payload),
     },
   );
 }

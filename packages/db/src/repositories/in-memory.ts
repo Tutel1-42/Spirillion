@@ -1,9 +1,14 @@
-import type { GameMode, LockedRoundResult } from "@spirillion/shared";
+import type {
+  FeedbackStatus,
+  GameMode,
+  LockedRoundResult,
+} from "@spirillion/shared";
 import {
   DuplicateDailySessionError,
   SessionNotFoundError,
   type CatalogRepository,
   type CreateSessionInput,
+  type FeedbackRepository,
   type PlayerArchiveProgress,
   type RarityStatsStore,
   type RoundAllGuessCounts,
@@ -14,11 +19,14 @@ import {
   type StorageBundle,
   type StoredCatalogSnapshotRecord,
   type StoredGuessIdempotencyRecord,
+  type StoredPuzzleRatingStats,
   type StoredPuzzleRecord,
+  type StoredRunFeedbackRecord,
   type StoredSessionRecord,
   type UpdateSessionInput,
   type UpsertCatalogSnapshotInput,
   type UpsertPuzzleInput,
+  type UpsertRunFeedbackInput,
 } from "../ports.js";
 
 function cloneRoundResults(rounds: LockedRoundResult[]): LockedRoundResult[] {
@@ -469,11 +477,89 @@ export class InMemoryRarityStatsStore implements RarityStatsStore {
   }
 }
 
+function cloneFeedback(
+  record: StoredRunFeedbackRecord,
+): StoredRunFeedbackRecord {
+  return {
+    ...record,
+    createdAt: new Date(record.createdAt.getTime()),
+    updatedAt: new Date(record.updatedAt.getTime()),
+  };
+}
+
+export class InMemoryFeedbackRepository implements FeedbackRepository {
+  private readonly bySessionId = new Map<string, StoredRunFeedbackRecord>();
+
+  async upsertFeedback(
+    input: UpsertRunFeedbackInput,
+  ): Promise<StoredRunFeedbackRecord> {
+    const now = new Date();
+    const existing = this.bySessionId.get(input.sessionId);
+    const record: StoredRunFeedbackRecord = existing
+      ? {
+          ...existing,
+          rating: input.rating,
+          suggestionText: input.suggestionText,
+          updatedAt: now,
+        }
+      : {
+          id: input.id,
+          sessionId: input.sessionId,
+          puzzleId: input.puzzleId,
+          playerTokenHash: input.playerTokenHash,
+          rating: input.rating,
+          suggestionText: input.suggestionText,
+          status: "new",
+          createdAt: now,
+          updatedAt: now,
+        };
+
+    this.bySessionId.set(input.sessionId, record);
+    return cloneFeedback(record);
+  }
+
+  async getFeedbackBySessionId(
+    sessionId: string,
+  ): Promise<StoredRunFeedbackRecord | null> {
+    const found = this.bySessionId.get(sessionId);
+    return found ? cloneFeedback(found) : null;
+  }
+
+  async getPuzzleRatingStats(
+    puzzleId: string,
+  ): Promise<StoredPuzzleRatingStats> {
+    let sum = 0;
+    let ratingCount = 0;
+    for (const record of this.bySessionId.values()) {
+      if (record.puzzleId === puzzleId && record.rating !== null) {
+        sum += record.rating;
+        ratingCount += 1;
+      }
+    }
+    const averageRating =
+      ratingCount > 0 ? Math.round((sum / ratingCount) * 100) / 100 : null;
+    return { averageRating, ratingCount };
+  }
+
+  async listFeedback(options?: {
+    limit?: number;
+    status?: FeedbackStatus;
+  }): Promise<StoredRunFeedbackRecord[]> {
+    const limit = Math.min(500, Math.max(1, options?.limit ?? 100));
+    const items = Array.from(this.bySessionId.values()).filter((record) =>
+      options?.status ? record.status === options.status : true,
+    );
+    items.sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
+    return items.slice(0, limit).map(cloneFeedback);
+  }
+}
+
 export function createInMemoryStorage(): StorageBundle {
   return {
     catalogRepo: new InMemoryCatalogRepository(),
     sessionRepo: new InMemorySessionRepository(),
     statsStore: new InMemoryRarityStatsStore(),
+    feedbackRepo: new InMemoryFeedbackRepository(),
     async close() {
       // No external resources to close for in-memory storage.
     },

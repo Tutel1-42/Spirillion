@@ -11,6 +11,7 @@ import {
 } from "drizzle-orm/pg-core";
 import type {
   CatalogBranch,
+  FeedbackStatus,
   GameMode,
   GuessOutcome,
   LockedRoundResult,
@@ -130,3 +131,24 @@ export const puzzlePlayerCounts = pgTable(
     }),
   ],
 );
+
+export const runFeedback = pgTable("run_feedback", {
+  id: text("id").primaryKey(),
+  sessionId: text("session_id")
+    .notNull()
+    .unique()
+    .references(() => gameSessions.id),
+  puzzleId: text("puzzle_id")
+    .notNull()
+    .references(() => puzzles.id),
+  playerTokenHash: text("player_token_hash").notNull(),
+  rating: integer("rating"),
+  suggestionText: text("suggestion_text"),
+  status: text("status").$type<FeedbackStatus>().notNull().default("new"),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});

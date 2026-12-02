@@ -168,7 +168,8 @@ export function SpireNavbar() {
                 </li>
                 <li>
                   Name any valid Slay the Spire 2 card, relic, potion, or
-                  encounter matching the prompt.{" "}
+                  encounter matching the prompt (including legacy/removed
+                  entities like Doormaker).{" "}
                   <strong className="text-[#f3ede0]">
                     Rarer correct answers earn more points
                   </strong>{" "}
@@ -178,10 +179,15 @@ export function SpireNavbar() {
                 <li>
                   Matching is{" "}
                   <strong className="text-[#f3ede0]">
-                    case-insensitive and typo-tolerant
+                    case-insensitive with autocorrect suggestions
+                  </strong>
+                  . Close typos show a{" "}
+                  <strong className="text-[#d4af37]">
+                    &ldquo;Did you mean...?&rdquo;
                   </strong>{" "}
-                  (fuzzy matching). Wrong, duplicate, or ambiguous guesses show a
-                  hint without deducting points or time.
+                  prompt you can apply with Enter before locking. Wrong,
+                  duplicate, or ambiguous guesses show a hint without deducting
+                  points or time.
                 </li>
                 <li>
                   Skipping a round or letting the timer expire locks it as{" "}

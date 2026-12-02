@@ -370,4 +370,56 @@ describe("In-memory storage concurrency & parity", () => {
       await storage.close();
     }
   });
+
+  it("upserts run feedback per session, computes puzzle average ratings, and lists feedback", async () => {
+    const storage = createInMemoryStorage();
+
+    const initialStats = await storage.feedbackRepo.getPuzzleRatingStats("puz-1");
+    expect(initialStats).toEqual({ averageRating: null, ratingCount: 0 });
+
+    const first = await storage.feedbackRepo.upsertFeedback({
+      id: "fb-1",
+      sessionId: "sess-1",
+      puzzleId: "puz-1",
+      playerTokenHash: "player-a",
+      rating: 5,
+      suggestionText: "Name a 0-cost card",
+    });
+    expect(first.rating).toBe(5);
+    expect(first.status).toBe("new");
+
+    // Updating the same session overwrites rating/suggestion without duplicating
+    const updated = await storage.feedbackRepo.upsertFeedback({
+      id: "fb-ignored",
+      sessionId: "sess-1",
+      puzzleId: "puz-1",
+      playerTokenHash: "player-a",
+      rating: 4,
+      suggestionText: "Name a 0-cost Attack card",
+    });
+    expect(updated.id).toBe("fb-1");
+    expect(updated.rating).toBe(4);
+    expect(updated.suggestionText).toBe("Name a 0-cost Attack card");
+
+    await storage.feedbackRepo.upsertFeedback({
+      id: "fb-2",
+      sessionId: "sess-2",
+      puzzleId: "puz-1",
+      playerTokenHash: "player-b",
+      rating: 5,
+      suggestionText: null,
+    });
+
+    const stats = await storage.feedbackRepo.getPuzzleRatingStats("puz-1");
+    expect(stats).toEqual({ averageRating: 4.5, ratingCount: 2 });
+
+    const all = await storage.feedbackRepo.listFeedback({ limit: 10 });
+    expect(all).toHaveLength(2);
+    expect(await storage.feedbackRepo.getFeedbackBySessionId("sess-1")).toMatchObject({
+      rating: 4,
+      suggestionText: "Name a 0-cost Attack card",
+    });
+
+    await storage.close();
+  });
 });

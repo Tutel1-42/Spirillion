@@ -1,5 +1,6 @@
 import type {
   CatalogBranch,
+  FeedbackStatus,
   GameMode,
   GuessOutcome,
   LockedRoundResult,
@@ -224,9 +225,50 @@ export interface RarityStatsStore {
   getPuzzleScores(puzzleId: string): Promise<number[]>;
 }
 
+export interface StoredRunFeedbackRecord {
+  id: string;
+  sessionId: string;
+  puzzleId: string;
+  playerTokenHash: string;
+  rating: number | null;
+  suggestionText: string | null;
+  status: FeedbackStatus;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface UpsertRunFeedbackInput {
+  id: string;
+  sessionId: string;
+  puzzleId: string;
+  playerTokenHash: string;
+  rating: number | null;
+  suggestionText: string | null;
+}
+
+export interface StoredPuzzleRatingStats {
+  averageRating: number | null;
+  ratingCount: number;
+}
+
+export interface FeedbackRepository {
+  upsertFeedback(
+    input: UpsertRunFeedbackInput,
+  ): Promise<StoredRunFeedbackRecord>;
+  getFeedbackBySessionId(
+    sessionId: string,
+  ): Promise<StoredRunFeedbackRecord | null>;
+  getPuzzleRatingStats(puzzleId: string): Promise<StoredPuzzleRatingStats>;
+  listFeedback(options?: {
+    limit?: number;
+    status?: FeedbackStatus;
+  }): Promise<StoredRunFeedbackRecord[]>;
+}
+
 export interface StorageBundle {
   catalogRepo: CatalogRepository;
   sessionRepo: SessionRepository;
   statsStore: RarityStatsStore;
+  feedbackRepo: FeedbackRepository;
   close(): Promise<void>;
 }

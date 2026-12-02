@@ -20,6 +20,7 @@ export interface CompiledEntityMeta {
   canonicalName: string;
   prior: number;
   aliases: string[];
+  legacy: boolean;
 }
 
 export interface CompiledRoundData {
@@ -118,6 +119,7 @@ export function getCompiledRoundData(
       canonicalName: entity.name,
       prior: entity.prior,
       aliases: entity.aliases,
+      legacy: Boolean(entity.legacy),
     };
     entitiesById.set(meta.entityId, meta);
     answers.push(meta);

@@ -27,6 +27,8 @@ export const CatalogEntitySchema = z.object({
   prior: z.number().min(0.005).max(0.95),
   branch: CatalogBranchSchema.default("beta"),
   addedInPatch: z.string().optional(),
+  legacy: z.boolean().optional(),
+  removedInPatch: z.string().optional(),
 });
 export type CatalogEntity = z.infer<typeof CatalogEntitySchema>;
 

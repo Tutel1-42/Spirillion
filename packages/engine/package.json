@@ -11,11 +11,12 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@spirillion/shared": "*"
+    "@spirillion/shared": "*",
+    "drizzle-orm": "0.45.4"
   },
   "devDependencies": {
     "fast-check": "^3.23.2",
     "typescript": "^5.7.3",
-    "vitest": "^3.0.5"
+    "vitest": "^4.1.12"
   }
 }

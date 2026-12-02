@@ -5,6 +5,7 @@ import * as schema from "./schema.js";
 import type { StorageBundle } from "./ports.js";
 import { createInMemoryStorage } from "./repositories/in-memory.js";
 import { PostgresCatalogRepository } from "./repositories/postgres-catalog.js";
+import { PostgresFeedbackRepository } from "./repositories/postgres-feedback.js";
 import { PostgresSessionRepository } from "./repositories/postgres-session.js";
 import { RedisRarityStatsStore } from "./repositories/redis-stats.js";
 
@@ -30,6 +31,7 @@ export function createPostgresRedisStorage(
       redis,
       config.enablePostgresStatsMirror ? { db } : undefined,
     ),
+    feedbackRepo: new PostgresFeedbackRepository(db),
     async close() {
       await Promise.all([
         sqlClient.end({ timeout: 5 }),

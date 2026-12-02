@@ -6,6 +6,7 @@ import {
   ROUND_DURATION_MS,
   ROUNDS_PER_RUN,
   TIMER_GRACE_MS,
+  AdminFeedbackListResponseSchema,
   ApiErrorSchema,
   ArchiveListResponseSchema,
   DailyPuzzleResponseSchema,
@@ -13,6 +14,7 @@ import {
   NextRoundResponseSchema,
   RevealResponseSchema,
   SessionStateSchema,
+  SubmitFeedbackResponseSchema,
 } from "@spirillion/shared";
 import { describe, expect, it } from "vitest";
 import { createSpirillionApp } from "../app.js";
@@ -83,7 +85,7 @@ function assertNoAnswerLeakage(
 
 async function setupTestHarness(
   initialNowMs = Date.parse("2026-12-02T12:00:00.000Z"),
-  options?: { rateLimitMax?: number },
+  options?: { rateLimitMax?: number; adminKey?: string },
 ) {
   let nowMs = initialNowMs;
   const catalog = loadDefaultCatalog();
@@ -97,6 +99,7 @@ async function setupTestHarness(
     catalog,
     now: () => nowMs,
     rateLimitMax: options?.rateLimitMax,
+    adminKey: options?.adminKey,
   });
 
   return {
@@ -350,6 +353,28 @@ describe("Spirillion API v1", () => {
       expect(roundBreakdown.missedAncient.length).toBeLessThanOrEqual(4);
       for (const missed of roundBreakdown.missedAncient) {
         expect(missed.entityId).not.toBe(roundBreakdown.playerResult.entityId);
+      }
+
+      expect(roundBreakdown.allAnswers.length).toBe(
+        roundBreakdown.totalValidCount,
+      );
+      expect(roundBreakdown.rarityBreakdown.map((b) => b.tier)).toEqual([
+        "common",
+        "uncommon",
+        "rare",
+        "ancient",
+      ]);
+      const tierCountSum = roundBreakdown.rarityBreakdown.reduce(
+        (sum, bucket) => sum + bucket.totalCount,
+        0,
+      );
+      expect(tierCountSum).toBe(roundBreakdown.allAnswers.length);
+      for (const bucket of roundBreakdown.rarityBreakdown) {
+        expect(bucket.examples.length).toBeLessThanOrEqual(4);
+        expect(bucket.totalCount).toBeGreaterThanOrEqual(bucket.examples.length);
+        for (const example of bucket.examples) {
+          expect(example.rarityTier).toBe(bucket.tier);
+        }
       }
     }
   });
@@ -618,5 +643,232 @@ describe("Spirillion API v1", () => {
       }
     }
     expect(hit429).toBe(true);
+  });
+
+  it("returns autocorrect suggestion on fuzzy match without locking or recording stats, then locks on exact confirmation", async () => {
+    const ctx = await setupTestHarness();
+
+    const dailyRes = await ctx.app.request("http://localhost:3000/api/v1/puzzles/daily");
+    const cookie = extractCookieHeader(dailyRes.headers.get("set-cookie"));
+    const daily = DailyPuzzleResponseSchema.parse(await dailyRes.json());
+
+    const startRes = await ctx.app.request("http://localhost:3000/api/v1/sessions", {
+      method: "POST",
+      headers: { cookie, "content-type": "application/json" },
+      body: JSON.stringify({ puzzleId: daily.puzzle.id, mode: "daily" }),
+    });
+    const session = SessionStateSchema.parse(await startRes.json());
+
+    const pack = ctx.catalog.puzzles.find((p) => p.id === daily.puzzle.id)!;
+    const compiled = compilePuzzlePack(pack, ctx.catalog);
+
+    // Find a round-0 answer long enough for a clean 1-char interior transposition fuzzy match
+    const target = compiled.rounds[0]!.answers.find((a) => {
+      const clean = a.name.replace(/[^a-zA-Z0-9 ]/g, "");
+      return clean.length >= 8 && clean[2] !== clean[3] && clean[2] !== " " && clean[3] !== " ";
+    })!;
+    expect(target).toBeDefined();
+
+    const typoInput =
+      target.name.slice(0, 2) + target.name[3] + target.name[2] + target.name.slice(4);
+
+    const suggestionRes = await ctx.app.request(
+      `http://localhost:3000/api/v1/sessions/${session.sessionId}/guess`,
+      {
+        method: "POST",
+        headers: { cookie, "content-type": "application/json" },
+        body: JSON.stringify({
+          input: typoInput,
+          idempotencyKey: "fuzzy-suggestion-1",
+        }),
+      },
+    );
+    expect(suggestionRes.status).toBe(200);
+    const suggestionParsed = GuessResponseSchema.parse(await suggestionRes.json());
+    expect(suggestionParsed.outcome).toBe("suggestion");
+    expect(suggestionParsed.suggestedAnswer).toBe(target.name);
+    expect(suggestionParsed.roundResult).toBeNull();
+    expect(suggestionParsed.session.currentRoundStatus).toBe("active");
+
+    // Stats must NOT be incremented on suggestion
+    const statsBefore = await ctx.storage.statsStore.getRoundStats(
+      daily.puzzle.id,
+      0,
+      target.id,
+    );
+    expect(statsBefore.totalPlayers).toBe(0);
+    expect(statsBefore.entityGuessCount).toBe(0);
+
+    // Submitting the confirmed suggestion locks the round and increments stats
+    const confirmRes = await ctx.app.request(
+      `http://localhost:3000/api/v1/sessions/${session.sessionId}/guess`,
+      {
+        method: "POST",
+        headers: { cookie, "content-type": "application/json" },
+        body: JSON.stringify({
+          input: suggestionParsed.suggestedAnswer!,
+          idempotencyKey: "fuzzy-confirm-1",
+        }),
+      },
+    );
+    expect(confirmRes.status).toBe(200);
+    const confirmParsed = GuessResponseSchema.parse(await confirmRes.json());
+    expect(confirmParsed.outcome).toBe("valid");
+    expect(confirmParsed.roundResult?.entityId).toBe(target.id);
+    expect(confirmParsed.session.currentRoundStatus).toBe("revealed");
+
+    const statsAfter = await ctx.storage.statsStore.getRoundStats(
+      daily.puzzle.id,
+      0,
+      target.id,
+    );
+    expect(statsAfter.totalPlayers).toBe(1);
+    expect(statsAfter.entityGuessCount).toBe(1);
+  });
+
+  it("stores and updates run ratings and prompt suggestions on completed sessions and exposes admin export", async () => {
+    const ctx = await setupTestHarness(undefined, {
+      adminKey: "super-secret-admin-key",
+    });
+
+    const dailyRes = await ctx.app.request(
+      "http://localhost:3000/api/v1/puzzles/daily",
+    );
+    const cookie = extractCookieHeader(dailyRes.headers.get("set-cookie"));
+    const daily = DailyPuzzleResponseSchema.parse(await dailyRes.json());
+
+    const startRes = await ctx.app.request(
+      "http://localhost:3000/api/v1/sessions",
+      {
+        method: "POST",
+        headers: { cookie, "content-type": "application/json" },
+        body: JSON.stringify({ puzzleId: daily.puzzle.id, mode: "daily" }),
+      },
+    );
+    const session = SessionStateSchema.parse(await startRes.json());
+
+    // Submitting feedback before completion fails with 409 CONFLICT
+    const prematureRes = await ctx.app.request(
+      `http://localhost:3000/api/v1/sessions/${session.sessionId}/feedback`,
+      {
+        method: "POST",
+        headers: { cookie, "content-type": "application/json" },
+        body: JSON.stringify({ rating: 5, suggestionText: "Name a 0-cost card" }),
+      },
+    );
+    expect(prematureRes.status).toBe(409);
+
+    // Complete all 7 rounds via skip
+    for (let r = 0; r < ROUNDS_PER_RUN; r++) {
+      await ctx.app.request(
+        `http://localhost:3000/api/v1/sessions/${session.sessionId}/timeout`,
+        {
+          method: "POST",
+          headers: { cookie, "content-type": "application/json" },
+          body: JSON.stringify({ skip: true, idempotencyKey: `fb-skip-${r}` }),
+        },
+      );
+      if (r < ROUNDS_PER_RUN - 1) {
+        await ctx.app.request(
+          `http://localhost:3000/api/v1/sessions/${session.sessionId}/next-round`,
+          { method: "POST", headers: { cookie } },
+        );
+      }
+    }
+
+    // Empty body fails validation with 400
+    const emptyRes = await ctx.app.request(
+      `http://localhost:3000/api/v1/sessions/${session.sessionId}/feedback`,
+      {
+        method: "POST",
+        headers: { cookie, "content-type": "application/json" },
+        body: JSON.stringify({ rating: null, suggestionText: "   " }),
+      },
+    );
+    expect(emptyRes.status).toBe(400);
+
+    // Another player cannot submit feedback on someone else's session
+    const otherHealth = await ctx.app.request(
+      "http://localhost:3000/api/v1/health",
+    );
+    const otherCookie = extractCookieHeader(otherHealth.headers.get("set-cookie"));
+    const forbiddenRes = await ctx.app.request(
+      `http://localhost:3000/api/v1/sessions/${session.sessionId}/feedback`,
+      {
+        method: "POST",
+        headers: { cookie: otherCookie, "content-type": "application/json" },
+        body: JSON.stringify({ rating: 3 }),
+      },
+    );
+    expect(forbiddenRes.status).toBe(403);
+
+    // Valid feedback submission succeeds
+    const saveRes = await ctx.app.request(
+      `http://localhost:3000/api/v1/sessions/${session.sessionId}/feedback`,
+      {
+        method: "POST",
+        headers: { cookie, "content-type": "application/json" },
+        body: JSON.stringify({
+          rating: 5,
+          suggestionText: "Name a 0-cost card",
+        }),
+      },
+    );
+    expect(saveRes.status).toBe(200);
+    const saved = SubmitFeedbackResponseSchema.parse(await saveRes.json());
+    expect(saved.feedback.rating).toBe(5);
+    expect(saved.feedback.suggestionText).toBe("Name a 0-cost card");
+    expect(saved.puzzleRating).toEqual({ averageRating: 5, ratingCount: 1 });
+
+    // Updating the same session updates rating without double-counting
+    const updateRes = await ctx.app.request(
+      `http://localhost:3000/api/v1/sessions/${session.sessionId}/feedback`,
+      {
+        method: "POST",
+        headers: { cookie, "content-type": "application/json" },
+        body: JSON.stringify({
+          rating: 4,
+          suggestionText: "Name a 0-cost Attack card",
+        }),
+      },
+    );
+    expect(updateRes.status).toBe(200);
+    const updated = SubmitFeedbackResponseSchema.parse(await updateRes.json());
+    expect(updated.feedback.rating).toBe(4);
+    expect(updated.puzzleRating).toEqual({ averageRating: 4, ratingCount: 1 });
+
+    // GET /reveal includes persisted feedback and puzzleRating
+    const revealRes = await ctx.app.request(
+      `http://localhost:3000/api/v1/sessions/${session.sessionId}/reveal`,
+      { headers: { cookie } },
+    );
+    expect(revealRes.status).toBe(200);
+    const reveal = RevealResponseSchema.parse(await revealRes.json());
+    expect(reveal.existingFeedback?.rating).toBe(4);
+    expect(reveal.existingFeedback?.suggestionText).toBe(
+      "Name a 0-cost Attack card",
+    );
+    expect(reveal.puzzleRating).toEqual({ averageRating: 4, ratingCount: 1 });
+
+    // Admin export rejects missing/wrong key and returns items with valid bearer key
+    const unauthAdmin = await ctx.app.request(
+      "http://localhost:3000/api/v1/admin/feedback",
+    );
+    expect(unauthAdmin.status).toBe(403);
+
+    const adminRes = await ctx.app.request(
+      "http://localhost:3000/api/v1/admin/feedback?status=new",
+      {
+        headers: { authorization: "Bearer super-secret-admin-key" },
+      },
+    );
+    expect(adminRes.status).toBe(200);
+    const adminData = AdminFeedbackListResponseSchema.parse(
+      await adminRes.json(),
+    );
+    expect(adminData.total).toBe(1);
+    expect(adminData.items[0]?.suggestionText).toBe(
+      "Name a 0-cost Attack card",
+    );
   });
 });

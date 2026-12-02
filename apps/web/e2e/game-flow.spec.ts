@@ -68,6 +68,27 @@ function resolveAnswerForPrompt(
   return available;
 }
 
+function makeFuzzyTypo(answer: string): string | null {
+  const clean = answer.replace(/[^a-zA-Z0-9 ]/g, "");
+  if (clean.length < 7) {
+    return null;
+  }
+  for (let i = 2; i < answer.length - 1; i++) {
+    const a = answer[i];
+    const b = answer[i + 1];
+    if (
+      a &&
+      b &&
+      /[a-zA-Z]/.test(a) &&
+      /[a-zA-Z]/.test(b) &&
+      a.toLowerCase() !== b.toLowerCase()
+    ) {
+      return answer.slice(0, i) + b + a + answer.slice(i + 2);
+    }
+  }
+  return null;
+}
+
 test.describe.serial("Daily Challenge playthrough and reload persistence", () => {
   let context: BrowserContext;
   let page: Page;
@@ -82,15 +103,22 @@ test.describe.serial("Daily Challenge playthrough and reload persistence", () =>
   });
 
   test.afterAll(async () => {
-    await context.close();
+    await context?.close();
   });
 
-  test("Daily 7-round full playthrough with invalid guess, skip, reveal, and share", async () => {
+  test("Daily 7-round full playthrough with sealed briefing, autocorrect suggestion, climb animation, skip, reveal, and share", async () => {
     await page.goto("/");
 
     await expect(page.getByTestId("beta-patch-badge")).toContainText(
       "Beta v0.114.0",
     );
+
+    // Homepage must NOT reveal prompts before starting the run
+    await expect(page.getByTestId("sealed-rounds-briefing")).toBeVisible();
+    await expect(page.getByText("7-Round Preview")).toHaveCount(0);
+    await expect(page.getByText("Name an Ironclad Card")).toHaveCount(0);
+    await expect(page.getByText("Name a Relic")).toHaveCount(0);
+    await expect(page.getByText("Name a Slay the Spire 2 Boss")).toHaveCount(0);
 
     const startBtn = page.getByTestId("start-run-btn");
     await expect(startBtn).toBeVisible();
@@ -98,6 +126,11 @@ test.describe.serial("Daily Challenge playthrough and reload persistence", () =>
 
     await expect(page.getByTestId("round-indicator")).toContainText(
       "Round 1 / 7",
+    );
+    await expect(page.getByTestId("spire-climb-scene")).toBeVisible();
+    await expect(page.getByTestId("spire-climber")).toHaveAttribute(
+      "data-altitude-pct",
+      "0",
     );
 
     // Invalid guess on Round 1 should show feedback and keep Round 1 active
@@ -108,8 +141,11 @@ test.describe.serial("Daily Challenge playthrough and reload persistence", () =>
       "Round 1 / 7",
     );
 
-    // Complete all 7 rounds: skip Round 2 to verify Missed (0 pts), solve the rest
+    // Complete all 7 rounds: skip Round 2 to verify Missed (0 pts), test autocorrect suggestion once, solve the rest
     const usedAnswers = new Set<string>();
+    let testedSuggestion = false;
+    let previousAltitude = 0;
+
     for (let round = 1; round <= 7; round++) {
       await expect(page.getByTestId("round-indicator")).toContainText(
         `Round ${round} / 7`,
@@ -129,14 +165,44 @@ test.describe.serial("Daily Challenge playthrough and reload persistence", () =>
       } else {
         const promptTitle = await page.getByTestId("prompt-title").innerText();
         const validAnswer = resolveAnswerForPrompt(promptTitle, usedAnswers);
+        const typo = !testedSuggestion ? makeFuzzyTypo(validAnswer) : null;
 
-        await page.getByTestId("guess-input").fill(validAnswer);
-        await page.getByTestId("submit-guess-btn").click();
+        if (typo) {
+          // 1st Enter: fuzzy typo triggers "Did you mean ...?" without locking
+          const input = page.getByTestId("guess-input");
+          await input.fill(typo);
+          await input.press("Enter");
+
+          const suggestionBanner = page.getByTestId("guess-suggestion");
+          await expect(suggestionBanner).toBeVisible();
+          await expect(suggestionBanner).toContainText("Did you mean");
+          await expect(suggestionBanner).toContainText(validAnswer);
+          await expect(page.getByTestId("round-revealed-panel")).toHaveCount(0);
+
+          // 2nd Enter: corrects input box to suggested answer
+          await input.press("Enter");
+          await expect(input).toHaveValue(validAnswer);
+          await expect(suggestionBanner).toHaveCount(0);
+
+          // 3rd Enter: submits corrected exact answer and locks round
+          await input.press("Enter");
+          testedSuggestion = true;
+        } else {
+          await page.getByTestId("guess-input").fill(validAnswer);
+          await page.getByTestId("submit-guess-btn").click();
+        }
 
         if (round < 7) {
           await expect(page.getByTestId("round-revealed-panel")).toBeVisible();
           await expect(page.getByTestId("revealed-rarity-badge")).toBeVisible();
           await expect(page.getByTestId("revealed-points")).toContainText("pts");
+
+          const altitudeStr = await page
+            .getByTestId("spire-climber")
+            .getAttribute("data-altitude-pct");
+          const currentAltitude = Number(altitudeStr ?? "0");
+          expect(currentAltitude).toBeGreaterThan(previousAltitude);
+          previousAltitude = currentAltitude;
         }
       }
 
@@ -145,8 +211,15 @@ test.describe.serial("Daily Challenge playthrough and reload persistence", () =>
       }
     }
 
+    expect(testedSuggestion).toBe(true);
+
     // Post-Game Reveal assertions
     await expect(page.getByTestId("reveal-panel")).toBeVisible();
+    await expect(page.getByTestId("spire-climb-scene")).toBeVisible();
+    await expect(page.getByTestId("spire-stage-backdrop")).toHaveAttribute(
+      "data-stage",
+      /.+/,
+    );
     const totalScoreEl = page.getByTestId("reveal-total-score");
     await expect(totalScoreEl).toBeVisible();
     completedScoreText = await totalScoreEl.innerText();
@@ -156,6 +229,23 @@ test.describe.serial("Daily Challenge playthrough and reload persistence", () =>
     );
     await expect(page.getByTestId("reveal-histogram")).toBeVisible();
     await expect(page.getByTestId("reveal-round-row")).toHaveCount(7);
+    await expect(page.getByTestId("reveal-tier-common")).toHaveCount(7);
+    await expect(page.getByTestId("reveal-tier-uncommon")).toHaveCount(7);
+    await expect(page.getByTestId("reveal-tier-rare")).toHaveCount(7);
+    await expect(page.getByTestId("reveal-tier-ancient")).toHaveCount(7);
+    await expect(page.getByTestId("reveal-answer-search")).toHaveCount(7);
+
+    // Search answers in Round 1 breakdown
+    await page.getByTestId("reveal-answer-search").first().fill("a");
+    await expect(page.getByTestId("reveal-search-results")).toBeVisible();
+
+    // Submit 5-star run rating and future question suggestion
+    await page.getByTestId("feedback-star-5").click();
+    await page
+      .getByTestId("feedback-suggestion-input")
+      .fill("Name a 0-cost card");
+    await page.getByTestId("submit-feedback-btn").click();
+    await expect(page.getByTestId("feedback-saved-badge")).toBeVisible();
 
     const copyBtn = page.getByTestId("copy-share-btn");
     await copyBtn.click();
@@ -170,6 +260,10 @@ test.describe.serial("Daily Challenge playthrough and reload persistence", () =>
       completedScoreText,
     );
     await expect(page.getByTestId("reveal-round-row")).toHaveCount(7);
+    await expect(page.getByTestId("feedback-saved-badge")).toBeVisible();
+    await expect(page.getByTestId("feedback-suggestion-input")).toHaveValue(
+      "Name a 0-cost card",
+    );
   });
 });
 
