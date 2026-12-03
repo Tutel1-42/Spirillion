@@ -239,7 +239,8 @@
     "rarity": "rare",
     "tags": [
       "power",
-      "sly"
+      "sly",
+      "discard"
     ],
     "aliases": [],
     "prior": 0.056,
@@ -282,7 +283,8 @@
     "character": "silent",
     "rarity": "uncommon",
     "tags": [
-      "power"
+      "power",
+      "shiv"
     ],
     "aliases": [],
     "prior": 0.143,
@@ -309,8 +311,7 @@
     "character": "defect",
     "rarity": "rare",
     "tags": [
-      "attack",
-      "discard"
+      "attack"
     ],
     "aliases": [],
     "prior": 0.113,
@@ -365,8 +366,7 @@
     "character": "ironclad",
     "rarity": "rare",
     "tags": [
-      "power",
-      "discard"
+      "power"
     ],
     "aliases": [],
     "prior": 0.087,
@@ -406,8 +406,7 @@
     "character": "defect",
     "rarity": "rare",
     "tags": [
-      "attack",
-      "discard"
+      "attack"
     ],
     "aliases": [],
     "prior": 0.092,
@@ -452,8 +451,7 @@
     "character": "ironclad",
     "rarity": "common",
     "tags": [
-      "attack",
-      "discard"
+      "attack"
     ],
     "aliases": [],
     "prior": 0.245,
@@ -828,8 +826,7 @@
     "character": "colorless",
     "rarity": "rare",
     "tags": [
-      "skill",
-      "discard"
+      "skill"
     ],
     "aliases": [],
     "prior": 0.055,
@@ -939,7 +936,8 @@
     "rarity": "common",
     "tags": [
       "skill",
-      "exhaust"
+      "exhaust",
+      "shiv"
     ],
     "aliases": [],
     "prior": 0.297,
@@ -952,7 +950,8 @@
     "character": "silent",
     "rarity": "rare",
     "tags": [
-      "skill"
+      "skill",
+      "shiv"
     ],
     "aliases": [],
     "prior": 0.057,
@@ -965,7 +964,8 @@
     "character": "silent",
     "rarity": "uncommon",
     "tags": [
-      "skill"
+      "skill",
+      "shiv"
     ],
     "aliases": [],
     "prior": 0.191,
@@ -1162,8 +1162,7 @@
     "rarity": "common",
     "tags": [
       "skill",
-      "block",
-      "discard"
+      "block"
     ],
     "aliases": [],
     "prior": 0.325,
@@ -2207,8 +2206,7 @@
     "rarity": "common",
     "tags": [
       "skill",
-      "block",
-      "discard"
+      "block"
     ],
     "aliases": [],
     "prior": 0.313,
@@ -2389,7 +2387,8 @@
     "character": "ironclad",
     "rarity": "rare",
     "tags": [
-      "power"
+      "power",
+      "exhaust"
     ],
     "aliases": [],
     "prior": 0.133,
@@ -3039,8 +3038,7 @@
     "character": "necrobinder",
     "rarity": "common",
     "tags": [
-      "attack",
-      "discard"
+      "attack"
     ],
     "aliases": [],
     "prior": 0.396,
@@ -3069,8 +3067,7 @@
     "rarity": "uncommon",
     "tags": [
       "skill",
-      "exhaust",
-      "discard"
+      "exhaust"
     ],
     "aliases": [],
     "prior": 0.128,
@@ -3083,7 +3080,8 @@
     "character": "ironclad",
     "rarity": "uncommon",
     "tags": [
-      "skill"
+      "skill",
+      "exhaust"
     ],
     "aliases": [],
     "prior": 0.099,
@@ -3447,7 +3445,8 @@
     "rarity": "uncommon",
     "tags": [
       "skill",
-      "block"
+      "block",
+      "exhaust"
     ],
     "aliases": [],
     "prior": 0.135,
@@ -3560,7 +3559,8 @@
     "character": "silent",
     "rarity": "rare",
     "tags": [
-      "power"
+      "power",
+      "shiv"
     ],
     "aliases": [],
     "prior": 0.055,
@@ -3632,7 +3632,8 @@
     "rarity": "uncommon",
     "tags": [
       "power",
-      "block"
+      "block",
+      "exhaust"
     ],
     "aliases": [],
     "prior": 0.149,
@@ -3701,8 +3702,7 @@
     "rarity": "uncommon",
     "tags": [
       "skill",
-      "block",
-      "discard"
+      "block"
     ],
     "aliases": [],
     "prior": 0.121,
@@ -3838,7 +3838,8 @@
     "rarity": "common",
     "tags": [
       "attack",
-      "sly"
+      "sly",
+      "discard"
     ],
     "aliases": [],
     "prior": 0.357,
@@ -4311,8 +4312,7 @@
     "rarity": "common",
     "tags": [
       "attack",
-      "exhaust",
-      "discard"
+      "exhaust"
     ],
     "aliases": [],
     "prior": 0.284,
@@ -4414,8 +4414,7 @@
     "character": "defect",
     "rarity": "common",
     "tags": [
-      "attack",
-      "discard"
+      "attack"
     ],
     "aliases": [],
     "prior": 0.361,
@@ -4469,7 +4468,8 @@
     "rarity": "uncommon",
     "tags": [
       "skill",
-      "block"
+      "block",
+      "discard"
     ],
     "aliases": [],
     "prior": 0.137,
@@ -4553,8 +4553,7 @@
     "character": "ironclad",
     "rarity": "common",
     "tags": [
-      "attack",
-      "discard"
+      "attack"
     ],
     "aliases": [],
     "prior": 0.236,
@@ -4706,6 +4705,7 @@
     "rarity": "uncommon",
     "tags": [
       "skill",
+      "shiv",
       "discard"
     ],
     "aliases": [],
@@ -4779,8 +4779,7 @@
     "tags": [
       "skill",
       "exhaust",
-      "block",
-      "discard"
+      "block"
     ],
     "aliases": [],
     "prior": 0.34,
@@ -5396,7 +5395,8 @@
     "character": "silent",
     "rarity": "common",
     "tags": [
-      "attack"
+      "attack",
+      "shiv"
     ],
     "aliases": [],
     "prior": 0.315,
@@ -5684,7 +5684,8 @@
     "character": "silent",
     "rarity": "rare",
     "tags": [
-      "power"
+      "power",
+      "discard"
     ],
     "aliases": [],
     "prior": 0.065,
@@ -5757,7 +5758,8 @@
     "rarity": "uncommon",
     "tags": [
       "attack",
-      "sly"
+      "sly",
+      "discard"
     ],
     "aliases": [],
     "prior": 0.141,
@@ -5813,7 +5815,8 @@
     "character": "ironclad",
     "rarity": "rare",
     "tags": [
-      "attack"
+      "attack",
+      "exhaust"
     ],
     "aliases": [],
     "prior": 0.061,
@@ -6183,8 +6186,7 @@
       "attack",
       "non_class_pool",
       "event",
-      "exhaust",
-      "discard"
+      "exhaust"
     ],
     "aliases": [],
     "prior": 0.02,
@@ -6477,8 +6479,7 @@
     "character": "ironclad",
     "rarity": "uncommon",
     "tags": [
-      "attack",
-      "discard"
+      "attack"
     ],
     "aliases": [],
     "prior": 0.155,
@@ -6491,8 +6492,7 @@
     "character": "defect",
     "rarity": "uncommon",
     "tags": [
-      "skill",
-      "discard"
+      "skill"
     ],
     "aliases": [],
     "prior": 0.173,
@@ -7382,7 +7382,8 @@
     "rarity": "uncommon",
     "tags": [
       "skill",
-      "sly"
+      "sly",
+      "discard"
     ],
     "aliases": [],
     "prior": 0.116,
@@ -7515,7 +7516,8 @@
     "rarity": "common",
     "tags": [
       "attack",
-      "sly"
+      "sly",
+      "discard"
     ],
     "aliases": [],
     "prior": 0.408,
@@ -7529,7 +7531,6 @@
     "rarity": "uncommon",
     "tags": [
       "attack",
-      "discard",
       "osty"
     ],
     "aliases": [],
@@ -7940,8 +7941,7 @@
     "character": "necrobinder",
     "rarity": "uncommon",
     "tags": [
-      "attack",
-      "discard"
+      "attack"
     ],
     "aliases": [],
     "prior": 0.184,
@@ -8059,7 +8059,8 @@
       "attack",
       "non_class_pool",
       "token",
-      "exhaust"
+      "exhaust",
+      "shiv"
     ],
     "aliases": [],
     "prior": 0.046,
@@ -8332,7 +8333,8 @@
     "tags": [
       "power",
       "sly",
-      "block"
+      "block",
+      "discard"
     ],
     "aliases": [],
     "prior": 0.096,
@@ -8650,8 +8652,7 @@
       "skill",
       "non_class_pool",
       "event",
-      "block",
-      "discard"
+      "block"
     ],
     "aliases": [],
     "prior": 0.042,
@@ -9091,7 +9092,8 @@
     "rarity": "uncommon",
     "tags": [
       "skill",
-      "sly"
+      "sly",
+      "discard"
     ],
     "aliases": [],
     "prior": 0.097,
@@ -9451,7 +9453,8 @@
       "skill",
       "non_class_pool",
       "token",
-      "exhaust"
+      "exhaust",
+      "shiv"
     ],
     "aliases": [],
     "prior": 0.044,
@@ -9573,8 +9576,7 @@
       "skill",
       "non_class_pool",
       "token",
-      "exhaust",
-      "discard"
+      "exhaust"
     ],
     "aliases": [],
     "prior": 0.015,
@@ -9831,8 +9833,7 @@
     "character": "defect",
     "rarity": "common",
     "tags": [
-      "skill",
-      "discard"
+      "skill"
     ],
     "aliases": [],
     "prior": 0.276,
@@ -9929,8 +9930,7 @@
     "rarity": "rare",
     "tags": [
       "skill",
-      "block",
-      "discard"
+      "block"
     ],
     "aliases": [],
     "prior": 0.136,
@@ -10001,7 +10001,8 @@
     "tags": [
       "skill",
       "sly",
-      "block"
+      "block",
+      "discard"
     ],
     "aliases": [],
     "prior": 0.419,
@@ -10014,7 +10015,8 @@
     "character": "silent",
     "rarity": "uncommon",
     "tags": [
-      "skill"
+      "skill",
+      "shiv"
     ],
     "aliases": [],
     "prior": 0.156,
@@ -10262,7 +10264,6 @@
     "rarity": "uncommon",
     "tags": [
       "attack",
-      "discard",
       "beta_v0114"
     ],
     "aliases": [],
@@ -10400,7 +10401,6 @@
     "tags": [
       "skill",
       "block",
-      "discard",
       "arrow",
       "beta_v0114"
     ],

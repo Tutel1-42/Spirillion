@@ -167,6 +167,59 @@ describe("catalog integrity (Beta v0.114.0)", () => {
     });
   });
 
+  it("accepts Sly, plural Shiv, and inflected Exhaust synergy cards in their prompts", () => {
+    const snapshot = loadDefaultCatalog();
+
+    const buildDict = (promptId: string) => {
+      const prompt = snapshot.prompts.find((p) => p.id === promptId);
+      expect(prompt).toBeDefined();
+      return compileRoundDictionary(
+        compilePromptAnswers(prompt!, snapshot.entities).map((e) => ({
+          entityId: e.id,
+          canonicalName: e.name,
+          aliases: e.aliases,
+        })),
+      );
+    };
+
+    const shivOrDiscardDict = buildDict("prompt-shiv-or-discard-card");
+    for (const [guess, expectedId] of [
+      ["Reflex", "card-reflex"],
+      ["Tactician", "card-tactician"],
+      ["Master Planner", "card-master-planner"],
+      ["Hand Trick", "card-hand-trick"],
+      ["Blade Dance", "card-blade-dance"],
+      ["Accuracy", "card-accuracy"],
+      ["Fan of Knives", "card-fan-of-knives"],
+      ["Up My Sleeve", "card-up-my-sleeve"],
+      ["Shiv", "card-shiv"],
+    ] as const) {
+      expect(matchGuess(guess, shivOrDiscardDict)).toMatchObject({
+        kind: "matched",
+        entityId: expectedId,
+        matchType: "exact",
+      });
+    }
+
+    for (const excluded of ["Beat Down", "Gunk Up", "Anger", "TURBO", "Hologram"]) {
+      expect(matchGuess(excluded, shivOrDiscardDict)).toMatchObject({
+        kind: "no_match",
+      });
+    }
+
+    const exhaustDict = buildDict("prompt-exhaust-card");
+    for (const [guess, expectedId] of [
+      ["Dark Embrace", "card-dark-embrace"],
+      ["Feel No Pain", "card-feel-no-pain"],
+    ] as const) {
+      expect(matchGuess(guess, exhaustDict)).toMatchObject({
+        kind: "matched",
+        entityId: expectedId,
+        matchType: "exact",
+      });
+    }
+  });
+
   it("imports valid canonical-json and spire-codex payloads and rejects malformed ones", () => {
     const canonicalPayload = [
       {
@@ -203,10 +256,25 @@ describe("catalog integrity (Beta v0.114.0)", () => {
         rarity: "Boss",
         act: "Underdocks",
       },
+      {
+        name: "Reflex",
+        type: "Skill",
+        character: "Silent",
+        rarity: "Uncommon",
+        keywords: ["Sly"],
+        description: "Draw 2 cards.",
+      },
+      {
+        name: "Gunk Up",
+        type: "Attack",
+        character: "Defect",
+        rarity: "Common",
+        description: "Deal 4 damage 3 times. Add a Slimed into your Discard Pile.",
+      },
     ];
 
     const codexImported = importEntities(spireCodexPayload, "spire-codex");
-    expect(codexImported).toHaveLength(2);
+    expect(codexImported).toHaveLength(4);
     expect(codexImported[0]).toMatchObject({
       id: "card-fool-waxing-crescendo",
       name: "Waxing Crescendo",
@@ -226,6 +294,10 @@ describe("catalog integrity (Beta v0.114.0)", () => {
       rarity: "boss",
       act: "act1_underdocks",
     });
+    expect(codexImported[2]?.tags).toEqual(
+      expect.arrayContaining(["skill", "sly", "discard"]),
+    );
+    expect(codexImported[3]?.tags).not.toContain("discard");
 
     expect(() => importEntities({ not: "an array" }, "canonical-json")).toThrow();
     expect(() =>

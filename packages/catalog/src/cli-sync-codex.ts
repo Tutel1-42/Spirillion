@@ -17,6 +17,9 @@ const LEGACY_SKIP_MONSTER_IDS = new Set<string>(["DOOR"]);
 const EXTRA_ALIASES_BY_ENTITY_ID: Record<string, string[]> = {
   "boss-doormaker": ["Door Maker", "Door"],
 };
+const LEGACY_ACT_OVERRIDES: Record<string, NonNullable<CatalogEntity["act"]>> = {
+  "boss-doormaker": "act3_glory",
+};
 
 interface CodexCard {
   id: string;
@@ -172,12 +175,23 @@ function transformCard(card: CodexCard): CatalogEntity {
   ) {
     tags.add("poison");
   }
-  if (/\b(Orb|Lightning|Frost|Dark|Plasma|Channel|Evoke|Focus)\b/i.test(desc)) {
+  if (
+    /\b(Orbs?|Lightning|Frost|Dark|Plasma|Channel(?:s|ed|ing)?|Evok(?:e|es|ed|ing)|Focus)\b/i.test(
+      desc,
+    )
+  ) {
     tags.add("orb");
   }
-  if (/\bShiv\b/i.test(desc)) tags.add("shiv");
-  if (/\bDiscard\b/i.test(desc)) tags.add("discard");
-  if (/\bExhaust\b/i.test(desc)) tags.add("exhaust");
+  if (/\bShivs?\b/i.test(desc) || /\bShivs?\b/i.test(card.name)) tags.add("shiv");
+  const descWithoutDiscardPile = desc.replace(/\bDiscard\s+Pile\b/gi, "");
+  if (
+    /\bDiscard(?:s|ed|ing)?\b/i.test(descWithoutDiscardPile) ||
+    tags.has("sly") ||
+    /\bSly\b/i.test(desc)
+  ) {
+    tags.add("discard");
+  }
+  if (/\bExhaust(?:s|ed|ing)?\b/i.test(desc)) tags.add("exhaust");
   if (/\bStrength\b/i.test(desc)) tags.add("strength");
   if (/\bDoom\b/i.test(desc)) tags.add("doom");
   if (/\bOsty\b/i.test(desc)) tags.add("osty");
@@ -346,10 +360,18 @@ async function main(): Promise<void> {
 
         const extraAliases = EXTRA_ALIASES_BY_ENTITY_ID[candidate.id] ?? [];
         const mergedAliases = Array.from(new Set([...candidate.aliases, ...extraAliases]));
-        const mergedTags = Array.from(new Set([...candidate.tags, "legacy"]));
+        const actOverride = LEGACY_ACT_OVERRIDES[candidate.id];
+        const resolvedAct =
+          actOverride && candidate.act === "any" ? actOverride : candidate.act;
+        const baseTags =
+          actOverride && candidate.act === "any"
+            ? candidate.tags.map((t) => (t === "any" ? actOverride : t))
+            : candidate.tags;
+        const mergedTags = Array.from(new Set([...baseTags, "legacy"]));
 
         legacyEntities.push({
           ...candidate,
+          ...(resolvedAct !== undefined ? { act: resolvedAct } : {}),
           tags: mergedTags,
           aliases: mergedAliases,
           prior: Math.min(candidate.prior, 0.04),

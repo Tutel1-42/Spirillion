@@ -102,7 +102,7 @@
   {
     "id": "prompt-relic-any",
     "title": "Name a Relic",
-    "subtitle": "Any Starter, Common, Uncommon, Rare, Boss, or Ancient relic",
+    "subtitle": "Any Starter, Common, Uncommon, Rare, Shop, Event, or Ancient relic",
     "categoryHint": "relic",
     "filter": {
       "categories": ["relic"]
@@ -110,12 +110,12 @@
   },
   {
     "id": "prompt-relic-ancient-or-boss",
-    "title": "Name a Boss or Ancient Relic",
-    "subtitle": "Relics granted by Boss chests or the Ancients",
+    "title": "Name an Ancient Relic",
+    "subtitle": "Relics granted by the Ancients",
     "categoryHint": "relic",
     "filter": {
       "categories": ["relic"],
-      "rarities": ["boss", "ancient"]
+      "rarities": ["ancient"]
     }
   },
   {
@@ -187,12 +187,12 @@
   },
   {
     "id": "prompt-shiv-or-discard-card",
-    "title": "Name a Shiv or Discard Card",
-    "subtitle": "Cards that generate Shivs or trigger Discard synergies",
+    "title": "Name a Shiv, Discard, or Sly Card",
+    "subtitle": "Cards that use Shivs, discard cards, or use Sly (excludes Discard Pile-only cards)",
     "categoryHint": "card",
     "filter": {
       "categories": ["card"],
-      "tagsAny": ["shiv", "discard"]
+      "tagsAny": ["shiv", "discard", "sly"]
     }
   }
 ]

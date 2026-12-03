@@ -27,13 +27,12 @@ const SpireCodexRecordSchema = z.object({
 const CARD_SUBTYPES = new Set(["card", "attack", "skill", "power", "status", "curse"]);
 
 const KEYWORD_TAG_PATTERNS: ReadonlyArray<readonly [RegExp, string]> = [
-  [/\bexhaust\b/i, "exhaust"],
+  [/\bexhaust(?:s|ed|ing)?\b/i, "exhaust"],
   [/\bblock\b/i, "block"],
   [/\bstrength\b/i, "strength"],
   [/\bpoison\b/i, "poison"],
   [/\bshivs?\b/i, "shiv"],
-  [/\bdiscard\b/i, "discard"],
-  [/\bchannel\b|\borb\b/i, "orb"],
+  [/\bchannel(?:s|ed|ing)?\b|\borbs?\b|\bevok(?:e|es|ed|ing)\b/i, "orb"],
   [/\bfocus\b/i, "focus"],
   [/\bosty\b/i, "osty"],
   [/\bdoom\b/i, "doom"],
@@ -172,6 +171,17 @@ function buildTags(
         tags.add(tag);
       }
     }
+  }
+  const descWithoutDiscardPile = (record.description ?? "").replace(/\bDiscard\s+Pile\b/gi, "");
+  if (
+    /\bDiscard(?:s|ed|ing)?\b/i.test(descWithoutDiscardPile) ||
+    tags.has("sly") ||
+    /\bSly\b/i.test(record.description ?? "")
+  ) {
+    tags.add("discard");
+  }
+  if (/\bshivs?\b/i.test(record.name)) {
+    tags.add("shiv");
   }
   return [...tags];
 }

@@ -26,7 +26,7 @@ export function SpireStageBackdrop({ stage }: SpireStageBackdropProps) {
       data-testid="spire-stage-backdrop"
       data-stage={stage.id}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      className="pointer-events-none fixed inset-0 -z-20 overflow-hidden"
     >
       <AnimatePresence mode="sync">
         <motion.div

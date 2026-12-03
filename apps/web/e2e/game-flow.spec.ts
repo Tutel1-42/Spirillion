@@ -26,7 +26,7 @@ const VALID_ANSWERS_BY_PROMPT_TITLE: Record<string, string[]> = {
   "Name a Skill Card": ["Armaments", "Shrug It Off", "Acrobatics", "Hologram"],
   "Name a Card that Gains Block": ["Body Slam", "Iron Wave", "Survivor", "Leap"],
   "Name a Relic": ["Burning Blood", "Anchor", "Akabeko", "Vajra"],
-  "Name a Boss or Ancient Relic": [
+  "Name an Ancient Relic": [
     "Alchemical Coffer",
     "Astrolabe",
     "Runic Pyramid",
@@ -48,7 +48,7 @@ const VALID_ANSWERS_BY_PROMPT_TITLE: Record<string, string[]> = {
   ],
   "Name an Act 3 Glory Enemy, Elite, or Boss": ["Queen", "Test Subject", "Aeonglass"],
   "Name a Poison or Orb Card": ["Deadly Poison", "Bouncing Flask", "Zap"],
-  "Name a Shiv or Discard Card": ["Blade Dance", "Cloak and Dagger", "Acrobatics"],
+  "Name a Shiv, Discard, or Sly Card": ["Blade Dance", "Cloak and Dagger", "Acrobatics"],
 };
 
 function resolveAnswerForPrompt(
@@ -119,6 +119,16 @@ test.describe.serial("Daily Challenge playthrough and reload persistence", () =>
     await expect(page.getByText("Name an Ironclad Card")).toHaveCount(0);
     await expect(page.getByText("Name a Relic")).toHaveCount(0);
     await expect(page.getByText("Name a Slay the Spire 2 Boss")).toHaveCount(0);
+
+    // Select Silent character icon before starting the run
+    await page.getByTestId("character-option-silent").click();
+    await expect(page.getByTestId("spire-climber")).toHaveAttribute(
+      "data-character",
+      "silent",
+    );
+    await expect(page.getByTestId("spire-milestone-act3")).toContainText(
+      "7,000 pts",
+    );
 
     const startBtn = page.getByTestId("start-run-btn");
     await expect(startBtn).toBeVisible();
@@ -193,6 +203,17 @@ test.describe.serial("Daily Challenge playthrough and reload persistence", () =>
         }
 
         if (round < 7) {
+          // Prompt hides on valid answer so the background Spire takes focus during climb
+          await expect(page.getByTestId("prompt-title")).toHaveCount(0);
+          await expect(page.getByTestId("spire-climb-scene")).toHaveAttribute(
+            "data-focused",
+            "true",
+          );
+          const climbDurationStr = await page
+            .getByTestId("spire-climber")
+            .getAttribute("data-climb-duration-ms");
+          expect(Number(climbDurationStr ?? "0")).toBeGreaterThanOrEqual(650);
+
           await expect(page.getByTestId("round-revealed-panel")).toBeVisible();
           await expect(page.getByTestId("revealed-rarity-badge")).toBeVisible();
           await expect(page.getByTestId("revealed-points")).toContainText("pts");

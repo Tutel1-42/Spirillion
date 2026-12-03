@@ -26,6 +26,7 @@ import type {
   RunFeedbackSummary,
 } from "@spirillion/shared";
 import { submitRunFeedback } from "@/lib/api-client";
+import { useClimberCharacter } from "@/lib/climber-character";
 import { SpireClimbScene } from "./SpireClimbScene";
 import { SpireStageBackdrop } from "./SpireStageBackdrop";
 import { RARITY_STYLES } from "./rarity-ui";
@@ -123,6 +124,7 @@ export function RevealPanel({
   isStartingNewRun = false,
 }: RevealPanelProps) {
   const [copied, setCopied] = useState(false);
+  const { characterId } = useClimberCharacter();
 
   const act1Theme = useMemo(
     () => pickAct1Theme(reveal.puzzleId),
@@ -241,6 +243,7 @@ export function RevealPanel({
             rounds={reveal.rounds.map((r) => r.playerResult)}
             variant="summary"
             act1Theme={act1Theme}
+            characterId={characterId}
           />
         </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Archive, Calendar, Flame, HelpCircle, Sparkles, X } from "lucide-react";
@@ -13,26 +14,45 @@ import {
   ROUND_DURATION_MS,
   ROUNDS_PER_RUN,
 } from "@spirillion/shared";
+import { useClimberCharacter } from "@/lib/climber-character";
 import { useLocalStats } from "@/lib/local-stats";
+import { CharacterPicker } from "./CharacterPicker";
 import { RARITY_STYLES } from "./rarity-ui";
 
 export function SpireNavbar() {
   const pathname = usePathname();
   const { stats, hydrated } = useLocalStats();
+  const { characterId, character, setCharacterId } = useClimberCharacter();
   const [howToPlayOpen, setHowToPlayOpen] = useState(false);
+  const [characterMenuOpen, setCharacterMenuOpen] = useState(false);
+  const characterMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!howToPlayOpen) {
+    if (!howToPlayOpen && !characterMenuOpen) {
       return;
     }
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setHowToPlayOpen(false);
+        setCharacterMenuOpen(false);
+      }
+    };
+    const handlePointerDown = (event: MouseEvent) => {
+      if (
+        characterMenuOpen &&
+        characterMenuRef.current &&
+        !characterMenuRef.current.contains(event.target as Node)
+      ) {
+        setCharacterMenuOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [howToPlayOpen]);
+    window.addEventListener("mousedown", handlePointerDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("mousedown", handlePointerDown);
+    };
+  }, [howToPlayOpen, characterMenuOpen]);
 
   const isDailyActive = pathname === "/";
   const isArchiveActive =
@@ -104,6 +124,54 @@ export function SpireNavbar() {
               <span className="font-mono-tabular">
                 {hydrated ? stats.dailyStreak : 0}
               </span>
+            </div>
+
+            <div ref={characterMenuRef} className="relative">
+              <button
+                type="button"
+                data-testid="navbar-character-btn"
+                onClick={() => setCharacterMenuOpen((open) => !open)}
+                aria-label={`Climber character: ${character.name}`}
+                aria-expanded={characterMenuOpen}
+                title={`Climber: ${character.name} (click to switch)`}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/70 bg-[#111723] px-2 py-1 text-xs font-medium text-slate-200 hover:border-[#d4af37]/50 transition-colors cursor-pointer"
+              >
+                <span
+                  className="flex items-center justify-center h-6 w-6 rounded-full border bg-[#090c12] overflow-hidden"
+                  style={{ borderColor: character.accentHex }}
+                >
+                  <Image
+                    src={character.iconSrc}
+                    alt={character.name}
+                    width={22}
+                    height={22}
+                    unoptimized
+                    className="h-5 w-5 object-contain"
+                  />
+                </span>
+              </button>
+
+              {characterMenuOpen && (
+                <div className="spire-panel absolute right-0 mt-2 w-64 rounded-2xl p-3 shadow-2xl z-50">
+                  <div className="mb-2 flex items-center justify-between">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#d4af37]">
+                      Choose Climber
+                    </span>
+                    <span className="text-[11px] text-slate-400">
+                      {character.name}
+                    </span>
+                  </div>
+                  <CharacterPicker
+                    value={characterId}
+                    onChange={(next) => {
+                      setCharacterId(next);
+                      setCharacterMenuOpen(false);
+                    }}
+                    compact
+                    testIdPrefix="navbar-character-option"
+                  />
+                </div>
+              )}
             </div>
 
             <button

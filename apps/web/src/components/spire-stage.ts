@@ -1,4 +1,20 @@
-import { MAX_TOTAL_SCORE } from "@spirillion/shared";
+import { MAX_POINTS_PER_ROUND, MAX_TOTAL_SCORE } from "@spirillion/shared";
+
+/**
+ * Scales the Spire climb animation duration (in seconds) by the points awarded
+ * for the round — higher points produce a longer, more dramatic ascent.
+ */
+export function computeClimbDurationSec(
+  pointsAwarded: number,
+  maxRoundPoints: number = MAX_POINTS_PER_ROUND,
+): number {
+  if (!Number.isFinite(pointsAwarded) || pointsAwarded <= 0) {
+    return 0.45;
+  }
+  const safeMax = maxRoundPoints > 0 ? maxRoundPoints : MAX_POINTS_PER_ROUND;
+  const ratio = Math.min(1, Math.max(0, pointsAwarded / safeMax));
+  return Number((0.65 + 2.35 * Math.pow(ratio, 1.15)).toFixed(2));
+}
 
 export type Act1Theme = "overgrowth" | "underdocks";
 export type SpireStageId =
@@ -14,6 +30,54 @@ export interface SpireStageMeta {
   biomeName: string;
   displayName: string;
   accentHex: string;
+}
+
+export interface SpireMilestone {
+  id: "act1" | "act2" | "act3" | "summit";
+  label: string;
+  ratio: number;
+  pointsRequired: number;
+}
+
+/**
+ * Returns the Spire elevation milestones with required total point thresholds
+ * (for the default 10,500 max score: 0 / 3,500 / 7,000 / 10,000 pts).
+ */
+export function getSpireMilestones(
+  maxScore: number = MAX_TOTAL_SCORE,
+): SpireMilestone[] {
+  const safeMax = maxScore > 0 ? maxScore : MAX_TOTAL_SCORE;
+  const act2Pts = Math.round(safeMax / 3);
+  const act3Pts = Math.round((safeMax * 2) / 3);
+  const summitPts =
+    safeMax === MAX_TOTAL_SCORE ? 10_000 : Math.round(safeMax * 0.95);
+
+  return [
+    {
+      id: "summit",
+      label: "Summit",
+      ratio: Math.min(1, summitPts / safeMax),
+      pointsRequired: summitPts,
+    },
+    {
+      id: "act3",
+      label: "Act 3 · City",
+      ratio: 2 / 3,
+      pointsRequired: act3Pts,
+    },
+    {
+      id: "act2",
+      label: "Act 2 · Hive",
+      ratio: 1 / 3,
+      pointsRequired: act2Pts,
+    },
+    {
+      id: "act1",
+      label: "Act 1",
+      ratio: 0,
+      pointsRequired: 0,
+    },
+  ];
 }
 
 /**
@@ -42,8 +106,10 @@ export function getSpireStage(
 ): SpireStageMeta {
   const safeMax = maxScore > 0 ? maxScore : MAX_TOTAL_SCORE;
   const ratio = Math.min(1, Math.max(0, totalScore / safeMax));
+  const summitThreshold =
+    safeMax === MAX_TOTAL_SCORE ? 10_000 / MAX_TOTAL_SCORE : 0.95;
 
-  if (ratio >= 0.95) {
+  if (ratio >= summitThreshold) {
     return {
       id: "summit",
       actLabel: "Summit",
