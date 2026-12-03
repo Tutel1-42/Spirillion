@@ -237,6 +237,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "power",
       "sly",
@@ -252,6 +253,7 @@
     "category": "card",
     "character": "none",
     "rarity": "ancient",
+    "cost": 1,
     "tags": [
       "skill",
       "non_class_pool",
@@ -268,6 +270,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "poison"
@@ -282,6 +285,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "shiv"
@@ -296,6 +300,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "discard"
@@ -310,6 +315,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "attack"
     ],
@@ -323,6 +329,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust"
@@ -337,6 +344,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power",
       "block"
@@ -351,6 +359,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -365,6 +374,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -378,6 +388,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -392,6 +403,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill"
     ],
@@ -405,6 +417,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "attack"
     ],
@@ -418,6 +431,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "block",
@@ -435,6 +449,7 @@
     "category": "card",
     "character": "none",
     "rarity": "status",
+    "cost": "unplayable",
     "tags": [
       "status",
       "non_class_pool",
@@ -450,6 +465,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "common",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -463,6 +479,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack",
       "emotion",
@@ -479,6 +496,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -493,6 +511,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "common",
+    "cost": 0,
     "tags": [
       "skill"
     ],
@@ -506,6 +525,7 @@
     "category": "card",
     "character": "none",
     "rarity": "ancient",
+    "cost": 2,
     "tags": [
       "skill",
       "non_class_pool",
@@ -523,6 +543,7 @@
     "category": "card",
     "character": "none",
     "rarity": "ancient",
+    "cost": 1,
     "tags": [
       "skill",
       "non_class_pool",
@@ -540,6 +561,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power",
       "arrow",
@@ -556,6 +578,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -570,6 +593,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "common",
+    "cost": 2,
     "tags": [
       "attack",
       "arrow",
@@ -586,6 +610,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power",
       "strength"
@@ -600,6 +625,7 @@
     "category": "card",
     "character": "none",
     "rarity": "curse",
+    "cost": "unplayable",
     "tags": [
       "curse",
       "non_class_pool",
@@ -617,6 +643,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack",
       "exhaust"
@@ -631,6 +658,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "attack",
       "exhaust",
@@ -646,6 +674,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "common",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -659,6 +688,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -672,6 +702,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -686,6 +717,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "attack",
       "exhaust",
@@ -701,6 +733,7 @@
     "category": "card",
     "character": "none",
     "rarity": "curse",
+    "cost": "unplayable",
     "tags": [
       "curse",
       "non_class_pool",
@@ -717,6 +750,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "orb"
@@ -731,6 +765,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 9,
     "tags": [
       "attack"
     ],
@@ -744,6 +779,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "orb"
@@ -758,6 +794,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "power",
       "block"
@@ -772,6 +809,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "basic",
+    "cost": 2,
     "tags": [
       "attack"
     ],
@@ -785,6 +823,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill"
     ],
@@ -798,6 +837,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power",
       "block"
@@ -812,6 +852,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "common",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -825,6 +866,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "skill"
     ],
@@ -838,6 +880,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -851,6 +894,7 @@
     "category": "card",
     "character": "none",
     "rarity": "status",
+    "cost": 1,
     "tags": [
       "status",
       "non_class_pool"
@@ -865,6 +909,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -878,6 +923,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill"
     ],
@@ -891,6 +937,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "ancient",
+    "cost": 1,
     "tags": [
       "power",
       "orb"
@@ -905,6 +952,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust",
@@ -920,6 +968,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "stars"
@@ -934,6 +983,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust",
@@ -949,6 +999,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "shiv"
@@ -963,6 +1014,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill",
       "shiv"
@@ -977,6 +1029,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill",
       "strength"
@@ -991,6 +1044,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "doom"
@@ -1005,6 +1059,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill"
     ],
@@ -1018,6 +1073,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "common",
+    "cost": 2,
     "tags": [
       "skill",
       "block"
@@ -1032,6 +1088,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "attack",
       "arrow",
@@ -1048,6 +1105,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust",
@@ -1064,6 +1122,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 3,
     "tags": [
       "attack"
     ],
@@ -1077,6 +1136,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -1091,6 +1151,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "basic",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -1104,6 +1165,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "block"
@@ -1118,6 +1180,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -1131,6 +1194,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "attack",
       "exhaust"
@@ -1145,6 +1209,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack",
       "block",
@@ -1160,6 +1225,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "common",
+    "cost": 0,
     "tags": [
       "skill",
       "block"
@@ -1174,6 +1240,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust",
@@ -1190,6 +1257,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -1203,6 +1271,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "beta_v0114"
@@ -1218,6 +1287,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill",
       "poison"
@@ -1232,6 +1302,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "beta_v0114"
@@ -1247,6 +1318,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": "X",
     "tags": [
       "skill",
       "arrow",
@@ -1263,6 +1335,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust",
@@ -1278,6 +1351,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "ancient",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -1291,6 +1365,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -1304,6 +1379,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust",
@@ -1321,6 +1397,7 @@
     "category": "card",
     "character": "none",
     "rarity": "ancient",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -1336,6 +1413,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "poison"
@@ -1350,6 +1428,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power"
     ],
@@ -1363,6 +1442,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "power",
       "orb",
@@ -1378,6 +1458,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "skill"
     ],
@@ -1391,6 +1472,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -1404,6 +1486,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill",
       "block"
@@ -1418,6 +1501,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -1432,6 +1516,7 @@
     "category": "card",
     "character": "none",
     "rarity": "status",
+    "cost": "unplayable",
     "tags": [
       "status",
       "non_class_pool",
@@ -1447,6 +1532,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -1461,6 +1547,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -1474,6 +1561,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 4,
     "tags": [
       "attack"
     ],
@@ -1487,6 +1575,7 @@
     "category": "card",
     "character": "none",
     "rarity": "quest",
+    "cost": "unplayable",
     "tags": [
       "quest",
       "non_class_pool",
@@ -1502,6 +1591,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 0,
     "tags": [
       "attack",
       "non_class_pool",
@@ -1517,6 +1607,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power"
     ],
@@ -1530,6 +1621,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "power"
     ],
@@ -1543,6 +1635,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "osty"
@@ -1557,6 +1650,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust",
@@ -1572,6 +1666,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -1585,6 +1680,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 1,
     "tags": [
       "power",
       "non_class_pool",
@@ -1600,6 +1696,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "orb"
@@ -1614,6 +1711,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -1627,6 +1725,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": "X",
     "tags": [
       "skill"
     ],
@@ -1640,6 +1739,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill"
     ],
@@ -1653,6 +1753,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "common",
+    "cost": 2,
     "tags": [
       "attack"
     ],
@@ -1666,6 +1767,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "orb"
@@ -1680,6 +1782,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -1693,6 +1796,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -1707,6 +1811,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "block",
@@ -1722,6 +1827,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust",
@@ -1737,6 +1843,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "block",
@@ -1753,6 +1860,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "skill",
       "block",
@@ -1770,6 +1878,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "block",
@@ -1787,6 +1896,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "block",
@@ -1803,6 +1913,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill",
       "block",
@@ -1820,6 +1931,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "block",
@@ -1837,6 +1949,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "common",
+    "cost": 2,
     "tags": [
       "attack",
       "exhaust"
@@ -1851,6 +1964,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 0,
     "tags": [
       "attack",
       "non_class_pool",
@@ -1866,6 +1980,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "common",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -1879,6 +1994,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -1893,6 +2009,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "block",
@@ -1908,6 +2025,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "common",
+    "cost": 0,
     "tags": [
       "skill",
       "block"
@@ -1922,6 +2040,7 @@
     "category": "card",
     "character": "none",
     "rarity": "curse",
+    "cost": "unplayable",
     "tags": [
       "curse",
       "non_class_pool",
@@ -1938,6 +2057,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 6,
     "tags": [
       "attack",
       "melody",
@@ -1954,6 +2074,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "orb"
@@ -1968,6 +2089,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "common",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -1981,6 +2103,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -1995,6 +2118,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -2008,6 +2132,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -2022,6 +2147,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "orb"
@@ -2036,6 +2162,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "power",
       "beta_v0114"
@@ -2051,6 +2178,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "poison"
@@ -2065,6 +2193,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -2078,6 +2207,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -2091,6 +2221,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "block"
@@ -2105,6 +2236,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power",
       "orb"
@@ -2119,6 +2251,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "stars"
@@ -2133,6 +2266,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power",
       "block",
@@ -2148,6 +2282,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "orb"
@@ -2162,6 +2297,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "strength"
@@ -2176,6 +2312,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "poison"
@@ -2190,6 +2327,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "ancient",
+    "cost": 3,
     "tags": [
       "power",
       "exhaust"
@@ -2204,6 +2342,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -2218,6 +2357,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "doom"
@@ -2232,6 +2372,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power",
       "block",
@@ -2248,6 +2389,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -2261,6 +2403,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "power"
     ],
@@ -2274,6 +2417,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "stars"
@@ -2288,6 +2432,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power",
       "block"
@@ -2302,6 +2447,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -2315,6 +2461,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "strength"
@@ -2329,6 +2476,7 @@
     "category": "card",
     "character": "none",
     "rarity": "curse",
+    "cost": "unplayable",
     "tags": [
       "curse",
       "non_class_pool",
@@ -2345,6 +2493,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -2358,6 +2507,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "discard"
@@ -2372,6 +2522,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "block"
@@ -2386,6 +2537,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power",
       "exhaust"
@@ -2400,6 +2552,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "orb"
@@ -2414,6 +2567,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust",
@@ -2429,6 +2583,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "attack",
       "block"
@@ -2443,6 +2598,7 @@
     "category": "card",
     "character": "none",
     "rarity": "status",
+    "cost": "unplayable",
     "tags": [
       "status",
       "non_class_pool",
@@ -2459,6 +2615,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "poison"
@@ -2473,6 +2630,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -2490,6 +2648,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill",
       "doom"
@@ -2504,6 +2663,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -2517,6 +2677,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "block",
@@ -2532,6 +2693,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -2545,6 +2707,7 @@
     "category": "card",
     "character": "none",
     "rarity": "status",
+    "cost": 1,
     "tags": [
       "status",
       "non_class_pool",
@@ -2560,6 +2723,7 @@
     "category": "card",
     "character": "none",
     "rarity": "curse",
+    "cost": "unplayable",
     "tags": [
       "curse",
       "non_class_pool",
@@ -2575,6 +2739,7 @@
     "category": "card",
     "character": "none",
     "rarity": "curse",
+    "cost": "unplayable",
     "tags": [
       "curse",
       "non_class_pool",
@@ -2590,6 +2755,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust"
@@ -2604,6 +2770,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "beta_v0114"
@@ -2619,6 +2786,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "basic",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -2633,6 +2801,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "basic",
+    "cost": 1,
     "tags": [
       "skill",
       "block",
@@ -2649,6 +2818,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "basic",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -2663,6 +2833,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "basic",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -2677,6 +2848,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "basic",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -2691,6 +2863,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "basic",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -2705,6 +2878,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "ethereal"
@@ -2719,6 +2893,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "common",
+    "cost": 0,
     "tags": [
       "skill",
       "block"
@@ -2733,6 +2908,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power",
       "orb"
@@ -2747,6 +2923,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "ethereal",
@@ -2762,6 +2939,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill",
       "block"
@@ -2776,6 +2954,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "power",
       "ethereal"
@@ -2790,6 +2969,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "power",
       "strength"
@@ -2804,6 +2984,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust",
@@ -2819,6 +3000,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -2832,6 +3014,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -2845,6 +3028,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 0,
     "tags": [
       "attack",
       "non_class_pool",
@@ -2860,6 +3044,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": "X",
     "tags": [
       "skill",
       "exhaust"
@@ -2874,6 +3059,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -2888,6 +3074,7 @@
     "category": "card",
     "character": "none",
     "rarity": "status",
+    "cost": "unplayable",
     "tags": [
       "status",
       "non_class_pool",
@@ -2903,6 +3090,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack",
       "beta_v0114"
@@ -2918,6 +3106,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -2931,6 +3120,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 1,
     "tags": [
       "skill",
       "non_class_pool",
@@ -2947,6 +3137,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "ancient",
+    "cost": 0,
     "tags": [
       "attack",
       "retain",
@@ -2964,6 +3155,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -2978,6 +3170,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust",
@@ -2993,6 +3186,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -3007,6 +3201,7 @@
     "category": "card",
     "character": "none",
     "rarity": "curse",
+    "cost": "unplayable",
     "tags": [
       "curse",
       "non_class_pool",
@@ -3022,6 +3217,7 @@
     "category": "card",
     "character": "none",
     "rarity": "quest",
+    "cost": "unplayable",
     "tags": [
       "quest",
       "non_class_pool",
@@ -3037,6 +3233,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -3050,6 +3247,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "attack",
       "exhaust",
@@ -3065,6 +3263,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -3079,6 +3278,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -3093,6 +3293,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "basic",
+    "cost": 1,
     "tags": [
       "skill",
       "orb"
@@ -3107,6 +3308,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 1,
     "tags": [
       "skill",
       "non_class_pool",
@@ -3122,6 +3324,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "attack",
       "ethereal",
@@ -3137,6 +3340,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "power",
       "ethereal"
@@ -3151,6 +3355,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -3164,6 +3369,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power",
       "emotion",
@@ -3180,6 +3386,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "skill",
       "exhaust"
@@ -3194,6 +3401,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "skill",
       "beta_v0114"
@@ -3209,6 +3417,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "skill",
       "doom"
@@ -3223,6 +3432,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -3237,6 +3447,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "ethereal",
@@ -3252,6 +3463,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -3267,6 +3479,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power",
       "emotion",
@@ -3283,6 +3496,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "beta_v0114"
@@ -3298,6 +3512,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "skill",
       "exhaust",
@@ -3314,6 +3529,7 @@
     "category": "card",
     "character": "none",
     "rarity": "curse",
+    "cost": 2,
     "tags": [
       "curse",
       "non_class_pool",
@@ -3329,6 +3545,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 2,
     "tags": [
       "skill",
       "non_class_pool",
@@ -3345,6 +3562,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -3358,6 +3576,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power",
       "poison"
@@ -3372,6 +3591,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "attack",
       "arrow",
@@ -3388,6 +3608,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill",
       "block"
@@ -3402,6 +3623,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": "X",
     "tags": [
       "attack",
       "retain"
@@ -3416,6 +3638,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "block"
@@ -3430,6 +3653,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "power"
     ],
@@ -3443,6 +3667,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "block",
@@ -3458,6 +3683,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 3,
     "tags": [
       "skill",
       "block"
@@ -3472,6 +3698,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -3485,6 +3712,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "arrow",
@@ -3501,6 +3729,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust",
@@ -3516,6 +3745,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 1,
     "tags": [
       "attack",
       "non_class_pool",
@@ -3531,6 +3761,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "retain"
@@ -3545,6 +3776,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "basic",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -3558,6 +3790,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power",
       "shiv"
@@ -3572,6 +3805,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "block"
@@ -3586,6 +3820,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "ethereal"
@@ -3600,6 +3835,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "attack",
       "exhaust"
@@ -3614,6 +3850,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -3630,6 +3867,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "block",
@@ -3645,6 +3883,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "power"
     ],
@@ -3658,6 +3897,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "attack",
       "osty"
@@ -3672,6 +3912,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "attack",
       "exhaust"
@@ -3686,6 +3927,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "attack",
       "strength"
@@ -3700,6 +3942,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -3714,6 +3957,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "block"
@@ -3728,6 +3972,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -3741,6 +3986,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack",
       "block"
@@ -3755,6 +4001,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "attack",
       "exhaust"
@@ -3769,6 +4016,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill",
       "block"
@@ -3783,6 +4031,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "skill"
     ],
@@ -3796,6 +4045,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -3809,6 +4059,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "common",
+    "cost": 2,
     "tags": [
       "attack",
       "osty"
@@ -3823,6 +4074,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -3836,6 +4088,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "sly",
@@ -3851,6 +4104,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "beta_v0114"
@@ -3866,6 +4120,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "orb"
@@ -3896,6 +4151,7 @@
     "category": "card",
     "character": "none",
     "rarity": "curse",
+    "cost": "unplayable",
     "tags": [
       "curse",
       "non_class_pool",
@@ -3914,6 +4170,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "basic",
+    "cost": 1,
     "tags": [
       "attack",
       "arrow",
@@ -3930,6 +4187,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -3943,6 +4201,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "ancient",
+    "cost": 2,
     "tags": [
       "power",
       "eternal"
@@ -3957,6 +4216,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -3970,6 +4230,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -3984,6 +4245,7 @@
     "category": "card",
     "character": "none",
     "rarity": "status",
+    "cost": 1,
     "tags": [
       "status",
       "non_class_pool"
@@ -3998,6 +4260,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "strength"
@@ -4012,6 +4275,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -4025,6 +4289,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -4041,6 +4306,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -4054,6 +4320,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust",
@@ -4069,6 +4336,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -4082,6 +4350,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -4095,6 +4364,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "block",
@@ -4110,6 +4380,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power",
       "stars"
@@ -4124,6 +4395,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust",
@@ -4139,6 +4411,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 1,
     "tags": [
       "attack",
       "non_class_pool",
@@ -4154,6 +4427,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill",
       "block",
@@ -4169,6 +4443,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "block",
@@ -4184,6 +4459,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -4197,6 +4473,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -4211,6 +4488,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "common",
+    "cost": 2,
     "tags": [
       "skill",
       "block"
@@ -4225,6 +4503,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "stars"
@@ -4239,6 +4518,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -4254,6 +4534,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "common",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -4267,6 +4548,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -4280,6 +4562,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -4310,6 +4593,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "exhaust"
@@ -4324,6 +4608,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -4338,6 +4623,7 @@
     "category": "card",
     "character": "none",
     "rarity": "curse",
+    "cost": "unplayable",
     "tags": [
       "curse",
       "non_class_pool",
@@ -4354,6 +4640,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "block",
@@ -4371,6 +4658,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "skill",
       "exhaust"
@@ -4385,6 +4673,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -4398,6 +4687,7 @@
     "category": "card",
     "character": "none",
     "rarity": "curse",
+    "cost": "unplayable",
     "tags": [
       "curse",
       "non_class_pool",
@@ -4413,6 +4703,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -4426,6 +4717,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "orb"
@@ -4440,6 +4732,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power"
     ],
@@ -4453,6 +4746,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "attack"
     ],
@@ -4466,6 +4760,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "block",
@@ -4481,6 +4776,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -4494,6 +4790,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "block",
@@ -4511,6 +4808,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -4524,6 +4822,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -4538,6 +4837,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill",
       "poison"
@@ -4552,6 +4852,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -4565,6 +4866,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": "X",
     "tags": [
       "attack"
     ],
@@ -4578,6 +4880,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "attack",
       "arrow",
@@ -4594,6 +4897,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "attack"
     ],
@@ -4607,6 +4911,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "attack"
     ],
@@ -4620,6 +4925,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -4633,6 +4939,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 1,
     "tags": [
       "power",
       "non_class_pool",
@@ -4648,6 +4955,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power"
     ],
@@ -4661,6 +4969,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -4674,6 +4983,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill",
       "block",
@@ -4689,6 +4999,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "stars"
@@ -4703,6 +5014,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "shiv",
@@ -4718,6 +5030,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -4731,6 +5044,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "beta_v0114"
@@ -4746,6 +5060,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "attack",
       "osty"
@@ -4760,6 +5075,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack",
       "arrow",
@@ -4776,6 +5092,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust",
@@ -4791,6 +5108,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "power",
       "beta_v0114"
@@ -4806,6 +5124,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "common",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust",
@@ -4821,6 +5140,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 3,
     "tags": [
       "attack",
       "exhaust"
@@ -4835,6 +5155,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -4849,6 +5170,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "attack",
       "orb"
@@ -4863,6 +5185,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -4877,6 +5200,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "attack",
       "orb"
@@ -4891,6 +5215,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust",
@@ -4906,6 +5231,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -4920,6 +5246,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill"
     ],
@@ -4933,6 +5260,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "skill",
       "exhaust",
@@ -4948,6 +5276,7 @@
     "category": "card",
     "character": "none",
     "rarity": "status",
+    "cost": "unplayable",
     "tags": [
       "status",
       "non_class_pool",
@@ -4963,6 +5292,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -4977,6 +5307,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -4990,6 +5321,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "shiv"
@@ -5004,6 +5336,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "strength"
@@ -5018,6 +5351,7 @@
     "category": "card",
     "character": "none",
     "rarity": "curse",
+    "cost": "unplayable",
     "tags": [
       "curse",
       "non_class_pool",
@@ -5033,6 +5367,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -5047,6 +5382,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -5060,6 +5396,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "block"
@@ -5074,6 +5411,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -5087,6 +5425,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust"
@@ -5101,6 +5440,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "attack"
     ],
@@ -5114,6 +5454,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "common",
+    "cost": 2,
     "tags": [
       "skill",
       "block",
@@ -5131,6 +5472,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -5147,6 +5489,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -5163,6 +5506,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power",
       "block"
@@ -5177,6 +5521,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -5190,6 +5535,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "attack",
       "non_class_pool",
@@ -5206,6 +5552,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "discard",
@@ -5222,6 +5569,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "beta_v0114"
@@ -5237,6 +5585,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 4,
     "tags": [
       "attack"
     ],
@@ -5250,6 +5599,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -5263,6 +5613,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill",
       "melody",
@@ -5279,6 +5630,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "melody",
@@ -5295,6 +5647,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "beta_v0114"
@@ -5310,6 +5663,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "skill",
       "shiv",
@@ -5325,6 +5679,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "attack"
     ],
@@ -5338,6 +5693,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 3,
     "tags": [
       "attack",
       "stars"
@@ -5352,6 +5708,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "common",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust"
@@ -5366,6 +5723,7 @@
     "category": "card",
     "character": "none",
     "rarity": "quest",
+    "cost": "unplayable",
     "tags": [
       "quest",
       "non_class_pool",
@@ -5381,6 +5739,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill"
     ],
@@ -5394,6 +5753,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "shiv"
@@ -5408,6 +5768,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -5422,6 +5783,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill"
     ],
@@ -5435,6 +5797,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill",
       "block"
@@ -5449,6 +5812,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "ethereal"
@@ -5463,6 +5827,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -5477,6 +5842,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "block",
@@ -5492,6 +5858,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "beta_v0114"
@@ -5507,6 +5874,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "orb"
@@ -5521,6 +5889,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "ancient",
+    "cost": 3,
     "tags": [
       "power",
       "melody",
@@ -5537,6 +5906,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power",
       "block",
@@ -5554,6 +5924,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -5571,6 +5942,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -5584,6 +5956,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -5597,6 +5970,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 1,
     "tags": [
       "attack",
       "non_class_pool",
@@ -5613,6 +5987,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -5626,6 +6001,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": "X",
     "tags": [
       "skill",
       "exhaust",
@@ -5641,6 +6017,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "attack",
       "strength"
@@ -5655,6 +6032,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -5669,6 +6047,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust"
@@ -5683,6 +6062,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power",
       "discard"
@@ -5697,6 +6077,7 @@
     "category": "card",
     "character": "none",
     "rarity": "ancient",
+    "cost": 1,
     "tags": [
       "attack",
       "non_class_pool",
@@ -5712,6 +6093,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power"
     ],
@@ -5725,6 +6107,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 3,
     "tags": [
       "skill",
       "block"
@@ -5739,6 +6122,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "attack",
       "arrow",
@@ -5756,6 +6140,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 3,
     "tags": [
       "attack",
       "sly",
@@ -5771,6 +6156,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 2,
     "tags": [
       "skill",
       "non_class_pool",
@@ -5787,6 +6173,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "ancient",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -5800,6 +6187,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 5,
     "tags": [
       "attack",
       "orb"
@@ -5814,6 +6202,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 12,
     "tags": [
       "attack",
       "exhaust"
@@ -5828,6 +6217,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 1,
     "tags": [
       "skill",
       "non_class_pool",
@@ -5844,6 +6234,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 1,
     "tags": [
       "attack",
       "non_class_pool",
@@ -5859,6 +6250,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust",
@@ -5874,6 +6266,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack",
       "innate"
@@ -5888,6 +6281,7 @@
     "category": "card",
     "character": "none",
     "rarity": "status",
+    "cost": "unplayable",
     "tags": [
       "status",
       "non_class_pool",
@@ -5903,6 +6297,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "attack",
       "non_class_pool",
@@ -5919,6 +6314,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -5936,6 +6332,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "attack",
       "non_class_pool",
@@ -5952,6 +6349,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust",
@@ -5968,6 +6366,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -5981,6 +6380,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "skill",
       "orb"
@@ -5995,6 +6395,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "exhaust"
@@ -6009,6 +6410,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -6022,6 +6424,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power",
       "strength"
@@ -6036,6 +6439,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "strength"
@@ -6050,6 +6454,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power",
       "melody",
@@ -6066,6 +6471,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "common",
+    "cost": 0,
     "tags": [
       "attack",
       "emotion",
@@ -6082,6 +6488,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": "X",
     "tags": [
       "skill",
       "orb"
@@ -6096,6 +6503,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "attack"
     ],
@@ -6109,6 +6517,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -6122,6 +6531,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "power",
       "ethereal",
@@ -6138,6 +6548,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "attack",
       "beta_v0114"
@@ -6153,6 +6564,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power",
       "osty"
@@ -6167,6 +6579,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "block",
@@ -6182,6 +6595,7 @@
     "category": "card",
     "character": "none",
     "rarity": "ancient",
+    "cost": 1,
     "tags": [
       "attack",
       "non_class_pool",
@@ -6198,6 +6612,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "power",
       "doom"
@@ -6212,6 +6627,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "basic",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -6225,6 +6641,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -6238,6 +6655,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "skill",
       "exhaust"
@@ -6252,6 +6670,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "common",
+    "cost": 0,
     "tags": [
       "skill",
       "arrow",
@@ -6268,6 +6687,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "doom"
@@ -6282,6 +6702,7 @@
     "category": "card",
     "character": "none",
     "rarity": "curse",
+    "cost": "unplayable",
     "tags": [
       "curse",
       "non_class_pool",
@@ -6297,6 +6718,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -6310,6 +6732,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "skill",
       "exhaust"
@@ -6324,6 +6747,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "poison"
@@ -6338,6 +6762,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "attack",
       "orb"
@@ -6352,6 +6777,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "skill",
       "doom"
@@ -6366,6 +6792,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust"
@@ -6380,6 +6807,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -6393,6 +6821,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -6406,6 +6835,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -6419,6 +6849,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust",
@@ -6436,6 +6867,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "power"
     ],
@@ -6449,6 +6881,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "skill",
       "poison"
@@ -6463,6 +6896,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 1,
     "tags": [
       "skill",
       "non_class_pool",
@@ -6478,6 +6912,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -6491,6 +6926,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill"
     ],
@@ -6504,6 +6940,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "attack",
       "exhaust"
@@ -6518,6 +6955,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -6531,6 +6969,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -6544,6 +6983,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "power"
     ],
@@ -6557,6 +6997,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust",
@@ -6572,6 +7013,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "block"
@@ -6586,6 +7028,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "ethereal"
@@ -6600,6 +7043,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "block"
@@ -6614,6 +7058,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -6628,6 +7073,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 1,
     "tags": [
       "attack",
       "non_class_pool",
@@ -6643,6 +7089,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "common",
+    "cost": 2,
     "tags": [
       "attack"
     ],
@@ -6656,6 +7103,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "shiv"
@@ -6670,6 +7118,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -6683,6 +7132,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust",
@@ -6698,6 +7148,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -6711,6 +7162,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "block"
@@ -6725,6 +7177,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 3,
     "tags": [
       "attack"
     ],
@@ -6738,6 +7191,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -6751,6 +7205,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "poison"
@@ -6765,6 +7220,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "common",
+    "cost": 0,
     "tags": [
       "attack",
       "osty"
@@ -6779,6 +7235,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -6792,6 +7249,7 @@
     "category": "card",
     "character": "none",
     "rarity": "curse",
+    "cost": "unplayable",
     "tags": [
       "curse",
       "non_class_pool",
@@ -6808,6 +7266,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "attack"
     ],
@@ -6821,6 +7280,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -6834,6 +7294,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "common",
+    "cost": 2,
     "tags": [
       "attack"
     ],
@@ -6864,6 +7325,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "common",
+    "cost": 0,
     "tags": [
       "skill",
       "discard"
@@ -6878,6 +7340,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -6891,6 +7354,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "skill"
     ],
@@ -6904,6 +7368,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust"
@@ -6918,6 +7383,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust",
@@ -6933,6 +7399,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill"
     ],
@@ -6946,6 +7413,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "ancient",
+    "cost": 1,
     "tags": [
       "attack",
       "osty"
@@ -6960,6 +7428,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "strength"
@@ -6974,6 +7443,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "common",
+    "cost": 2,
     "tags": [
       "skill",
       "block"
@@ -6988,6 +7458,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -7001,6 +7472,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "attack",
       "emotion",
@@ -7017,6 +7489,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust",
@@ -7032,6 +7505,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -7046,6 +7520,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power"
     ],
@@ -7059,6 +7534,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "ancient",
+    "cost": 1,
     "tags": [
       "skill",
       "orb"
@@ -7073,6 +7549,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill"
     ],
@@ -7086,6 +7563,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "common",
+    "cost": 0,
     "tags": [
       "attack",
       "arrow",
@@ -7102,6 +7580,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust",
@@ -7118,6 +7597,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "arrow",
@@ -7134,6 +7614,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "attack",
       "stars"
@@ -7148,6 +7629,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "block"
@@ -7162,6 +7644,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "skill",
       "exhaust",
@@ -7177,6 +7660,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "arrow",
@@ -7193,6 +7677,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "skill",
       "block"
@@ -7207,6 +7692,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -7238,6 +7724,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack",
       "osty"
@@ -7252,6 +7739,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "skill",
       "exhaust"
@@ -7266,6 +7754,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "common",
+    "cost": 3,
     "tags": [
       "attack",
       "retain"
@@ -7280,6 +7769,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "power",
       "doom"
@@ -7294,6 +7784,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -7307,6 +7798,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust"
@@ -7321,6 +7813,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 1,
     "tags": [
       "attack",
       "non_class_pool",
@@ -7336,6 +7829,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "common",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust",
@@ -7353,6 +7847,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -7366,6 +7861,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -7380,6 +7876,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 3,
     "tags": [
       "skill",
       "sly",
@@ -7395,6 +7892,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 3,
     "tags": [
       "attack",
       "orb"
@@ -7409,6 +7907,7 @@
     "category": "card",
     "character": "none",
     "rarity": "curse",
+    "cost": "unplayable",
     "tags": [
       "curse",
       "non_class_pool",
@@ -7424,6 +7923,7 @@
     "category": "card",
     "character": "none",
     "rarity": "ancient",
+    "cost": 3,
     "tags": [
       "skill",
       "non_class_pool",
@@ -7441,6 +7941,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -7454,6 +7955,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": "X",
     "tags": [
       "attack",
       "arrow",
@@ -7470,6 +7972,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "strength"
@@ -7484,6 +7987,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "retain"
@@ -7498,6 +8002,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "attack",
       "melody",
@@ -7514,6 +8019,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "common",
+    "cost": 2,
     "tags": [
       "attack",
       "sly",
@@ -7529,6 +8035,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "attack",
       "osty"
@@ -7543,6 +8050,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 1,
     "tags": [
       "attack",
       "non_class_pool",
@@ -7558,6 +8066,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "attack"
     ],
@@ -7571,6 +8080,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "power"
     ],
@@ -7584,6 +8094,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust",
@@ -7599,6 +8110,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -7612,6 +8124,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "emotion",
@@ -7628,6 +8141,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "strength"
@@ -7642,6 +8156,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "retain",
@@ -7658,6 +8173,7 @@
     "category": "card",
     "character": "none",
     "rarity": "status",
+    "cost": "unplayable",
     "tags": [
       "status",
       "non_class_pool",
@@ -7674,6 +8190,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -7704,6 +8221,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -7718,6 +8236,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "doom"
@@ -7732,6 +8251,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack",
       "discard"
@@ -7746,6 +8266,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -7760,6 +8281,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -7773,6 +8295,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "ethereal"
@@ -7787,6 +8310,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "block",
@@ -7802,6 +8326,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust"
@@ -7816,6 +8341,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust"
@@ -7830,6 +8356,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -7843,6 +8370,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -7856,6 +8384,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "emotion",
@@ -7872,6 +8401,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power"
     ],
@@ -7885,6 +8415,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "power"
     ],
@@ -7898,6 +8429,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "beta_v0114"
@@ -7913,6 +8445,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "strength"
@@ -7927,6 +8460,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "attack"
     ],
@@ -7940,6 +8474,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "attack"
     ],
@@ -7953,6 +8488,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -7967,6 +8503,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill",
       "block",
@@ -7982,6 +8519,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "discard"
@@ -7996,6 +8534,7 @@
     "category": "card",
     "character": "none",
     "rarity": "curse",
+    "cost": "unplayable",
     "tags": [
       "curse",
       "non_class_pool",
@@ -8011,6 +8550,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust",
@@ -8026,6 +8566,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "attack",
       "exhaust",
@@ -8041,6 +8582,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack",
       "stars"
@@ -8055,6 +8597,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "attack",
       "non_class_pool",
@@ -8072,6 +8615,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill",
       "exhaust"
@@ -8086,6 +8630,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust",
@@ -8103,6 +8648,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "block",
@@ -8118,6 +8664,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -8132,6 +8679,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack",
       "osty"
@@ -8146,6 +8694,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill"
     ],
@@ -8159,6 +8708,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -8173,6 +8723,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power",
       "beta_v0114"
@@ -8188,6 +8739,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": "X",
     "tags": [
       "attack"
     ],
@@ -8201,6 +8753,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -8214,6 +8767,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "attack",
       "exhaust",
@@ -8232,6 +8786,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "power"
     ],
@@ -8245,6 +8800,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "common",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -8258,6 +8814,7 @@
     "category": "card",
     "character": "none",
     "rarity": "status",
+    "cost": 1,
     "tags": [
       "status",
       "non_class_pool",
@@ -8273,6 +8830,7 @@
     "category": "card",
     "character": "none",
     "rarity": "status",
+    "cost": "unplayable",
     "tags": [
       "status",
       "non_class_pool",
@@ -8288,6 +8846,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -8301,6 +8860,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "common",
+    "cost": 2,
     "tags": [
       "skill",
       "retain",
@@ -8316,6 +8876,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "osty"
@@ -8330,6 +8891,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power",
       "sly",
@@ -8346,6 +8908,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "stars"
@@ -8360,6 +8923,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "block",
@@ -8377,6 +8941,7 @@
     "category": "card",
     "character": "none",
     "rarity": "status",
+    "cost": "unplayable",
     "tags": [
       "status",
       "non_class_pool",
@@ -8392,6 +8957,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "emotion",
@@ -8408,6 +8974,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -8424,6 +8991,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -8437,6 +9005,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "attack",
       "exhaust"
@@ -8451,6 +9020,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 2,
     "tags": [
       "attack",
       "non_class_pool",
@@ -8467,6 +9037,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "retain"
@@ -8481,6 +9052,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "power"
     ],
@@ -8494,6 +9066,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "power"
     ],
@@ -8507,6 +9080,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power",
       "orb"
@@ -8521,6 +9095,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power",
       "block"
@@ -8535,6 +9110,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -8548,6 +9124,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -8561,6 +9138,7 @@
     "category": "card",
     "character": "none",
     "rarity": "quest",
+    "cost": "unplayable",
     "tags": [
       "quest",
       "non_class_pool",
@@ -8576,6 +9154,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -8589,6 +9168,7 @@
     "category": "card",
     "character": "none",
     "rarity": "curse",
+    "cost": 1,
     "tags": [
       "curse",
       "non_class_pool",
@@ -8604,6 +9184,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "retain",
@@ -8619,6 +9200,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 1,
     "tags": [
       "attack",
       "non_class_pool",
@@ -8634,6 +9216,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "attack",
       "osty"
@@ -8648,6 +9231,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 1,
     "tags": [
       "skill",
       "non_class_pool",
@@ -8664,6 +9248,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "power"
     ],
@@ -8677,6 +9262,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "attack"
     ],
@@ -8690,6 +9276,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack",
       "melody",
@@ -8706,6 +9293,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -8720,6 +9308,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 3,
     "tags": [
       "attack"
     ],
@@ -8733,6 +9322,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -8746,6 +9336,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "orb"
@@ -8760,6 +9351,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "shiv",
@@ -8775,6 +9367,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -8788,6 +9381,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -8801,6 +9395,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -8818,6 +9413,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "basic",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -8831,6 +9427,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "basic",
+    "cost": 1,
     "tags": [
       "attack",
       "beta_v0114"
@@ -8846,6 +9443,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "basic",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -8859,6 +9457,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "basic",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -8872,6 +9471,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "basic",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -8885,6 +9485,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "basic",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -8898,6 +9499,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -8911,6 +9513,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -8924,6 +9527,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -8937,6 +9541,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 3,
     "tags": [
       "attack"
     ],
@@ -8950,6 +9555,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust"
@@ -8964,6 +9570,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -8977,6 +9584,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "ancient",
+    "cost": 0,
     "tags": [
       "attack",
       "innate"
@@ -8991,6 +9599,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "basic",
+    "cost": 1,
     "tags": [
       "skill",
       "block",
@@ -9006,6 +9615,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -9019,6 +9629,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "attack",
       "non_class_pool",
@@ -9037,6 +9648,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -9050,6 +9662,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power"
     ],
@@ -9063,6 +9676,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "orb"
@@ -9077,6 +9691,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "attack"
     ],
@@ -9090,6 +9705,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 3,
     "tags": [
       "skill",
       "sly",
@@ -9105,6 +9721,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "attack"
     ],
@@ -9118,6 +9735,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -9131,6 +9749,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -9145,6 +9764,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "attack"
     ],
@@ -9158,6 +9778,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -9175,6 +9796,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": "X",
     "tags": [
       "skill",
       "orb"
@@ -9189,6 +9811,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -9202,6 +9825,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "attack",
       "orb"
@@ -9216,6 +9840,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -9229,6 +9854,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill"
     ],
@@ -9242,6 +9868,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "attack",
       "non_class_pool",
@@ -9258,6 +9885,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -9274,6 +9902,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -9290,6 +9919,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -9306,6 +9936,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -9322,6 +9953,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "skill",
       "block"
@@ -9336,6 +9968,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -9352,6 +9985,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -9369,6 +10003,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -9385,6 +10020,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -9402,6 +10038,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "attack",
       "exhaust"
@@ -9416,6 +10053,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -9432,6 +10070,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -9449,6 +10088,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -9466,6 +10106,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "attack",
       "exhaust"
@@ -9480,6 +10121,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "ancient",
+    "cost": 1,
     "tags": [
       "power",
       "stars"
@@ -9494,6 +10136,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "attack",
       "non_class_pool",
@@ -9511,6 +10154,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -9524,6 +10168,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -9540,6 +10185,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -9556,6 +10202,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "attack",
       "non_class_pool",
@@ -9572,6 +10219,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -9588,6 +10236,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust"
@@ -9602,6 +10251,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "attack",
       "exhaust"
@@ -9616,6 +10266,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -9629,6 +10280,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "orb"
@@ -9643,6 +10295,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -9656,6 +10309,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 3,
     "tags": [
       "attack",
       "beta_v0114"
@@ -9671,6 +10325,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "attack",
       "doom"
@@ -9685,6 +10340,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power",
       "discard"
@@ -9699,6 +10355,7 @@
     "category": "card",
     "character": "none",
     "rarity": "event",
+    "cost": 2,
     "tags": [
       "skill",
       "non_class_pool",
@@ -9715,6 +10372,7 @@
     "category": "card",
     "character": "none",
     "rarity": "status",
+    "cost": 1,
     "tags": [
       "status",
       "non_class_pool",
@@ -9730,6 +10388,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power"
     ],
@@ -9743,6 +10402,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -9757,6 +10417,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power",
       "orb"
@@ -9771,6 +10432,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -9785,6 +10447,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack",
       "arrow",
@@ -9801,6 +10464,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "skill",
       "block",
@@ -9816,6 +10480,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "melody",
@@ -9832,6 +10497,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "common",
+    "cost": 0,
     "tags": [
       "skill"
     ],
@@ -9845,6 +10511,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "skill"
     ],
@@ -9858,6 +10525,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "arrow",
@@ -9874,6 +10542,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -9887,6 +10556,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power",
       "exhaust"
@@ -9901,6 +10571,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "block"
@@ -9915,6 +10586,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -9928,6 +10600,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "rare",
+    "cost": 0,
     "tags": [
       "skill",
       "block"
@@ -9942,6 +10615,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill",
       "exhaust",
@@ -9957,6 +10631,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "basic",
+    "cost": 1,
     "tags": [
       "attack",
       "osty"
@@ -9971,6 +10646,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power",
       "block"
@@ -9985,6 +10661,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "attack"
     ],
@@ -9998,6 +10675,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "common",
+    "cost": 2,
     "tags": [
       "skill",
       "sly",
@@ -10014,6 +10692,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "skill",
       "shiv"
@@ -10028,6 +10707,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "attack"
     ],
@@ -10041,6 +10721,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "common",
+    "cost": 2,
     "tags": [
       "attack"
     ],
@@ -10054,6 +10735,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "beta_v0114"
@@ -10069,6 +10751,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -10082,6 +10765,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "basic",
+    "cost": 1,
     "tags": [
       "skill",
       "stars"
@@ -10096,6 +10780,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power"
     ],
@@ -10109,6 +10794,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "power",
       "melody",
@@ -10125,6 +10811,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "emotion",
@@ -10141,6 +10828,7 @@
     "category": "card",
     "character": "none",
     "rarity": "status",
+    "cost": "unplayable",
     "tags": [
       "status",
       "non_class_pool",
@@ -10157,6 +10845,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "power",
       "ethereal"
@@ -10171,6 +10860,7 @@
     "category": "card",
     "character": "colorless",
     "rarity": "uncommon",
+    "cost": "X",
     "tags": [
       "attack"
     ],
@@ -10184,6 +10874,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "rare",
+    "cost": 3,
     "tags": [
       "skill",
       "exhaust",
@@ -10199,6 +10890,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 2,
     "tags": [
       "attack",
       "melody",
@@ -10215,6 +10907,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "attack",
       "block",
@@ -10231,6 +10924,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "attack",
       "block",
@@ -10247,6 +10941,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "beta_v0114"
@@ -10262,6 +10957,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "attack",
       "beta_v0114"
@@ -10277,6 +10973,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "beta_v0114"
@@ -10292,6 +10989,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "attack",
       "melody",
@@ -10308,6 +11006,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack",
       "beta_v0114"
@@ -10323,6 +11022,7 @@
     "category": "card",
     "character": "none",
     "rarity": "status",
+    "cost": "unplayable",
     "tags": [
       "status",
       "non_class_pool",
@@ -10338,6 +11038,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "rare",
+    "cost": 2,
     "tags": [
       "power",
       "discard"
@@ -10352,6 +11053,7 @@
     "category": "card",
     "character": "none",
     "rarity": "token",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -10369,6 +11071,7 @@
     "category": "card",
     "character": "ironclad",
     "rarity": "uncommon",
+    "cost": "X",
     "tags": [
       "attack"
     ],
@@ -10382,6 +11085,7 @@
     "category": "card",
     "character": "none",
     "rarity": "ancient",
+    "cost": 2,
     "tags": [
       "attack",
       "non_class_pool",
@@ -10398,6 +11102,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "block",
@@ -10415,6 +11120,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "exhaust"
@@ -10429,6 +11135,7 @@
     "category": "card",
     "character": "none",
     "rarity": "ancient",
+    "cost": 0,
     "tags": [
       "skill",
       "non_class_pool",
@@ -10445,6 +11152,7 @@
     "category": "card",
     "character": "necrobinder",
     "rarity": "common",
+    "cost": 0,
     "tags": [
       "skill",
       "exhaust"
@@ -10459,6 +11167,7 @@
     "category": "card",
     "character": "none",
     "rarity": "status",
+    "cost": "unplayable",
     "tags": [
       "status",
       "non_class_pool",
@@ -10474,6 +11183,7 @@
     "category": "card",
     "character": "none",
     "rarity": "status",
+    "cost": "unplayable",
     "tags": [
       "status",
       "non_class_pool",
@@ -10489,6 +11199,7 @@
     "category": "card",
     "character": "silent",
     "rarity": "ancient",
+    "cost": 3,
     "tags": [
       "power"
     ],
@@ -10502,6 +11213,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 0,
     "tags": [
       "skill",
       "beta_v0114"
@@ -10517,6 +11229,7 @@
     "category": "card",
     "character": "none",
     "rarity": "curse",
+    "cost": "unplayable",
     "tags": [
       "curse",
       "non_class_pool",
@@ -10533,6 +11246,7 @@
     "category": "card",
     "character": "regent",
     "rarity": "common",
+    "cost": 1,
     "tags": [
       "attack"
     ],
@@ -10546,6 +11260,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "rare",
+    "cost": 1,
     "tags": [
       "power",
       "arrow",
@@ -10562,6 +11277,7 @@
     "category": "card",
     "character": "fool",
     "rarity": "uncommon",
+    "cost": 1,
     "tags": [
       "skill",
       "beta_v0114"
@@ -10577,6 +11293,7 @@
     "category": "card",
     "character": "defect",
     "rarity": "basic",
+    "cost": 1,
     "tags": [
       "skill",
       "orb"

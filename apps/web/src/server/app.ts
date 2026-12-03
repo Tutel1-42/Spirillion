@@ -29,6 +29,7 @@ import {
   SubmitFeedbackRequestSchema,
   GuessRequestSchema,
   TimeoutRequestSchema,
+  UpdateFeedbackStatusRequestSchema,
   type AdminFeedbackListResponse,
   type ApiError,
   type ApiErrorCode,
@@ -260,7 +261,6 @@ export function createSpirillionApp(
   const now = deps?.now ?? (() => Date.now());
   const rateLimitMax = deps?.rateLimitMax ?? DEFAULT_RATE_LIMIT_MAX;
   const injectedCache = deps?.compiledRoundsCache ?? new Map<string, CompiledRoundData>();
-  const requestBuckets = new Map<string, number[]>();
 
   let injectedRuntime: AppRuntime | null = null;
   if (deps?.storage) {
@@ -323,14 +323,19 @@ export function createSpirillionApp(
       c.header("Set-Cookie", setCookieHeader);
     }
 
-    const nowMs = now();
-    const cutoff = nowMs - RATE_LIMIT_WINDOW_MS;
-    const existingTimestamps = requestBuckets.get(playerTokenHash) ?? [];
-    const recentTimestamps = existingTimestamps.filter((ts) => ts > cutoff);
+    const runtime = await resolveRuntime();
+    c.set("runtime", runtime);
 
-    if (recentTimestamps.length >= rateLimitMax) {
-      requestBuckets.set(playerTokenHash, recentTimestamps);
-      c.header("Retry-After", "60");
+    const nowMs = now();
+    const rateLimit = await runtime.storage.rateLimiter.consume(
+      playerTokenHash,
+      rateLimitMax,
+      RATE_LIMIT_WINDOW_MS,
+      nowMs,
+    );
+
+    if (!rateLimit.allowed) {
+      c.header("Retry-After", String(rateLimit.retryAfterSec));
       return c.json(
         buildErrorPayload(
           API_ERROR_CODES.RATE_LIMITED,
@@ -339,12 +344,6 @@ export function createSpirillionApp(
         429,
       );
     }
-
-    recentTimestamps.push(nowMs);
-    requestBuckets.set(playerTokenHash, recentTimestamps);
-
-    const runtime = await resolveRuntime();
-    c.set("runtime", runtime);
 
     await next();
   });
@@ -359,6 +358,25 @@ export function createSpirillionApp(
     });
   });
 
+  api.get("/ready", async (c) => {
+    const nowMs = now();
+    const runtime = c.get("runtime");
+    const status = await runtime.storage.ping();
+    const ok = status.postgres && status.redis;
+    return c.json(
+      {
+        ok,
+        storage: status.storage,
+        postgres: status.postgres,
+        redis: status.redis,
+        branch: CATALOG_BRANCH,
+        patchVersion: CATALOG_PATCH_VERSION,
+        serverNow: new Date(nowMs).toISOString(),
+      },
+      ok ? 200 : 503,
+    );
+  });
+
   api.get("/puzzles/daily", async (c) => {
     const nowMs = now();
     const utcDate = getUtcDateString(nowMs);
@@ -367,6 +385,7 @@ export function createSpirillionApp(
 
     const { puzzle, scheduledDate } = await resolveDailyPuzzle(
       runtime.storage.catalogRepo,
+      runtime.catalog,
       utcDate,
     );
     const prompts = extractPuzzlePrompts(puzzle, runtime.catalog);
@@ -388,6 +407,7 @@ export function createSpirillionApp(
 
   api.get("/puzzles/archive", async (c) => {
     const nowMs = now();
+    const todayUtc = getUtcDateString(nowMs);
     const runtime = c.get("runtime");
     const playerTokenHash = c.get("playerTokenHash");
 
@@ -396,11 +416,26 @@ export function createSpirillionApp(
       runtime.storage.sessionRepo.listPlayerArchiveProgress(playerTokenHash),
     ]);
 
+    const archivePacks = allPuzzles.filter((p) => p.mode === "archive");
+    const pastDailies = allPuzzles
+      .filter(
+        (p) =>
+          p.mode === "daily" &&
+          p.scheduledDate !== null &&
+          p.scheduledDate < todayUtc,
+      )
+      .sort((a, b) =>
+        (b.scheduledDate ?? "").localeCompare(a.scheduledDate ?? ""),
+      )
+      .slice(0, 30);
+
+    const visiblePuzzles = [...archivePacks, ...pastDailies];
+
     const progressByPuzzleId = new Map(
       progressList.map((entry) => [entry.puzzleId, entry]),
     );
 
-    const items: ArchivePuzzleItem[] = allPuzzles.map((puzzle) => {
+    const items: ArchivePuzzleItem[] = visiblePuzzles.map((puzzle) => {
       const prompts = extractPuzzlePrompts(puzzle, runtime.catalog);
       const progress = progressByPuzzleId.get(puzzle.id);
       return {
@@ -1100,6 +1135,45 @@ export function createSpirillionApp(
     };
 
     return c.json(payload, 200);
+  });
+
+  api.patch("/admin/feedback/:id", async (c) => {
+    const expectedKey =
+      deps?.adminKey ?? process.env.SPIRILLION_ADMIN_KEY?.trim();
+    const authHeader = c.req.header("authorization") ?? "";
+    const providedKey = authHeader.startsWith("Bearer ")
+      ? authHeader.slice("Bearer ".length).trim()
+      : "";
+
+    if (
+      !expectedKey ||
+      !providedKey ||
+      !constantTimeSecretEqual(expectedKey, providedKey)
+    ) {
+      throw new HttpApiError(
+        403,
+        API_ERROR_CODES.FORBIDDEN,
+        "Valid admin bearer key is required.",
+      );
+    }
+
+    const body = await parseJsonBody(c, UpdateFeedbackStatusRequestSchema);
+    const feedbackId = c.req.param("id");
+    const runtime = c.get("runtime");
+
+    const updated = await runtime.storage.feedbackRepo.updateFeedbackStatus(
+      feedbackId,
+      body.status,
+    );
+    if (!updated) {
+      throw new HttpApiError(
+        404,
+        API_ERROR_CODES.NOT_FOUND,
+        `Feedback "${feedbackId}" was not found.`,
+      );
+    }
+
+    return c.json({ feedback: toRunFeedbackSummary(updated) }, 200);
   });
 
   return root;

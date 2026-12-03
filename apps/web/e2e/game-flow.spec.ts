@@ -4,59 +4,24 @@ import {
   type BrowserContext,
   type Page,
 } from "@playwright/test";
+import { compilePromptAnswers, loadDefaultCatalog } from "@spirillion/catalog";
 
-/**
- * Guaranteed valid Slay the Spire 2 Beta v0.114.0 entity answers
- * keyed by prompt title across all 20 catalog prompts (multiple candidates
- * so overlapping prompts never reuse an already-locked entity in the same run).
- */
-const VALID_ANSWERS_BY_PROMPT_TITLE: Record<string, string[]> = {
-  "Name an Ironclad Card": ["Bash", "Anger", "Impervious", "Offering"],
-  "Name a Silent Card": ["Outbreak", "Neutralize", "Backflip", "Adrenaline"],
-  "Name a Defect Card": ["Subroutine", "Ball Lightning", "Glacier", "Echo Form"],
-  "Name a Fool Card": ["Optimism", "Twin Shot", "Mythic Form", "Arrow Stab"],
-  "Name a Necrobinder, Regent, or Fool Card": [
-    "Afterlife",
-    "Pillar of Creation",
-    "Florescence",
-  ],
-  "Name a Card with Exhaust": ["True Grit", "Offering", "Adrenaline", "Apotheosis"],
-  "Name a Power Card": ["Dark Embrace", "Demon Form", "Echo Form", "Wraith Form"],
-  "Name an Attack Card": ["Bludgeon", "Adaptive Strike", "All for One", "Ashen Strike"],
-  "Name a Skill Card": ["Armaments", "Shrug It Off", "Acrobatics", "Hologram"],
-  "Name a Card that Gains Block": ["Body Slam", "Iron Wave", "Survivor", "Leap"],
-  "Name a Relic": ["Burning Blood", "Anchor", "Akabeko", "Vajra"],
-  "Name an Ancient Relic": [
-    "Alchemical Coffer",
-    "Astrolabe",
-    "Runic Pyramid",
-    "Snecko Eye",
-  ],
-  "Name a Potion": ["Fire Potion", "Block Potion", "Strength Potion", "Ambergris"],
-  "Name a Slay the Spire 2 Boss": [
-    "Vantom",
-    "Waterfall Giant",
-    "Ceremonial Beast",
-    "Lagavulin Matriarch",
-  ],
-  "Name a Slay the Spire 2 Elite": ["Bygone Effigy", "Byrdonis", "Terror Eel"],
-  "Name an Act 1 Enemy, Elite, or Boss": ["Vine Shambler", "Fogmog", "Kin Priest"],
-  "Name an Act 2 Hive Enemy, Elite, or Boss": [
-    "The Insatiable",
-    "Knowledge Demon",
-    "Tunneler",
-  ],
-  "Name an Act 3 Glory Enemy, Elite, or Boss": ["Queen", "Test Subject", "Aeonglass"],
-  "Name a Poison or Orb Card": ["Deadly Poison", "Bouncing Flask", "Zap"],
-  "Name a Shiv, Discard, or Sly Card": ["Blade Dance", "Cloak and Dagger", "Acrobatics"],
-};
+const DEFAULT_CATALOG = loadDefaultCatalog();
+const ANSWERS_BY_PROMPT_TITLE = new Map<string, string[]>(
+  DEFAULT_CATALOG.prompts.map((prompt) => [
+    prompt.title.trim(),
+    compilePromptAnswers(prompt, DEFAULT_CATALOG.entities)
+      .filter((entity) => !entity.legacy)
+      .map((entity) => entity.name),
+  ]),
+);
 
 function resolveAnswerForPrompt(
   promptTitle: string,
   usedAnswers: Set<string>,
 ): string {
   const trimmed = promptTitle.trim();
-  const candidates = VALID_ANSWERS_BY_PROMPT_TITLE[trimmed];
+  const candidates = ANSWERS_BY_PROMPT_TITLE.get(trimmed);
   if (!candidates || candidates.length === 0) {
     throw new Error(`No E2E lookup answer mapped for prompt: "${trimmed}"`);
   }

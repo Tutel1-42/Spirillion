@@ -265,6 +265,13 @@ export const RevealResponseSchema = z.object({
 });
 export type RevealResponse = z.infer<typeof RevealResponseSchema>;
 
+export const UpdateFeedbackStatusRequestSchema = z.object({
+  status: FeedbackStatusSchema,
+});
+export type UpdateFeedbackStatusRequest = z.infer<
+  typeof UpdateFeedbackStatusRequestSchema
+>;
+
 export const ApiErrorSchema = z.object({
   error: z.object({
     code: z.string(),

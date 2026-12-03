@@ -2,7 +2,7 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import Redis from "ioredis";
 import postgres from "postgres";
 import * as schema from "./schema.js";
-import type { StorageBundle } from "./ports.js";
+import type { RateLimiter, StorageBundle } from "./ports.js";
 import { createInMemoryStorage } from "./repositories/in-memory.js";
 import { PostgresCatalogRepository } from "./repositories/postgres-catalog.js";
 import { PostgresFeedbackRepository } from "./repositories/postgres-feedback.js";
@@ -15,13 +15,48 @@ export interface PostgresRedisStorageConfig {
   enablePostgresStatsMirror?: boolean;
 }
 
+class RedisRateLimiter implements RateLimiter {
+  constructor(private readonly redis: Redis) {}
+
+  async consume(
+    key: string,
+    limit: number,
+    windowMs: number,
+    nowMs = Date.now(),
+  ) {
+    const windowId = Math.floor(nowMs / windowMs);
+    const redisKey = `spirillion:rl:${key}:${windowId}`;
+    const tx = this.redis.multi();
+    tx.incr(redisKey);
+    tx.pexpire(redisKey, windowMs + 5_000, "NX");
+    const res = await tx.exec();
+    const count = Number(res?.[0]?.[1] ?? 1);
+    const allowed = count <= limit;
+    const retryAfterSec = allowed
+      ? 0
+      : Math.max(1, Math.ceil(((windowId + 1) * windowMs - nowMs) / 1000));
+    return {
+      allowed,
+      remaining: Math.max(0, limit - count),
+      retryAfterSec,
+    };
+  }
+}
+
 export function createPostgresRedisStorage(
   config: PostgresRedisStorageConfig,
 ): StorageBundle {
-  const sqlClient = postgres(config.databaseUrl);
+  const sqlClient = postgres(config.databaseUrl, {
+    max: 10,
+    idle_timeout: 20,
+    connect_timeout: 10,
+  });
   const db = drizzle(sqlClient, { schema });
+  const isTlsRedis = config.redisUrl.trim().toLowerCase().startsWith("rediss://");
   const redis = new Redis(config.redisUrl, {
     maxRetriesPerRequest: 3,
+    enableReadyCheck: true,
+    ...(isTlsRedis ? { tls: {} } : {}),
   });
 
   return {
@@ -32,6 +67,21 @@ export function createPostgresRedisStorage(
       config.enablePostgresStatsMirror ? { db } : undefined,
     ),
     feedbackRepo: new PostgresFeedbackRepository(db),
+    rateLimiter: new RedisRateLimiter(redis),
+    async ping() {
+      const [pgOk, redisOk] = await Promise.all([
+        sqlClient`SELECT 1`.then(() => true).catch(() => false),
+        redis
+          .ping()
+          .then((reply) => reply === "PONG")
+          .catch(() => false),
+      ]);
+      return {
+        storage: "postgres-redis",
+        postgres: pgOk,
+        redis: redisOk,
+      };
+    },
     async close() {
       await Promise.all([
         sqlClient.end({ timeout: 5 }),

@@ -10,6 +10,8 @@ import {
   type CreateSessionInput,
   type FeedbackRepository,
   type PlayerArchiveProgress,
+  type RateLimitResult,
+  type RateLimiter,
   type RarityStatsStore,
   type RoundAllGuessCounts,
   type RoundEntityStats,
@@ -138,6 +140,17 @@ export class InMemoryCatalogRepository implements CatalogRepository {
       results.push(clonePuzzle(record));
     }
     return results;
+  }
+
+  async createPuzzleIfAbsent(
+    input: UpsertPuzzleInput,
+  ): Promise<StoredPuzzleRecord> {
+    const existing = this.puzzles.get(input.id);
+    if (existing) {
+      return clonePuzzle(existing);
+    }
+    const [created] = await this.upsertPuzzles([input]);
+    return created!;
   }
 
   async listPuzzles(mode?: GameMode): Promise<StoredPuzzleRecord[]> {
@@ -552,6 +565,64 @@ export class InMemoryFeedbackRepository implements FeedbackRepository {
     items.sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
     return items.slice(0, limit).map(cloneFeedback);
   }
+
+  async updateFeedbackStatus(
+    id: string,
+    status: FeedbackStatus,
+  ): Promise<StoredRunFeedbackRecord | null> {
+    for (const [sessionId, record] of this.bySessionId.entries()) {
+      if (record.id === id) {
+        const updated: StoredRunFeedbackRecord = {
+          ...record,
+          status,
+          updatedAt: new Date(),
+        };
+        this.bySessionId.set(sessionId, updated);
+        return cloneFeedback(updated);
+      }
+    }
+    return null;
+  }
+}
+
+class InMemoryRateLimiter implements RateLimiter {
+  private readonly buckets = new Map<string, number[]>();
+  private readonly maxKeys = 5_000;
+
+  async consume(
+    key: string,
+    limit: number,
+    windowMs: number,
+    nowMs = Date.now(),
+  ): Promise<RateLimitResult> {
+    const cutoff = nowMs - windowMs;
+    const existing = this.buckets.get(key) ?? [];
+    const recent = existing.filter((ts) => ts > cutoff);
+
+    if (recent.length >= limit) {
+      this.buckets.set(key, recent);
+      const oldest = recent[0] ?? nowMs;
+      const retryAfterSec = Math.max(1, Math.ceil((oldest + windowMs - nowMs) / 1000));
+      return { allowed: false, remaining: 0, retryAfterSec };
+    }
+
+    recent.push(nowMs);
+    this.buckets.set(key, recent);
+
+    if (this.buckets.size > this.maxKeys) {
+      for (const [k, timestamps] of this.buckets.entries()) {
+        if (timestamps.every((ts) => ts <= cutoff)) {
+          this.buckets.delete(k);
+        }
+      }
+    }
+
+    return {
+      allowed: true,
+      remaining: Math.max(0, limit - recent.length),
+      retryAfterSec: 0,
+    };
+  }
 }
 
 export function createInMemoryStorage(): StorageBundle {
@@ -560,6 +631,14 @@ export function createInMemoryStorage(): StorageBundle {
     sessionRepo: new InMemorySessionRepository(),
     statsStore: new InMemoryRarityStatsStore(),
     feedbackRepo: new InMemoryFeedbackRepository(),
+    rateLimiter: new InMemoryRateLimiter(),
+    async ping() {
+      return {
+        storage: "memory",
+        postgres: true,
+        redis: true,
+      };
+    },
     async close() {
       // No external resources to close for in-memory storage.
     },

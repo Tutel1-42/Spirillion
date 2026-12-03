@@ -4,7 +4,7 @@
     "slug": "daily-spire-standard-1",
     "title": "Ascension Roll Call",
     "description": "A balanced 7-round Spire tour mixing classic class cards, relics, potions, and Act 1 threats.",
-    "mode": "daily",
+    "mode": "archive",
     "branch": "beta",
     "patchVersion": "v0.114.0",
     "roundPromptIds": [
@@ -22,7 +22,7 @@
     "slug": "daily-beta-spotlight-2",
     "title": "Beta v0.114.0 Spotlight",
     "description": "Tests your knowledge of The Fool, Necrobinder, Regent, Ancients, and deep Spire encounters.",
-    "mode": "daily",
+    "mode": "archive",
     "branch": "beta",
     "patchVersion": "v0.114.0",
     "roundPromptIds": [
@@ -40,7 +40,7 @@
     "slug": "daily-endgame-gauntlet-3",
     "title": "Heart & Glory Gauntlet",
     "description": "High-stakes mechanics and late-act monsters for seasoned Spire climbers.",
-    "mode": "daily",
+    "mode": "archive",
     "branch": "beta",
     "patchVersion": "v0.114.0",
     "roundPromptIds": [

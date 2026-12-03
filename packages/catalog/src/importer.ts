@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { CharacterId, EntityCategory } from "@spirillion/shared";
 import {
   type ActId,
+  CardCostSchema,
   type CatalogEntity,
   CatalogEntitySchema,
 } from "./schema.js";
@@ -14,6 +15,7 @@ const SpireCodexRecordSchema = z.object({
   type: z.string().trim().min(1),
   character: z.string().trim().optional(),
   rarity: z.string().trim().optional(),
+  cost: CardCostSchema.optional(),
   keywords: z.array(z.string()).optional(),
   description: z.string().optional(),
   act: z.string().trim().optional(),
@@ -247,6 +249,7 @@ export function importEntities(
         category,
         character,
         rarity,
+        ...(record.cost !== undefined ? { cost: record.cost } : {}),
         act,
         tags: buildTags(record, extraTag),
         aliases: (record.aliases ?? []).map((a) => a.trim()).filter(Boolean),

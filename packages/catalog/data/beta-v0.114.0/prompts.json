@@ -4,6 +4,7 @@
     "title": "Name an Ironclad Card",
     "subtitle": "Any card belonging to the Ironclad pool",
     "categoryHint": "card",
+    "bucket": "class_card",
     "filter": {
       "categories": ["card"],
       "characters": ["ironclad"]
@@ -14,6 +15,7 @@
     "title": "Name a Silent Card",
     "subtitle": "Any card belonging to the Silent pool",
     "categoryHint": "card",
+    "bucket": "class_card",
     "filter": {
       "categories": ["card"],
       "characters": ["silent"]
@@ -24,6 +26,7 @@
     "title": "Name a Defect Card",
     "subtitle": "Any card belonging to the Defect pool",
     "categoryHint": "card",
+    "bucket": "class_card",
     "filter": {
       "categories": ["card"],
       "characters": ["defect"]
@@ -34,6 +37,7 @@
     "title": "Name a Fool Card",
     "subtitle": "Beta v0.114.0 cards for The Fool",
     "categoryHint": "card",
+    "bucket": "class_card",
     "filter": {
       "categories": ["card"],
       "characters": ["fool"]
@@ -44,6 +48,7 @@
     "title": "Name a Necrobinder, Regent, or Fool Card",
     "subtitle": "Cards from the new Slay the Spire 2 classes",
     "categoryHint": "card",
+    "bucket": "class_card",
     "filter": {
       "categories": ["card"],
       "characters": ["necrobinder", "regent", "fool"]
@@ -54,6 +59,7 @@
     "title": "Name a Card with Exhaust",
     "subtitle": "Any card that exhausts or is built around Exhaust",
     "categoryHint": "card",
+    "bucket": "card_mechanic",
     "filter": {
       "categories": ["card"],
       "tagsAny": ["exhaust"]
@@ -64,6 +70,7 @@
     "title": "Name a Power Card",
     "subtitle": "Any Power card from any playable class",
     "categoryHint": "card",
+    "bucket": "card_rarity_cost",
     "filter": {
       "categories": ["card"],
       "tagsAny": ["power"]
@@ -74,6 +81,7 @@
     "title": "Name an Attack Card",
     "subtitle": "Any Attack card from any playable class",
     "categoryHint": "card",
+    "bucket": "card_rarity_cost",
     "filter": {
       "categories": ["card"],
       "tagsAny": ["attack"]
@@ -84,6 +92,7 @@
     "title": "Name a Skill Card",
     "subtitle": "Any Skill card from any playable class",
     "categoryHint": "card",
+    "bucket": "card_rarity_cost",
     "filter": {
       "categories": ["card"],
       "tagsAny": ["skill"]
@@ -94,6 +103,7 @@
     "title": "Name a Card that Gains Block",
     "subtitle": "Attacks, Skills, or Powers that grant or scale Block",
     "categoryHint": "card",
+    "bucket": "card_mechanic",
     "filter": {
       "categories": ["card"],
       "tagsAny": ["block"]
@@ -104,6 +114,7 @@
     "title": "Name a Relic",
     "subtitle": "Any Starter, Common, Uncommon, Rare, Shop, Event, or Ancient relic",
     "categoryHint": "relic",
+    "bucket": "relic",
     "filter": {
       "categories": ["relic"]
     }
@@ -113,6 +124,7 @@
     "title": "Name an Ancient Relic",
     "subtitle": "Relics granted by the Ancients",
     "categoryHint": "relic",
+    "bucket": "relic",
     "filter": {
       "categories": ["relic"],
       "rarities": ["ancient"]
@@ -123,6 +135,7 @@
     "title": "Name a Potion",
     "subtitle": "Any brewable or lootable combat potion",
     "categoryHint": "potion",
+    "bucket": "potion",
     "filter": {
       "categories": ["potion"]
     }
@@ -132,6 +145,7 @@
     "title": "Name a Slay the Spire 2 Boss",
     "subtitle": "Act bosses across Overgrowth, Underdocks, Hive, and Glory",
     "categoryHint": "boss",
+    "bucket": "encounter",
     "filter": {
       "categories": ["boss"]
     }
@@ -141,6 +155,7 @@
     "title": "Name a Slay the Spire 2 Elite",
     "subtitle": "Elite encounters across all Slay the Spire 2 acts",
     "categoryHint": "elite",
+    "bucket": "encounter",
     "filter": {
       "categories": ["elite"]
     }
@@ -150,6 +165,7 @@
     "title": "Name an Act 1 Enemy, Elite, or Boss",
     "subtitle": "Encounters found in Overgrowth or Underdocks",
     "categoryHint": "mixed",
+    "bucket": "encounter",
     "filter": {
       "categories": ["enemy", "elite", "boss"],
       "acts": ["act1_overgrowth", "act1_underdocks"]
@@ -160,6 +176,7 @@
     "title": "Name an Act 2 Hive Enemy, Elite, or Boss",
     "subtitle": "Encounters lurking inside The Hive",
     "categoryHint": "mixed",
+    "bucket": "encounter",
     "filter": {
       "categories": ["enemy", "elite", "boss"],
       "acts": ["act2_hive"]
@@ -170,6 +187,7 @@
     "title": "Name an Act 3 Glory Enemy, Elite, or Boss",
     "subtitle": "Encounters guarding The Glory",
     "categoryHint": "mixed",
+    "bucket": "encounter",
     "filter": {
       "categories": ["enemy", "elite", "boss"],
       "acts": ["act3_glory"]
@@ -180,6 +198,7 @@
     "title": "Name a Poison or Orb Card",
     "subtitle": "Cards tied to Poison stacks or channeling/evoking Orbs",
     "categoryHint": "card",
+    "bucket": "card_mechanic",
     "filter": {
       "categories": ["card"],
       "tagsAny": ["poison", "orb"]
@@ -190,9 +209,776 @@
     "title": "Name a Shiv, Discard, or Sly Card",
     "subtitle": "Cards that use Shivs, discard cards, or use Sly (excludes Discard Pile-only cards)",
     "categoryHint": "card",
+    "bucket": "card_mechanic",
     "filter": {
       "categories": ["card"],
       "tagsAny": ["shiv", "discard", "sly"]
+    }
+  },
+  {
+    "id": "prompt-necrobinder-card",
+    "title": "Name a Necrobinder Card",
+    "subtitle": "Any card belonging to the Necrobinder pool",
+    "categoryHint": "card",
+    "bucket": "class_card",
+    "filter": {
+      "categories": ["card"],
+      "characters": ["necrobinder"]
+    }
+  },
+  {
+    "id": "prompt-regent-card",
+    "title": "Name a Regent Card",
+    "subtitle": "Any card belonging to the Regent pool",
+    "categoryHint": "card",
+    "bucket": "class_card",
+    "filter": {
+      "categories": ["card"],
+      "characters": ["regent"]
+    }
+  },
+  {
+    "id": "prompt-colorless-card",
+    "title": "Name a Colorless Card",
+    "subtitle": "Neutral cards available to any class",
+    "categoryHint": "card",
+    "bucket": "class_card",
+    "filter": {
+      "categories": ["card"],
+      "characters": ["colorless"]
+    }
+  },
+  {
+    "id": "prompt-status-or-curse-card",
+    "title": "Name a Status or Curse Card",
+    "subtitle": "Burdens, Burns, Wounds, Dazed, and Curses",
+    "categoryHint": "card",
+    "bucket": "class_card",
+    "filter": {
+      "categories": ["card"],
+      "rarities": ["status", "curse"]
+    }
+  },
+  {
+    "id": "prompt-ironclad-attack",
+    "title": "Name an Ironclad Attack",
+    "subtitle": "Attack cards belonging to the Ironclad",
+    "categoryHint": "card",
+    "bucket": "class_card",
+    "filter": {
+      "categories": ["card"],
+      "characters": ["ironclad"],
+      "tagsAll": ["attack"]
+    }
+  },
+  {
+    "id": "prompt-ironclad-skill",
+    "title": "Name an Ironclad Skill",
+    "subtitle": "Skill cards belonging to the Ironclad",
+    "categoryHint": "card",
+    "bucket": "class_card",
+    "filter": {
+      "categories": ["card"],
+      "characters": ["ironclad"],
+      "tagsAll": ["skill"]
+    }
+  },
+  {
+    "id": "prompt-silent-attack",
+    "title": "Name a Silent Attack",
+    "subtitle": "Attack cards belonging to the Silent",
+    "categoryHint": "card",
+    "bucket": "class_card",
+    "filter": {
+      "categories": ["card"],
+      "characters": ["silent"],
+      "tagsAll": ["attack"]
+    }
+  },
+  {
+    "id": "prompt-silent-skill",
+    "title": "Name a Silent Skill",
+    "subtitle": "Skill cards belonging to the Silent",
+    "categoryHint": "card",
+    "bucket": "class_card",
+    "filter": {
+      "categories": ["card"],
+      "characters": ["silent"],
+      "tagsAll": ["skill"]
+    }
+  },
+  {
+    "id": "prompt-defect-attack",
+    "title": "Name a Defect Attack",
+    "subtitle": "Attack cards belonging to the Defect",
+    "categoryHint": "card",
+    "bucket": "class_card",
+    "filter": {
+      "categories": ["card"],
+      "characters": ["defect"],
+      "tagsAll": ["attack"]
+    }
+  },
+  {
+    "id": "prompt-defect-skill",
+    "title": "Name a Defect Skill",
+    "subtitle": "Skill cards belonging to the Defect",
+    "categoryHint": "card",
+    "bucket": "class_card",
+    "filter": {
+      "categories": ["card"],
+      "characters": ["defect"],
+      "tagsAll": ["skill"]
+    }
+  },
+  {
+    "id": "prompt-necrobinder-attack",
+    "title": "Name a Necrobinder Attack",
+    "subtitle": "Attack cards belonging to the Necrobinder",
+    "categoryHint": "card",
+    "bucket": "class_card",
+    "filter": {
+      "categories": ["card"],
+      "characters": ["necrobinder"],
+      "tagsAll": ["attack"]
+    }
+  },
+  {
+    "id": "prompt-necrobinder-skill",
+    "title": "Name a Necrobinder Skill",
+    "subtitle": "Skill cards belonging to the Necrobinder",
+    "categoryHint": "card",
+    "bucket": "class_card",
+    "filter": {
+      "categories": ["card"],
+      "characters": ["necrobinder"],
+      "tagsAll": ["skill"]
+    }
+  },
+  {
+    "id": "prompt-regent-attack",
+    "title": "Name a Regent Attack",
+    "subtitle": "Attack cards belonging to the Regent",
+    "categoryHint": "card",
+    "bucket": "class_card",
+    "filter": {
+      "categories": ["card"],
+      "characters": ["regent"],
+      "tagsAll": ["attack"]
+    }
+  },
+  {
+    "id": "prompt-regent-skill",
+    "title": "Name a Regent Skill",
+    "subtitle": "Skill cards belonging to the Regent",
+    "categoryHint": "card",
+    "bucket": "class_card",
+    "filter": {
+      "categories": ["card"],
+      "characters": ["regent"],
+      "tagsAll": ["skill"]
+    }
+  },
+  {
+    "id": "prompt-fool-attack",
+    "title": "Name a Fool Attack",
+    "subtitle": "Attack cards belonging to The Fool",
+    "categoryHint": "card",
+    "bucket": "class_card",
+    "filter": {
+      "categories": ["card"],
+      "characters": ["fool"],
+      "tagsAll": ["attack"]
+    }
+  },
+  {
+    "id": "prompt-fool-skill",
+    "title": "Name a Fool Skill",
+    "subtitle": "Skill cards belonging to The Fool",
+    "categoryHint": "card",
+    "bucket": "class_card",
+    "filter": {
+      "categories": ["card"],
+      "characters": ["fool"],
+      "tagsAll": ["skill"]
+    }
+  },
+  {
+    "id": "prompt-common-card",
+    "title": "Name a Common Card",
+    "subtitle": "Any Common-rarity card from any class",
+    "categoryHint": "card",
+    "bucket": "card_rarity_cost",
+    "filter": {
+      "categories": ["card"],
+      "rarities": ["common"]
+    }
+  },
+  {
+    "id": "prompt-uncommon-card",
+    "title": "Name an Uncommon Card",
+    "subtitle": "Any Uncommon-rarity card from any class",
+    "categoryHint": "card",
+    "bucket": "card_rarity_cost",
+    "filter": {
+      "categories": ["card"],
+      "rarities": ["uncommon"]
+    }
+  },
+  {
+    "id": "prompt-rare-card",
+    "title": "Name a Rare Card",
+    "subtitle": "Any Rare-rarity card from any class",
+    "categoryHint": "card",
+    "bucket": "card_rarity_cost",
+    "filter": {
+      "categories": ["card"],
+      "rarities": ["rare"]
+    }
+  },
+  {
+    "id": "prompt-0-cost-card",
+    "title": "Name a 0-Cost Card",
+    "subtitle": "Cards that cost 0 Energy to play (unupgraded)",
+    "categoryHint": "card",
+    "bucket": "card_rarity_cost",
+    "filter": {
+      "categories": ["card"],
+      "costs": [0]
+    }
+  },
+  {
+    "id": "prompt-1-cost-card",
+    "title": "Name a 1-Cost Card",
+    "subtitle": "Cards that cost 1 Energy to play (unupgraded)",
+    "categoryHint": "card",
+    "bucket": "card_rarity_cost",
+    "filter": {
+      "categories": ["card"],
+      "costs": [1]
+    }
+  },
+  {
+    "id": "prompt-2-plus-cost-card",
+    "title": "Name a 2+ Cost Card",
+    "subtitle": "Heavy cards costing 2 or more Energy (unupgraded)",
+    "categoryHint": "card",
+    "bucket": "card_rarity_cost",
+    "filter": {
+      "categories": ["card"],
+      "minCost": 2
+    }
+  },
+  {
+    "id": "prompt-3-plus-cost-card",
+    "title": "Name a 3+ Cost Card",
+    "subtitle": "High-impact cards costing 3 or more Energy (unupgraded)",
+    "categoryHint": "card",
+    "bucket": "card_rarity_cost",
+    "filter": {
+      "categories": ["card"],
+      "minCost": 3
+    }
+  },
+  {
+    "id": "prompt-x-cost-card",
+    "title": "Name an X-Cost Card",
+    "subtitle": "Cards that spend all remaining Energy (X-cost)",
+    "categoryHint": "card",
+    "bucket": "card_rarity_cost",
+    "filter": {
+      "categories": ["card"],
+      "costs": ["X"]
+    }
+  },
+  {
+    "id": "prompt-rare-attack",
+    "title": "Name a Rare Attack",
+    "subtitle": "Rare-rarity Attack cards from any class",
+    "categoryHint": "card",
+    "bucket": "card_rarity_cost",
+    "filter": {
+      "categories": ["card"],
+      "rarities": ["rare"],
+      "tagsAll": ["attack"]
+    }
+  },
+  {
+    "id": "prompt-rare-skill",
+    "title": "Name a Rare Skill",
+    "subtitle": "Rare-rarity Skill cards from any class",
+    "categoryHint": "card",
+    "bucket": "card_rarity_cost",
+    "filter": {
+      "categories": ["card"],
+      "rarities": ["rare"],
+      "tagsAll": ["skill"]
+    }
+  },
+  {
+    "id": "prompt-rare-power",
+    "title": "Name a Rare Power",
+    "subtitle": "Rare-rarity Power cards from any class",
+    "categoryHint": "card",
+    "bucket": "card_rarity_cost",
+    "filter": {
+      "categories": ["card"],
+      "rarities": ["rare"],
+      "tagsAll": ["power"]
+    }
+  },
+  {
+    "id": "prompt-0-cost-attack",
+    "title": "Name a 0-Cost Attack",
+    "subtitle": "Attack cards that cost 0 Energy (unupgraded)",
+    "categoryHint": "card",
+    "bucket": "card_rarity_cost",
+    "filter": {
+      "categories": ["card"],
+      "costs": [0],
+      "tagsAll": ["attack"]
+    }
+  },
+  {
+    "id": "prompt-0-cost-skill",
+    "title": "Name a 0-Cost Skill",
+    "subtitle": "Skill cards that cost 0 Energy (unupgraded)",
+    "categoryHint": "card",
+    "bucket": "card_rarity_cost",
+    "filter": {
+      "categories": ["card"],
+      "costs": [0],
+      "tagsAll": ["skill"]
+    }
+  },
+  {
+    "id": "prompt-2-plus-cost-attack",
+    "title": "Name a 2+ Cost Attack",
+    "subtitle": "Attack cards costing 2 or more Energy (unupgraded)",
+    "categoryHint": "card",
+    "bucket": "card_rarity_cost",
+    "filter": {
+      "categories": ["card"],
+      "minCost": 2,
+      "tagsAll": ["attack"]
+    }
+  },
+  {
+    "id": "prompt-strength-card",
+    "title": "Name a Strength Card",
+    "subtitle": "Cards that grant, scale with, or reduce Strength",
+    "categoryHint": "card",
+    "bucket": "card_mechanic",
+    "filter": {
+      "categories": ["card"],
+      "tagsAny": ["strength"]
+    }
+  },
+  {
+    "id": "prompt-ethereal-card",
+    "title": "Name an Ethereal Card",
+    "subtitle": "Cards with the Ethereal keyword",
+    "categoryHint": "card",
+    "bucket": "card_mechanic",
+    "filter": {
+      "categories": ["card"],
+      "tagsAny": ["ethereal"]
+    }
+  },
+  {
+    "id": "prompt-retain-card",
+    "title": "Name a Retain Card",
+    "subtitle": "Cards with the Retain keyword",
+    "categoryHint": "card",
+    "bucket": "card_mechanic",
+    "filter": {
+      "categories": ["card"],
+      "tagsAny": ["retain"]
+    }
+  },
+  {
+    "id": "prompt-unplayable-card",
+    "title": "Name an Unplayable Card",
+    "subtitle": "Cards that cannot be played normally (Unplayable)",
+    "categoryHint": "card",
+    "bucket": "card_mechanic",
+    "filter": {
+      "categories": ["card"],
+      "tagsAny": ["unplayable"]
+    }
+  },
+  {
+    "id": "prompt-osty-card",
+    "title": "Name an Osty Card",
+    "subtitle": "Necrobinder cards that summon, buff, or attack with Osty",
+    "categoryHint": "card",
+    "bucket": "card_mechanic",
+    "filter": {
+      "categories": ["card"],
+      "tagsAny": ["osty"]
+    }
+  },
+  {
+    "id": "prompt-doom-card",
+    "title": "Name a Doom Card",
+    "subtitle": "Cards that apply or interact with Doom",
+    "categoryHint": "card",
+    "bucket": "card_mechanic",
+    "filter": {
+      "categories": ["card"],
+      "tagsAny": ["doom"]
+    }
+  },
+  {
+    "id": "prompt-stars-card",
+    "title": "Name a Stars Card",
+    "subtitle": "Regent cards that generate or spend Stars",
+    "categoryHint": "card",
+    "bucket": "card_mechanic",
+    "filter": {
+      "categories": ["card"],
+      "tagsAny": ["stars"]
+    }
+  },
+  {
+    "id": "prompt-arrow-card",
+    "title": "Name an Arrow or Aim Card",
+    "subtitle": "Fool cards tied to Arrows, Aim, or Impale",
+    "categoryHint": "card",
+    "bucket": "card_mechanic",
+    "filter": {
+      "categories": ["card"],
+      "tagsAny": ["arrow"]
+    }
+  },
+  {
+    "id": "prompt-melody-card",
+    "title": "Name a Melody Card",
+    "subtitle": "Fool cards tied to Melody, Wah, Cho, or Ki",
+    "categoryHint": "card",
+    "bucket": "card_mechanic",
+    "filter": {
+      "categories": ["card"],
+      "tagsAny": ["melody"]
+    }
+  },
+  {
+    "id": "prompt-emotion-card",
+    "title": "Name a Joy or Sadness Card",
+    "subtitle": "Fool cards tied to Joy or Sadness emotions",
+    "categoryHint": "card",
+    "bucket": "card_mechanic",
+    "filter": {
+      "categories": ["card"],
+      "tagsAny": ["emotion"]
+    }
+  },
+  {
+    "id": "prompt-relic-starter",
+    "title": "Name a Starter Relic",
+    "subtitle": "Starting relics or their upgrades",
+    "categoryHint": "relic",
+    "bucket": "relic",
+    "filter": {
+      "categories": ["relic"],
+      "rarities": ["starter"]
+    }
+  },
+  {
+    "id": "prompt-relic-common",
+    "title": "Name a Common Relic",
+    "subtitle": "Common-rarity relics found across the Spire",
+    "categoryHint": "relic",
+    "bucket": "relic",
+    "filter": {
+      "categories": ["relic"],
+      "rarities": ["common"]
+    }
+  },
+  {
+    "id": "prompt-relic-uncommon",
+    "title": "Name an Uncommon Relic",
+    "subtitle": "Uncommon-rarity relics found across the Spire",
+    "categoryHint": "relic",
+    "bucket": "relic",
+    "filter": {
+      "categories": ["relic"],
+      "rarities": ["uncommon"]
+    }
+  },
+  {
+    "id": "prompt-relic-rare",
+    "title": "Name a Rare Relic",
+    "subtitle": "Rare-rarity relics found across the Spire",
+    "categoryHint": "relic",
+    "bucket": "relic",
+    "filter": {
+      "categories": ["relic"],
+      "rarities": ["rare"]
+    }
+  },
+  {
+    "id": "prompt-relic-shop",
+    "title": "Name a Shop Relic",
+    "subtitle": "Relics sold exclusively by the Merchant",
+    "categoryHint": "relic",
+    "bucket": "relic",
+    "filter": {
+      "categories": ["relic"],
+      "rarities": ["shop"]
+    }
+  },
+  {
+    "id": "prompt-relic-event",
+    "title": "Name an Event Relic",
+    "subtitle": "Relics obtained from Spire events",
+    "categoryHint": "relic",
+    "bucket": "relic",
+    "filter": {
+      "categories": ["relic"],
+      "rarities": ["event"]
+    }
+  },
+  {
+    "id": "prompt-potion-common",
+    "title": "Name a Common Potion",
+    "subtitle": "Common-rarity combat potions",
+    "categoryHint": "potion",
+    "bucket": "potion",
+    "filter": {
+      "categories": ["potion"],
+      "rarities": ["common"]
+    }
+  },
+  {
+    "id": "prompt-potion-uncommon",
+    "title": "Name an Uncommon Potion",
+    "subtitle": "Uncommon-rarity combat potions",
+    "categoryHint": "potion",
+    "bucket": "potion",
+    "filter": {
+      "categories": ["potion"],
+      "rarities": ["uncommon"]
+    }
+  },
+  {
+    "id": "prompt-potion-rare",
+    "title": "Name a Rare Potion",
+    "subtitle": "Rare-rarity combat potions",
+    "categoryHint": "potion",
+    "bucket": "potion",
+    "filter": {
+      "categories": ["potion"],
+      "rarities": ["rare"]
+    }
+  },
+  {
+    "id": "prompt-overgrowth-enemy",
+    "title": "Name an Overgrowth Encounter",
+    "subtitle": "Enemies, Elites, or Bosses found in Act 1 Overgrowth",
+    "categoryHint": "mixed",
+    "bucket": "encounter",
+    "filter": {
+      "categories": ["enemy", "elite", "boss"],
+      "acts": ["act1_overgrowth"]
+    }
+  },
+  {
+    "id": "prompt-underdocks-enemy",
+    "title": "Name an Underdocks Encounter",
+    "subtitle": "Enemies, Elites, or Bosses found in Act 1 Underdocks",
+    "categoryHint": "mixed",
+    "bucket": "encounter",
+    "filter": {
+      "categories": ["enemy", "elite", "boss"],
+      "acts": ["act1_underdocks"]
+    }
+  },
+  {
+    "id": "prompt-relic-one-word",
+    "title": "Name a 1-Word Relic",
+    "subtitle": "Any relic whose name is a single word",
+    "categoryHint": "relic",
+    "bucket": "wordplay",
+    "filter": {
+      "categories": ["relic"],
+      "wordCountMax": 1
+    }
+  },
+  {
+    "id": "prompt-card-one-word",
+    "title": "Name a 1-Word Card",
+    "subtitle": "Any card whose name is a single word",
+    "categoryHint": "card",
+    "bucket": "wordplay",
+    "filter": {
+      "categories": ["card"],
+      "wordCountMax": 1
+    }
+  },
+  {
+    "id": "prompt-card-three-plus-words",
+    "title": "Name a 3+ Word Card",
+    "subtitle": "Any card with 3 or more words in its name",
+    "categoryHint": "card",
+    "bucket": "wordplay",
+    "filter": {
+      "categories": ["card"],
+      "wordCountMin": 3
+    }
+  },
+  {
+    "id": "prompt-card-punctuation",
+    "title": "Name a Card with Punctuation",
+    "subtitle": "Cards containing an apostrophe, hyphen, or punctuation mark",
+    "categoryHint": "card",
+    "bucket": "wordplay",
+    "filter": {
+      "categories": ["card"],
+      "hasPunctuation": true
+    }
+  },
+  {
+    "id": "prompt-card-starts-s",
+    "title": "Name a Card Starting with S",
+    "subtitle": "Any Slay the Spire 2 card beginning with the letter S",
+    "categoryHint": "card",
+    "bucket": "wordplay",
+    "filter": {
+      "categories": ["card"],
+      "nameStartsWith": ["S"]
+    }
+  },
+  {
+    "id": "prompt-card-starts-b",
+    "title": "Name a Card Starting with B",
+    "subtitle": "Any Slay the Spire 2 card beginning with the letter B",
+    "categoryHint": "card",
+    "bucket": "wordplay",
+    "filter": {
+      "categories": ["card"],
+      "nameStartsWith": ["B"]
+    }
+  },
+  {
+    "id": "prompt-card-starts-c",
+    "title": "Name a Card Starting with C",
+    "subtitle": "Any Slay the Spire 2 card beginning with the letter C",
+    "categoryHint": "card",
+    "bucket": "wordplay",
+    "filter": {
+      "categories": ["card"],
+      "nameStartsWith": ["C"]
+    }
+  },
+  {
+    "id": "prompt-card-starts-d",
+    "title": "Name a Card Starting with D",
+    "subtitle": "Any Slay the Spire 2 card beginning with the letter D",
+    "categoryHint": "card",
+    "bucket": "wordplay",
+    "filter": {
+      "categories": ["card"],
+      "nameStartsWith": ["D"]
+    }
+  },
+  {
+    "id": "prompt-card-starts-t",
+    "title": "Name a Card Starting with T",
+    "subtitle": "Any Slay the Spire 2 card beginning with the letter T",
+    "categoryHint": "card",
+    "bucket": "wordplay",
+    "filter": {
+      "categories": ["card"],
+      "nameStartsWith": ["T"]
+    }
+  },
+  {
+    "id": "prompt-card-starts-p",
+    "title": "Name a Card Starting with P",
+    "subtitle": "Any Slay the Spire 2 card beginning with the letter P",
+    "categoryHint": "card",
+    "bucket": "wordplay",
+    "filter": {
+      "categories": ["card"],
+      "nameStartsWith": ["P"]
+    }
+  },
+  {
+    "id": "prompt-card-starts-f",
+    "title": "Name a Card Starting with F",
+    "subtitle": "Any Slay the Spire 2 card beginning with the letter F",
+    "categoryHint": "card",
+    "bucket": "wordplay",
+    "filter": {
+      "categories": ["card"],
+      "nameStartsWith": ["F"]
+    }
+  },
+  {
+    "id": "prompt-card-starts-m",
+    "title": "Name a Card Starting with M",
+    "subtitle": "Any Slay the Spire 2 card beginning with the letter M",
+    "categoryHint": "card",
+    "bucket": "wordplay",
+    "filter": {
+      "categories": ["card"],
+      "nameStartsWith": ["M"]
+    }
+  },
+  {
+    "id": "prompt-card-starts-r",
+    "title": "Name a Card Starting with R",
+    "subtitle": "Any Slay the Spire 2 card beginning with the letter R",
+    "categoryHint": "card",
+    "bucket": "wordplay",
+    "filter": {
+      "categories": ["card"],
+      "nameStartsWith": ["R"]
+    }
+  },
+  {
+    "id": "prompt-card-starts-a",
+    "title": "Name a Card Starting with A",
+    "subtitle": "Any Slay the Spire 2 card beginning with the letter A",
+    "categoryHint": "card",
+    "bucket": "wordplay",
+    "filter": {
+      "categories": ["card"],
+      "nameStartsWith": ["A"]
+    }
+  },
+  {
+    "id": "prompt-relic-starts-s",
+    "title": "Name a Relic Starting with S",
+    "subtitle": "Any Slay the Spire 2 relic beginning with the letter S",
+    "categoryHint": "relic",
+    "bucket": "wordplay",
+    "filter": {
+      "categories": ["relic"],
+      "nameStartsWith": ["S"]
+    }
+  },
+  {
+    "id": "prompt-relic-starts-b",
+    "title": "Name a Relic Starting with B",
+    "subtitle": "Any Slay the Spire 2 relic beginning with the letter B",
+    "categoryHint": "relic",
+    "bucket": "wordplay",
+    "filter": {
+      "categories": ["relic"],
+      "nameStartsWith": ["B"]
+    }
+  },
+  {
+    "id": "prompt-relic-starts-p",
+    "title": "Name a Relic Starting with P",
+    "subtitle": "Any Slay the Spire 2 relic beginning with the letter P",
+    "categoryHint": "relic",
+    "bucket": "wordplay",
+    "filter": {
+      "categories": ["relic"],
+      "nameStartsWith": ["P"]
     }
   }
 ]

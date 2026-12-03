@@ -4,7 +4,11 @@ import { fileURLToPath } from "node:url";
 import { normalizeInput } from "@spirillion/engine";
 import { CATALOG_PATCH_VERSION, type CharacterId } from "@spirillion/shared";
 import { loadCatalogFromDir } from "./compiler.js";
-import { type CatalogEntity, CatalogEntitySchema } from "./schema.js";
+import {
+  type CardCost,
+  type CatalogEntity,
+  CatalogEntitySchema,
+} from "./schema.js";
 import { validateCatalog } from "./validator.js";
 
 interface CodexVersionEntry {
@@ -28,9 +32,26 @@ interface CodexCard {
   type_key?: string | null;
   rarity_key?: string | null;
   color?: string | null;
+  cost?: number | null;
+  is_x_cost?: boolean | null;
   block?: number | null;
   keywords_key?: string[] | null;
   powers_applied?: Array<{ power_key?: string | null }> | null;
+}
+
+function mapCardCost(card: CodexCard): CardCost | undefined {
+  if (card.is_x_cost === true) {
+    return "X";
+  }
+  if (typeof card.cost === "number") {
+    if (card.cost < 0) {
+      return "unplayable";
+    }
+    if (Number.isInteger(card.cost)) {
+      return card.cost;
+    }
+  }
+  return undefined;
 }
 
 interface CodexRelic {
@@ -201,12 +222,15 @@ function transformCard(card: CodexCard): CatalogEntity {
   if (/\b(Sadness|Joy)\b/i.test(desc)) tags.add("emotion");
   if (character === "fool") tags.add("beta_v0114");
 
+  const cost = mapCardCost(card);
+
   return {
     id: `card-${slugify(card.id)}`,
     name: card.name.trim(),
     category: "card",
     character,
     rarity,
+    ...(cost !== undefined ? { cost } : {}),
     tags: [...tags],
     aliases: [],
     prior: cardPrior(card.id, rarity),

@@ -135,6 +135,37 @@ export class PostgresCatalogRepository implements CatalogRepository {
     });
   }
 
+  async createPuzzleIfAbsent(
+    puzzle: UpsertPuzzleInput,
+  ): Promise<StoredPuzzleRecord> {
+    const [inserted] = await this.db
+      .insert(puzzles)
+      .values({
+        id: puzzle.id,
+        slug: puzzle.slug,
+        title: puzzle.title,
+        description: puzzle.description,
+        mode: puzzle.mode,
+        scheduledDate: puzzle.scheduledDate,
+        branch: puzzle.branch,
+        patchVersion: puzzle.patchVersion,
+        catalogVersion: puzzle.catalogVersion,
+        roundsJson: puzzle.roundsJson,
+      })
+      .onConflictDoNothing({ target: puzzles.id })
+      .returning();
+
+    if (inserted) {
+      return toPuzzleRecord(inserted);
+    }
+
+    const existing = await this.getPuzzleById(puzzle.id);
+    if (!existing) {
+      throw new Error(`Failed to create or load puzzle ${puzzle.id}`);
+    }
+    return existing;
+  }
+
   async listPuzzles(mode?: GameMode): Promise<StoredPuzzleRecord[]> {
     const rows = mode
       ? await this.db

@@ -16,7 +16,7 @@ describe("catalog integrity (Beta v0.114.0)", () => {
     expect(result.errors).toEqual([]);
     expect(result.ok).toBe(true);
     expect(result.stats.entityCount).toBeGreaterThanOrEqual(1000);
-    expect(result.stats.promptCount).toBeGreaterThanOrEqual(20);
+    expect(result.stats.promptCount).toBeGreaterThanOrEqual(75);
     expect(result.stats.puzzleCount).toBeGreaterThanOrEqual(7);
 
     for (const puzzle of snapshot.puzzles) {
@@ -218,6 +218,33 @@ describe("catalog integrity (Beta v0.114.0)", () => {
         matchType: "exact",
       });
     }
+
+    expect(matchGuess("Anger", buildDict("prompt-0-cost-card"))).toMatchObject({
+      kind: "matched",
+      entityId: "card-anger",
+      matchType: "exact",
+    });
+    expect(matchGuess("Skewer", buildDict("prompt-x-cost-card"))).toMatchObject({
+      kind: "matched",
+      entityId: "card-skewer",
+      matchType: "exact",
+    });
+    expect(matchGuess("Skewer", buildDict("prompt-0-cost-card"))).toMatchObject({
+      kind: "no_match",
+    });
+    expect(
+      matchGuess("Anchor", buildDict("prompt-relic-one-word")),
+    ).toMatchObject({
+      kind: "matched",
+      entityId: "relic-anchor",
+      matchType: "exact",
+    });
+    expect(
+      matchGuess("Strike", buildDict("prompt-card-starts-s")),
+    ).toMatchObject({
+      kind: "matched",
+      matchType: "exact",
+    });
   });
 
   it("imports valid canonical-json and spire-codex payloads and rejects malformed ones", () => {

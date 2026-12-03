@@ -1,4 +1,8 @@
-import { compilePuzzlePack, loadDefaultCatalog } from "@spirillion/catalog";
+import {
+  compilePuzzlePack,
+  generateDailyPuzzlePack,
+  loadDefaultCatalog,
+} from "@spirillion/catalog";
 import { createInMemoryStorage, seedDatabase } from "@spirillion/db";
 import {
   API_ERROR_CODES,
@@ -18,7 +22,10 @@ import {
 } from "@spirillion/shared";
 import { describe, expect, it } from "vitest";
 import { createSpirillionApp } from "../app.js";
-import { getOrIssuePlayerCookie } from "../auth.js";
+import {
+  getOrIssuePlayerCookie,
+  validateProductionSessionSecret,
+} from "../auth.js";
 
 function extractCookieHeader(setCookieHeader: string | null): string {
   if (!setCookieHeader) {
@@ -160,7 +167,9 @@ describe("Spirillion API v1", () => {
     expect(dailyData.existingSession).toBeNull();
     expect(dailyData.puzzle.scheduledDate).toBe("2026-12-02");
 
-    const pack = ctx.catalog.puzzles.find((p) => p.id === dailyData.puzzle.id)!;
+    const pack =
+      ctx.catalog.puzzles.find((p) => p.id === dailyData.puzzle.id) ??
+      generateDailyPuzzlePack(dailyData.puzzle.scheduledDate!, ctx.catalog);
     const compiled = compilePuzzlePack(pack, ctx.catalog);
 
     const allCandidateIds = new Set<string>();
@@ -393,7 +402,9 @@ describe("Spirillion API v1", () => {
     });
     const session = SessionStateSchema.parse(await startRes.json());
 
-    const pack = ctx.catalog.puzzles.find((p) => p.id === daily.puzzle.id)!;
+    const pack =
+      ctx.catalog.puzzles.find((p) => p.id === daily.puzzle.id) ??
+      generateDailyPuzzlePack(daily.puzzle.scheduledDate!, ctx.catalog);
     const compiled = compilePuzzlePack(pack, ctx.catalog);
     const answer = compiled.rounds[0]!.answers[0]!;
 
@@ -452,7 +463,9 @@ describe("Spirillion API v1", () => {
     });
     const session = SessionStateSchema.parse(await startRes.json());
 
-    const pack = ctx.catalog.puzzles.find((p) => p.id === daily.puzzle.id)!;
+    const pack =
+      ctx.catalog.puzzles.find((p) => p.id === daily.puzzle.id) ??
+      generateDailyPuzzlePack(daily.puzzle.scheduledDate!, ctx.catalog);
     const compiled = compilePuzzlePack(pack, ctx.catalog);
     const round0Answer = compiled.rounds[0]!.answers[0]!;
     const round1Answer = compiled.rounds[1]!.answers[0]!;
@@ -659,7 +672,9 @@ describe("Spirillion API v1", () => {
     });
     const session = SessionStateSchema.parse(await startRes.json());
 
-    const pack = ctx.catalog.puzzles.find((p) => p.id === daily.puzzle.id)!;
+    const pack =
+      ctx.catalog.puzzles.find((p) => p.id === daily.puzzle.id) ??
+      generateDailyPuzzlePack(daily.puzzle.scheduledDate!, ctx.catalog);
     const compiled = compilePuzzlePack(pack, ctx.catalog);
 
     // Find a round-0 answer long enough for a clean 1-char interior transposition fuzzy match
@@ -870,5 +885,104 @@ describe("Spirillion API v1", () => {
     expect(adminData.items[0]?.suggestionText).toBe(
       "Name a 0-cost Attack card",
     );
+
+    // Admin PATCH updates feedback status
+    const feedbackId = adminData.items[0]!.id;
+    const patchRes = await ctx.app.request(
+      `http://localhost:3000/api/v1/admin/feedback/${feedbackId}`,
+      {
+        method: "PATCH",
+        headers: {
+          authorization: "Bearer super-secret-admin-key",
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({ status: "accepted" }),
+      },
+    );
+    expect(patchRes.status).toBe(200);
+    const patchBody = (await patchRes.json()) as {
+      feedback: { status: string };
+    };
+    expect(patchBody.feedback.status).toBe("accepted");
+  });
+
+  it("generates unique daily puzzles across 5 consecutive UTC days without Day-4 lockout and exposes only past dailies in archive", async () => {
+    const ctx = await setupTestHarness(Date.parse("2026-12-01T12:00:00.000Z"));
+    let cookie = "";
+    const seenPuzzleIds = new Set<string>();
+
+    for (let dayOffset = 0; dayOffset < 5; dayOffset++) {
+      ctx.setNow(
+        Date.parse(`2026-12-0${dayOffset + 1}T12:00:00.000Z`),
+      );
+      const dailyRes = await ctx.app.request(
+        "http://localhost:3000/api/v1/puzzles/daily",
+        cookie ? { headers: { cookie } } : undefined,
+      );
+      expect(dailyRes.status).toBe(200);
+      if (!cookie) {
+        cookie = extractCookieHeader(dailyRes.headers.get("set-cookie"));
+      }
+      const daily = DailyPuzzleResponseSchema.parse(await dailyRes.json());
+      expect(daily.puzzle.id).toBe(`daily-2026-12-0${dayOffset + 1}`);
+      expect(daily.existingSession).toBeNull();
+      expect(seenPuzzleIds.has(daily.puzzle.id)).toBe(false);
+      seenPuzzleIds.add(daily.puzzle.id);
+
+      // Player can start a fresh daily session on every single day (including Day 4 & 5)
+      const startRes = await ctx.app.request(
+        "http://localhost:3000/api/v1/sessions",
+        {
+          method: "POST",
+          headers: { cookie, "content-type": "application/json" },
+          body: JSON.stringify({ puzzleId: daily.puzzle.id, mode: "daily" }),
+        },
+      );
+      expect(startRes.status).toBe(201);
+    }
+
+    // On Day 5 (2026-12-05), /archive includes past dailies (01..04) but excludes today's active daily (05)
+    const archiveRes = await ctx.app.request(
+      "http://localhost:3000/api/v1/puzzles/archive",
+      { headers: { cookie } },
+    );
+    expect(archiveRes.status).toBe(200);
+    const archive = ArchiveListResponseSchema.parse(await archiveRes.json());
+    const archiveIds = archive.puzzles.map((p) => p.puzzle.id);
+    expect(archiveIds).toContain("daily-2026-12-04");
+    expect(archiveIds).toContain("daily-2026-12-01");
+    expect(archiveIds).not.toContain("daily-2026-12-05");
+  });
+
+  it("reports readiness on /api/v1/ready and enforces strong SESSION_SECRET in production", async () => {
+    const ctx = await setupTestHarness();
+    const readyRes = await ctx.app.request(
+      "http://localhost:3000/api/v1/ready",
+    );
+    expect(readyRes.status).toBe(200);
+    const ready = (await readyRes.json()) as {
+      ok: boolean;
+      postgres: boolean;
+      redis: boolean;
+    };
+    expect(ready.ok).toBe(true);
+    expect(ready.postgres).toBe(true);
+    expect(ready.redis).toBe(true);
+
+    expect(() =>
+      validateProductionSessionSecret({
+        NODE_ENV: "production",
+        DATABASE_URL: "postgresql://user:pass@host/db",
+        SESSION_SECRET: "short",
+      }),
+    ).toThrow(/SESSION_SECRET/);
+
+    expect(() =>
+      validateProductionSessionSecret({
+        NODE_ENV: "production",
+        DATABASE_URL: "postgresql://user:pass@host/db",
+        SESSION_SECRET: "a".repeat(64),
+      }),
+    ).not.toThrow();
   });
 });

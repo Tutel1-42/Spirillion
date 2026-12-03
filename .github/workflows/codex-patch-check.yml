@@ -1,0 +1,49 @@
+name: Spire Codex Patch Check
+
+on:
+  schedule:
+    # Check every Monday at 12:00 UTC
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+jobs:
+  check-codex-version:
+    name: Check for new Slay the Spire 2 patch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compare Spire Codex latest version with CATALOG_PATCH_VERSION
+        shell: bash
+        run: |
+          CURRENT=$(node -e '
+            const fs = require("node:fs");
+            const src = fs.readFileSync("packages/shared/src/constants.ts", "utf8");
+            const m = src.match(/CATALOG_PATCH_VERSION\s*=\s*"([^"]+)"/);
+            if (!m) process.exit(1);
+            console.log(m[1]);
+          ')
+          LATEST=$(node -e '
+            (async () => {
+              const res = await fetch("https://spire-codex.com/api/versions");
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              const list = await res.json();
+              const latest = list.find(v => v.is_latest) || list[0];
+              console.log(latest?.version || "");
+            })();
+          ')
+          echo "Current catalog patch: $CURRENT"
+          echo "Latest Spire Codex patch: $LATEST"
+          {
+            echo "### Spire Codex Patch Check"
+            echo "- **Current catalog**: \`$CURRENT\`"
+            echo "- **Latest Spire Codex**: \`$LATEST\`"
+            if [ -n "$LATEST" ] && [ "$CURRENT" != "$LATEST" ]; then
+              echo ""
+              echo "> New patch available! Update \`CATALOG_PATCH_VERSION\` in \`packages/shared/src/constants.ts\`, run \`npm run catalog:sync\`, \`npm run catalog:validate\`, \`npm test\`, deploy, and run \`npm run db:seed\`."
+            else
+              echo ""
+              echo "Catalog is up to date."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -2,6 +2,11 @@ import { createHash, createHmac, randomUUID, timingSafeEqual } from "node:crypto
 
 export const PLAYER_COOKIE_NAME = "spirillion_player" as const;
 const DEFAULT_DEV_SECRET = "dev-spirillion-hmac-secret";
+const PLACEHOLDER_SECRETS = new Set([
+  DEFAULT_DEV_SECRET,
+  "dev-spirillion-hmac-secret-change-in-production",
+]);
+const MIN_PRODUCTION_SECRET_LENGTH = 32;
 const COOKIE_MAX_AGE_SECONDS = 31_536_000;
 const SHA256_HEX_REGEX = /^[0-9a-f]{64}$/i;
 
@@ -15,8 +20,38 @@ export interface PlayerCookieResult {
   setCookieHeader?: string;
 }
 
+/**
+ * Validates that `SESSION_SECRET` is configured and strong when running in
+ * production against persistent storage (Postgres + Redis).
+ */
+export function validateProductionSessionSecret(
+  env: NodeJS.ProcessEnv = process.env,
+): void {
+  const isProd = env.NODE_ENV === "production";
+  const isMemory = env.SPIRILLION_STORAGE?.trim().toLowerCase() === "memory";
+  const hasDatabase = Boolean(env.DATABASE_URL?.trim());
+  if (!isProd || isMemory || !hasDatabase) {
+    return;
+  }
+
+  const secret = env.SESSION_SECRET?.trim() ?? "";
+  if (
+    !secret ||
+    PLACEHOLDER_SECRETS.has(secret) ||
+    secret.length < MIN_PRODUCTION_SECRET_LENGTH
+  ) {
+    throw new Error(
+      `SESSION_SECRET must be set to a strong random string (>= ${MIN_PRODUCTION_SECRET_LENGTH} chars) in production.`,
+    );
+  }
+}
+
 function getSessionSecret(override?: string): string {
-  return override ?? process.env.SESSION_SECRET ?? DEFAULT_DEV_SECRET;
+  if (override) {
+    return override;
+  }
+  validateProductionSessionSecret();
+  return process.env.SESSION_SECRET?.trim() || DEFAULT_DEV_SECRET;
 }
 
 /**

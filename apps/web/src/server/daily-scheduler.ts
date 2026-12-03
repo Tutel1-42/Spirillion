@@ -1,6 +1,9 @@
+import {
+  compilePuzzlePack,
+  generateDailyPuzzlePack,
+  type CatalogSnapshot,
+} from "@spirillion/catalog";
 import type { CatalogRepository, StoredPuzzleRecord } from "@spirillion/db";
-
-const MS_PER_UTC_DAY = 86_400_000;
 
 export interface ResolvedDailyPuzzle {
   puzzle: StoredPuzzleRecord;
@@ -16,11 +19,14 @@ export function getUtcDateString(nowMs: number): string {
 
 /**
  * Resolves the active daily puzzle for a UTC date:
- * 1. Exact `scheduledDate` match via `catalogRepo.getDailyPuzzleByDate`.
- * 2. Deterministic slug-sorted modulo rotation across all `"daily"` puzzles.
+ * 1. Exact `scheduledDate` match via `catalogRepo.getDailyPuzzleByDate` (serves
+ *    already-generated dailies or manually scheduled special dailies).
+ * 2. Deterministically generates a unique `daily-YYYY-MM-DD` puzzle from the
+ *    catalog prompt bank and persists it atomically via `createPuzzleIfAbsent`.
  */
 export async function resolveDailyPuzzle(
   catalogRepo: CatalogRepository,
+  catalog: CatalogSnapshot,
   utcDate: string,
 ): Promise<ResolvedDailyPuzzle> {
   const scheduled = await catalogRepo.getDailyPuzzleByDate(utcDate);
@@ -31,25 +37,24 @@ export async function resolveDailyPuzzle(
     };
   }
 
-  const dailyPuzzles = await catalogRepo.listPuzzles("daily");
-  if (dailyPuzzles.length === 0) {
-    throw new Error("No daily puzzles are available in the catalog.");
-  }
+  const generatedPack = generateDailyPuzzlePack(utcDate, catalog);
+  const compiled = compilePuzzlePack(generatedPack, catalog);
 
-  const sorted = [...dailyPuzzles].sort((a, b) => a.slug.localeCompare(b.slug));
-  const parsedDayMs = Date.parse(`${utcDate}T00:00:00Z`);
-  if (Number.isNaN(parsedDayMs)) {
-    throw new Error(`Invalid UTC date string: ${utcDate}`);
-  }
-
-  const dayIndex = Math.floor(parsedDayMs / MS_PER_UTC_DAY);
-  const picked = sorted[Math.abs(dayIndex) % sorted.length];
-  if (!picked) {
-    throw new Error("Failed to select a daily puzzle from catalog.");
-  }
+  const persisted = await catalogRepo.createPuzzleIfAbsent({
+    id: generatedPack.id,
+    slug: generatedPack.slug,
+    title: generatedPack.title,
+    description: generatedPack.description,
+    mode: "daily",
+    scheduledDate: utcDate,
+    branch: generatedPack.branch,
+    patchVersion: generatedPack.patchVersion,
+    catalogVersion: catalog.version,
+    roundsJson: compiled.rounds,
+  });
 
   return {
-    puzzle: picked,
+    puzzle: persisted,
     scheduledDate: utcDate,
   };
 }

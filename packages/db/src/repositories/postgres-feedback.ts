@@ -114,4 +114,20 @@ export class PostgresFeedbackRepository implements FeedbackRepository {
 
     return rows.map(toFeedbackRecord);
   }
+
+  async updateFeedbackStatus(
+    id: string,
+    status: FeedbackStatus,
+  ): Promise<StoredRunFeedbackRecord | null> {
+    const [row] = await this.db
+      .update(runFeedback)
+      .set({
+        status,
+        updatedAt: new Date(),
+      })
+      .where(eq(runFeedback.id, id))
+      .returning();
+
+    return row ? toFeedbackRecord(row) : null;
+  }
 }

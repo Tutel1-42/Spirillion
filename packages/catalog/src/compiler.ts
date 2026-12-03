@@ -81,8 +81,15 @@ export function compilePromptAnswers(
       (filter.characters && filter.characters.length > 0) ||
       (filter.tagsAny && filter.tagsAny.length > 0) ||
       (filter.tagsAll && filter.tagsAll.length > 0) ||
+      (filter.excludeTags && filter.excludeTags.length > 0) ||
       (filter.acts && filter.acts.length > 0) ||
-      (filter.rarities && filter.rarities.length > 0),
+      (filter.rarities && filter.rarities.length > 0) ||
+      (filter.costs && filter.costs.length > 0) ||
+      filter.minCost !== undefined ||
+      (filter.nameStartsWith && filter.nameStartsWith.length > 0) ||
+      filter.wordCountMin !== undefined ||
+      filter.wordCountMax !== undefined ||
+      filter.hasPunctuation !== undefined,
   );
 
   const matched = entities.filter((entity) => {
@@ -133,6 +140,54 @@ export function compilePromptAnswers(
       !filter.tagsAll.every((tag) => entity.tags.includes(tag))
     ) {
       return false;
+    }
+    if (
+      filter.excludeTags &&
+      filter.excludeTags.length > 0 &&
+      filter.excludeTags.some((tag) => entity.tags.includes(tag))
+    ) {
+      return false;
+    }
+    if (filter.costs && filter.costs.length > 0) {
+      if (entity.cost === undefined || !filter.costs.includes(entity.cost)) {
+        return false;
+      }
+    }
+    if (filter.minCost !== undefined) {
+      if (typeof entity.cost !== "number" || entity.cost < filter.minCost) {
+        return false;
+      }
+    }
+    if (filter.nameStartsWith && filter.nameStartsWith.length > 0) {
+      const trimmedLower = entity.name.trim().toLowerCase();
+      if (
+        !filter.nameStartsWith.some((ch) =>
+          trimmedLower.startsWith(ch.toLowerCase()),
+        )
+      ) {
+        return false;
+      }
+    }
+    if (
+      filter.wordCountMin !== undefined ||
+      filter.wordCountMax !== undefined
+    ) {
+      const wordCount = entity.name
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean).length;
+      if (filter.wordCountMin !== undefined && wordCount < filter.wordCountMin) {
+        return false;
+      }
+      if (filter.wordCountMax !== undefined && wordCount > filter.wordCountMax) {
+        return false;
+      }
+    }
+    if (filter.hasPunctuation !== undefined) {
+      const hasPunct = /['’\-:&!?]/.test(entity.name);
+      if (hasPunct !== filter.hasPunctuation) {
+        return false;
+      }
     }
 
     return true;

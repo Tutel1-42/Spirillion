@@ -177,6 +177,7 @@ export interface CatalogRepository {
   ): Promise<StoredCatalogSnapshotRecord>;
   getLatestCatalogSnapshot(): Promise<StoredCatalogSnapshotRecord | null>;
   upsertPuzzles(puzzles: UpsertPuzzleInput[]): Promise<StoredPuzzleRecord[]>;
+  createPuzzleIfAbsent(puzzle: UpsertPuzzleInput): Promise<StoredPuzzleRecord>;
   listPuzzles(mode?: GameMode): Promise<StoredPuzzleRecord[]>;
   getPuzzleById(id: string): Promise<StoredPuzzleRecord | null>;
   getPuzzleBySlug(slug: string): Promise<StoredPuzzleRecord | null>;
@@ -263,6 +264,31 @@ export interface FeedbackRepository {
     limit?: number;
     status?: FeedbackStatus;
   }): Promise<StoredRunFeedbackRecord[]>;
+  updateFeedbackStatus(
+    id: string,
+    status: FeedbackStatus,
+  ): Promise<StoredRunFeedbackRecord | null>;
+}
+
+export interface RateLimitResult {
+  allowed: boolean;
+  remaining: number;
+  retryAfterSec: number;
+}
+
+export interface RateLimiter {
+  consume(
+    key: string,
+    limit: number,
+    windowMs: number,
+    nowMs?: number,
+  ): Promise<RateLimitResult>;
+}
+
+export interface StorageHealthStatus {
+  storage: "postgres-redis" | "memory";
+  postgres: boolean;
+  redis: boolean;
 }
 
 export interface StorageBundle {
@@ -270,5 +296,7 @@ export interface StorageBundle {
   sessionRepo: SessionRepository;
   statsStore: RarityStatsStore;
   feedbackRepo: FeedbackRepository;
+  rateLimiter: RateLimiter;
+  ping(): Promise<StorageHealthStatus>;
   close(): Promise<void>;
 }

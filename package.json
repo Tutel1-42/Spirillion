@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "npm run dev --workspace=@spirillion/web",
     "build": "npm run build --workspace=@spirillion/web",
+    "start": "npm run start --workspace=@spirillion/web",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "npm run lint --workspace=@spirillion/web",
     "test": "npm run test --workspaces --if-present",
@@ -18,6 +19,7 @@
     "db:generate": "npm run db:generate --workspace=@spirillion/db",
     "db:migrate": "npm run db:migrate --workspace=@spirillion/db",
     "db:seed": "npm run db:seed --workspace=@spirillion/db",
+    "db:bootstrap": "npm run db:migrate && npm run db:seed",
     "catalog:validate": "npm run catalog:validate --workspace=@spirillion/catalog",
     "catalog:import": "npm run catalog:import --workspace=@spirillion/catalog",
     "catalog:sync": "npm run catalog:sync --workspace=@spirillion/catalog"
