@@ -4,7 +4,17 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Archive, Calendar, Flame, HelpCircle, Sparkles, X } from "lucide-react";
+import {
+  Archive,
+  Calendar,
+  Flame,
+  HelpCircle,
+  Sparkles,
+  Volume1,
+  Volume2,
+  VolumeX,
+  X,
+} from "lucide-react";
 import {
   CATALOG_PATCH_VERSION,
   MAX_POINTS_PER_ROUND,
@@ -16,6 +26,7 @@ import {
 } from "@spirillion/shared";
 import { useClimberCharacter } from "@/lib/climber-character";
 import { useLocalStats } from "@/lib/local-stats";
+import { playSoundEffect, useSoundSettings } from "@/lib/sound-effects";
 import { CharacterPicker } from "./CharacterPicker";
 import { RARITY_STYLES } from "./rarity-ui";
 
@@ -23,18 +34,51 @@ export function SpireNavbar() {
   const pathname = usePathname();
   const { stats, hydrated } = useLocalStats();
   const { characterId, character, setCharacterId } = useClimberCharacter();
+  const {
+    settings: soundSettings,
+    setVolume,
+    toggleMuted,
+  } = useSoundSettings();
   const [howToPlayOpen, setHowToPlayOpen] = useState(false);
   const [characterMenuOpen, setCharacterMenuOpen] = useState(false);
+  const [volumeMenuOpen, setVolumeMenuOpen] = useState(false);
   const characterMenuRef = useRef<HTMLDivElement>(null);
+  const volumeMenuRef = useRef<HTMLDivElement>(null);
+
+  // Global tactile click sound for interactive buttons, links, and radios
+  useEffect(() => {
+    const handleDocumentClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) {
+        return;
+      }
+      const interactive = target.closest(
+        'button:not(:disabled), a[href], [role="radio"]',
+      );
+      if (!interactive) {
+        return;
+      }
+      if (interactive.getAttribute("data-silent-click") === "true") {
+        return;
+      }
+      playSoundEffect("click");
+    };
+
+    document.addEventListener("click", handleDocumentClick, true);
+    return () => {
+      document.removeEventListener("click", handleDocumentClick, true);
+    };
+  }, []);
 
   useEffect(() => {
-    if (!howToPlayOpen && !characterMenuOpen) {
+    if (!howToPlayOpen && !characterMenuOpen && !volumeMenuOpen) {
       return;
     }
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setHowToPlayOpen(false);
         setCharacterMenuOpen(false);
+        setVolumeMenuOpen(false);
       }
     };
     const handlePointerDown = (event: MouseEvent) => {
@@ -45,6 +89,13 @@ export function SpireNavbar() {
       ) {
         setCharacterMenuOpen(false);
       }
+      if (
+        volumeMenuOpen &&
+        volumeMenuRef.current &&
+        !volumeMenuRef.current.contains(event.target as Node)
+      ) {
+        setVolumeMenuOpen(false);
+      }
     };
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("mousedown", handlePointerDown);
@@ -52,7 +103,14 @@ export function SpireNavbar() {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("mousedown", handlePointerDown);
     };
-  }, [howToPlayOpen, characterMenuOpen]);
+  }, [howToPlayOpen, characterMenuOpen, volumeMenuOpen]);
+
+  const VolumeIcon =
+    soundSettings.muted || soundSettings.volume === 0
+      ? VolumeX
+      : soundSettings.volume <= 50
+        ? Volume1
+        : Volume2;
 
   const isDailyActive = pathname === "/";
   const isArchiveActive =
@@ -170,6 +228,79 @@ export function SpireNavbar() {
                     compact
                     testIdPrefix="navbar-character-option"
                   />
+                </div>
+              )}
+            </div>
+
+            <div ref={volumeMenuRef} className="relative">
+              <button
+                type="button"
+                data-testid="navbar-volume-btn"
+                onClick={() => setVolumeMenuOpen((open) => !open)}
+                aria-label={`Sound volume: ${soundSettings.muted ? "Muted" : `${soundSettings.volume}%`}`}
+                aria-expanded={volumeMenuOpen}
+                title={
+                  soundSettings.muted
+                    ? "Sound muted (click to adjust)"
+                    : `Sound volume: ${soundSettings.volume}%`
+                }
+                className="inline-flex items-center justify-center rounded-lg border border-slate-700/70 bg-[#111723] p-1.5 text-slate-200 hover:border-[#d4af37]/50 hover:text-[#f3ede0] transition-colors cursor-pointer"
+              >
+                <VolumeIcon
+                  className={`w-4 h-4 ${
+                    soundSettings.muted || soundSettings.volume === 0
+                      ? "text-slate-500"
+                      : "text-[#d4af37]"
+                  }`}
+                />
+              </button>
+
+              {volumeMenuOpen && (
+                <div
+                  data-testid="volume-popover"
+                  className="spire-panel absolute right-0 mt-2 w-60 rounded-2xl p-3.5 shadow-2xl z-50 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#d4af37]">
+                      Sound Effects
+                    </span>
+                    <span className="font-mono-tabular text-xs font-semibold text-slate-300">
+                      {soundSettings.muted ? "Muted" : `${soundSettings.volume}%`}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      data-testid="volume-mute-btn"
+                      onClick={toggleMuted}
+                      aria-label={soundSettings.muted ? "Unmute sound" : "Mute sound"}
+                      className="rounded-lg border border-slate-700/80 bg-[#0b1019] p-1.5 text-slate-300 hover:border-[#d4af37]/50 hover:text-[#f3ede0] transition-colors cursor-pointer shrink-0"
+                    >
+                      <VolumeIcon className="w-4 h-4" />
+                    </button>
+                    <input
+                      type="range"
+                      min={0}
+                      max={100}
+                      step={5}
+                      value={soundSettings.muted ? 0 : soundSettings.volume}
+                      onChange={(e) => setVolume(Number(e.target.value))}
+                      data-testid="volume-slider"
+                      aria-label="Sound effects volume"
+                      className="w-full accent-[#d4af37] cursor-pointer"
+                    />
+                  </div>
+
+                  <button
+                    type="button"
+                    data-testid="volume-test-btn"
+                    data-silent-click="true"
+                    onClick={() => playSoundEffect("promptEnter")}
+                    className="w-full rounded-lg border border-slate-700/80 bg-[#0b1019] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-[#d4af37]/50 hover:text-[#d4af37] transition-colors cursor-pointer"
+                  >
+                    Test Sound
+                  </button>
                 </div>
               )}
             </div>

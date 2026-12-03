@@ -43,6 +43,7 @@ import {
 } from "@/lib/api-client";
 import { useClimberCharacter } from "@/lib/climber-character";
 import { useLocalStats } from "@/lib/local-stats";
+import { playSoundEffect } from "@/lib/sound-effects";
 import { CharacterPicker } from "./CharacterPicker";
 import { CountdownTimer } from "./CountdownTimer";
 import { RevealPanel } from "./RevealPanel";
@@ -106,6 +107,8 @@ export function GameBoard({
 
   const inputRef = useRef<HTMLInputElement>(null);
   const climbTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastPromptSoundKeyRef = useRef<string | null>(null);
+  const lastVictorySoundSessionRef = useRef<string | null>(null);
   const pendingGuessKeyRef = useRef<{ input: string; key: string } | null>(null);
   const pendingTimeoutKeyRef = useRef<{ roundIndex: number; key: string } | null>(
     null,
@@ -190,6 +193,38 @@ export function GameBoard({
       cancelled = true;
     };
   }, [session, recordCompletedRun]);
+
+  // Play chime once each time an active round prompt is entered
+  useEffect(() => {
+    if (
+      session?.status === "active" &&
+      session.currentRoundStatus === "active"
+    ) {
+      const promptKey = `${session.sessionId}:${session.currentRoundIndex}`;
+      if (lastPromptSoundKeyRef.current !== promptKey) {
+        lastPromptSoundKeyRef.current = promptKey;
+        playSoundEffect("promptEnter");
+      }
+    }
+  }, [
+    session?.sessionId,
+    session?.currentRoundIndex,
+    session?.currentRoundStatus,
+    session?.status,
+  ]);
+
+  // Play victory chord once when a completed run reveal is shown
+  useEffect(() => {
+    if (
+      session?.status === "completed" &&
+      !isClimbing &&
+      reveal &&
+      lastVictorySoundSessionRef.current !== session.sessionId
+    ) {
+      lastVictorySoundSessionRef.current = session.sessionId;
+      playSoundEffect("victory");
+    }
+  }, [isClimbing, reveal, session?.sessionId, session?.status]);
 
   // Auto-focus guess input when an active round starts or returns from submission/suggestion
   useEffect(() => {
@@ -278,6 +313,7 @@ export function GameBoard({
         message: "Type a Slay the Spire 2 card, relic, potion, or enemy name.",
       });
       setShakeCount((c) => c + 1);
+      playSoundEffect("error");
       return;
     }
 
@@ -322,6 +358,9 @@ export function GameBoard({
         setActiveClimbDurationSec(effectiveDuration);
         setIsClimbing(true);
         setClimbTriggerKey((k) => k + 1);
+        playSoundEffect("valid", {
+          rarityTier: result.roundResult?.rarityTier,
+        });
 
         const holdMs =
           Math.round(effectiveDuration * 1000) +
@@ -343,6 +382,7 @@ export function GameBoard({
         setFeedback(null);
         setSuggestion(null);
         setGuessInput("");
+        playSoundEffect("missed");
       } else if (result.outcome === "suggestion" && result.suggestedAnswer) {
         pendingGuessKeyRef.current = null;
         setFeedback(null);
@@ -350,6 +390,7 @@ export function GameBoard({
           originalInput: trimmed,
           suggestedAnswer: result.suggestedAnswer,
         });
+        playSoundEffect("suggestion");
         inputRef.current?.focus();
       } else {
         // Invalid, duplicate, or ambiguous: non-penalizing hint; keep round active
@@ -362,6 +403,7 @@ export function GameBoard({
         if (result.outcome === "invalid") {
           setShakeCount((c) => c + 1);
         }
+        playSoundEffect("error");
         inputRef.current?.focus();
       }
     } catch (err) {
@@ -409,6 +451,7 @@ export function GameBoard({
         pendingTimeoutKeyRef.current = null;
         setGuessInput("");
         setSession(result.session);
+        playSoundEffect("missed");
       } catch (err) {
         setErrorBanner(
           err instanceof Error
