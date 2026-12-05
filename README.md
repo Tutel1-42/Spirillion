@@ -12,6 +12,8 @@ A fast-paced, 7-round daily and archive trivia game for **Slay the Spire 2** (Be
 - **88 validated prompts** covering **1,219 entities** (including legacy/removed StS2 entities) with dynamic daily rotation and 7 curated archive practice packs
 - **Interactive Spire climb** with selectable StS2 character icons, dynamic Act backgrounds, synthesized sound effects, autocorrect suggestions, and shareable results
 
+<img width="1764" height="1323" alt="Screenshot 2026-12-05 at 14-14-19 Spirillion — Slay the Spire 2 Daily   Archive Trivia" src="https://github.com/user-attachments/assets/6764491d-6358-4c2b-a7b2-bc9da0949257" />
+
 ---
 
 ## Installation
