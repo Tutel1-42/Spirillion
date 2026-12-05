@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   compilePuzzlePack,
+  generateDailyPuzzlePack,
   loadDefaultCatalog,
   type CatalogSnapshot,
 } from "@spirillion/catalog";
@@ -70,6 +71,24 @@ export async function seedDatabase(
       roundsJson: compiled.rounds,
     };
   });
+
+  const hasStaticDaily = snapshot.puzzles.some((pack) => pack.mode === "daily");
+  if (!hasStaticDaily) {
+    const dynamicDaily = generateDailyPuzzlePack(baseDailyDate, snapshot);
+    const compiledDaily = compilePuzzlePack(dynamicDaily, snapshot);
+    puzzleInputs.push({
+      id: dynamicDaily.id,
+      slug: dynamicDaily.slug,
+      title: dynamicDaily.title,
+      description: dynamicDaily.description,
+      mode: "daily",
+      scheduledDate: baseDailyDate,
+      branch: dynamicDaily.branch,
+      patchVersion: dynamicDaily.patchVersion,
+      catalogVersion: snapshot.version,
+      roundsJson: compiledDaily.rounds,
+    });
+  }
 
   const upserted = await storage.catalogRepo.upsertPuzzles(puzzleInputs);
 

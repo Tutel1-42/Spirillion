@@ -1,5 +1,8 @@
 name: Spire Codex Patch Check
 
+permissions:
+  contents: read
+
 on:
   schedule:
     # Check every Monday at 12:00 UTC
