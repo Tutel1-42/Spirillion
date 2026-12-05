@@ -53,3 +53,4 @@ playwright/.cache/
 Thumbs.db
 Desktop.ini
 .idea/
+.neon
