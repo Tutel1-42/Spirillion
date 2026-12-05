@@ -29,6 +29,7 @@ import { submitRunFeedback } from "@/lib/api-client";
 import { useClimberCharacter } from "@/lib/climber-character";
 import { SpireClimbScene } from "./SpireClimbScene";
 import { SpireStageBackdrop } from "./SpireStageBackdrop";
+import { StsPanelCorners } from "./StsFrameDecor";
 import { RARITY_STYLES } from "./rarity-ui";
 import { getSpireStage, pickAct1Theme } from "./spire-stage";
 
@@ -183,107 +184,110 @@ export function RevealPanel({
         className="relative z-10 space-y-6"
       >
       {/* Hero Score + Percentile Banner */}
-      <section className="spire-panel rounded-2xl p-6 sm:p-8 text-center relative overflow-hidden">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 px-3 py-1 text-xs font-semibold text-[#d4af37] mb-3">
-          <Trophy className="w-3.5 h-3.5" />
-          <span>
-            {reveal.mode === "daily" ? "Daily Run Complete" : "Practice Run Complete"}
-          </span>
-          <span>•</span>
-          <span>Beta {reveal.patchVersion}</span>
-        </div>
-
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#f3ede0]">
-          {reveal.puzzleTitle}
-        </h1>
-
-        <div className="mt-5 flex flex-col items-center">
-          <div
-            data-testid="reveal-total-score"
-            className="font-mono-tabular text-4xl sm:text-5xl font-extrabold text-[#d4af37] tracking-tight"
-          >
-            {reveal.totalScore.toLocaleString()}{" "}
-            <span className="text-xl sm:text-2xl font-medium text-slate-400">
-              / {reveal.maxPossibleScore.toLocaleString()}
-            </span>
-          </div>
-
-          <div
-            data-testid="reveal-percentile-banner"
-            className="mt-4 inline-flex flex-wrap items-center justify-center gap-2 rounded-xl border border-[#d4af37]/30 bg-[#0b1019]/85 px-4 py-2.5 text-sm text-[#f3ede0]"
-          >
-            <Award className="w-4 h-4 text-[#d4af37] shrink-0" />
+      <section className="spire-panel rounded-lg p-6 sm:p-8 text-center relative overflow-hidden">
+        <StsPanelCorners />
+        <div className="relative z-20">
+          <div className="sts-badge inline-flex items-center gap-2 rounded-md px-3 py-1 text-xs font-semibold text-[#ecc463] mb-3">
+            <Trophy className="w-3.5 h-3.5" />
             <span>
-              Better than{" "}
-              <strong className="text-[#d4af37] font-mono-tabular">
-                {reveal.percentile}%
-              </strong>{" "}
-              of Spire climbers —{" "}
-              <strong className="text-[#f3ede0] font-mono-tabular">
-                Top {reveal.topPercent}%
-              </strong>
+              {reveal.mode === "daily" ? "Daily Run Complete" : "Practice Run Complete"}
             </span>
-            {reveal.isEstimated && (
-              <span
-                data-testid="estimated-percentile-badge"
-                className="inline-flex items-center rounded-full border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-300"
-              >
-                Estimated (fewer than 10 live runs)
+            <span>•</span>
+            <span>Beta {reveal.patchVersion}</span>
+          </div>
+
+          <h1 className="font-display sts-text-emboss text-2xl sm:text-3xl font-bold text-[#f2e7cf]">
+            {reveal.puzzleTitle}
+          </h1>
+
+          <div className="mt-5 flex flex-col items-center">
+            <div
+              data-testid="reveal-total-score"
+              className="font-mono-tabular sts-text-emboss text-4xl sm:text-5xl font-extrabold text-[#ecc463] tracking-tight"
+            >
+              {reveal.totalScore.toLocaleString()}{" "}
+              <span className="text-xl sm:text-2xl font-medium text-[#96a3a8]">
+                / {reveal.maxPossibleScore.toLocaleString()}
               </span>
-            )}
-          </div>
-          <p className="mt-2 text-xs text-slate-400">
-            Ranked across {reveal.totalPlayers.toLocaleString()} recorded{" "}
-            {reveal.totalPlayers === 1 ? "run" : "runs"}
-          </p>
+            </div>
 
-          <SpireClimbScene
-            totalScore={reveal.totalScore}
-            maxScore={reveal.maxPossibleScore}
-            rounds={reveal.rounds.map((r) => r.playerResult)}
-            variant="summary"
-            act1Theme={act1Theme}
-            characterId={characterId}
-          />
+            <div
+              data-testid="reveal-percentile-banner"
+              className="sts-badge mt-4 inline-flex flex-wrap items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm text-[#f2e7cf]"
+            >
+              <Award className="w-4 h-4 text-[#ecc463] shrink-0" />
+              <span>
+                Better than{" "}
+                <strong className="text-[#ecc463] font-mono-tabular">
+                  {reveal.percentile}%
+                </strong>{" "}
+                of Spire climbers —{" "}
+                <strong className="text-[#f2e7cf] font-mono-tabular">
+                  Top {reveal.topPercent}%
+                </strong>
+              </span>
+              {reveal.isEstimated && (
+                <span
+                  data-testid="estimated-percentile-badge"
+                  className="inline-flex items-center rounded-md border border-amber-400/50 bg-[#261a0a] px-2 py-0.5 text-[11px] font-medium text-amber-300"
+                >
+                  Estimated (fewer than 10 live runs)
+                </span>
+              )}
+            </div>
+            <p className="mt-2 text-xs text-[#96a3a8]">
+              Ranked across {reveal.totalPlayers.toLocaleString()} recorded{" "}
+              {reveal.totalPlayers === 1 ? "run" : "runs"}
+            </p>
+
+            <SpireClimbScene
+              totalScore={reveal.totalScore}
+              maxScore={reveal.maxPossibleScore}
+              rounds={reveal.rounds.map((r) => r.playerResult)}
+              variant="summary"
+              act1Theme={act1Theme}
+              characterId={characterId}
+            />
+          </div>
+
+          {onPlayAgain && (
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                data-testid="play-again-btn"
+                disabled={isStartingNewRun}
+                onClick={onPlayAgain}
+                className="sts-btn-primary inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-sm font-bold disabled:opacity-60 cursor-pointer"
+              >
+                <RotateCcw className="w-4 h-4" />
+                <span>{isStartingNewRun ? "Starting..." : "Play Again"}</span>
+              </button>
+              <Link
+                href="/archive"
+                className="sts-btn-iron inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold"
+              >
+                <Archive className="w-4 h-4 text-[#ecc463]" />
+                <span>All Packs</span>
+              </Link>
+            </div>
+          )}
         </div>
-
-        {onPlayAgain && (
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              data-testid="play-again-btn"
-              disabled={isStartingNewRun}
-              onClick={onPlayAgain}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#d4af37] px-5 py-2.5 text-sm font-semibold text-[#090c12] hover:bg-[#e1be4f] disabled:opacity-60 transition-colors cursor-pointer spire-gold-glow"
-            >
-              <RotateCcw className="w-4 h-4" />
-              <span>{isStartingNewRun ? "Starting..." : "Play Again"}</span>
-            </button>
-            <Link
-              href="/archive"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-[#111723] px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-[#d4af37]/50 hover:text-[#f3ede0] transition-colors"
-            >
-              <Archive className="w-4 h-4 text-[#d4af37]" />
-              <span>All Packs</span>
-            </Link>
-          </div>
-        )}
       </section>
 
       {/* Score Distribution Histogram & Share Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
         <section
           data-testid="reveal-histogram"
-          className="lg:col-span-3 spire-panel rounded-2xl p-5 sm:p-6 flex flex-col justify-between"
+          className="lg:col-span-3 spire-panel rounded-lg p-5 sm:p-6 flex flex-col justify-between"
         >
           <div className="flex items-center justify-between gap-2 mb-4">
             <div className="flex items-center gap-2">
-              <BarChart3 className="w-4 h-4 text-[#d4af37]" />
-              <h2 className="font-display text-base sm:text-lg font-semibold text-[#f3ede0]">
+              <BarChart3 className="w-4 h-4 text-[#ecc463]" />
+              <h2 className="font-display sts-text-emboss text-base sm:text-lg font-semibold text-[#f2e7cf]">
                 Score Distribution
               </h2>
             </div>
-            <span className="text-xs text-slate-400">0 – 10,500 pts</span>
+            <span className="text-xs text-[#96a3a8]">0 – 10,500 pts</span>
           </div>
 
           <div className="h-40 flex items-end gap-1.5 sm:gap-2 pt-6">
@@ -298,14 +302,14 @@ export function RevealPanel({
                   title={`${bucket.min.toLocaleString()}–${bucket.max.toLocaleString()}: ${bucket.count} runs`}
                   className="flex-1 h-full flex flex-col items-center justify-end gap-1.5 group"
                 >
-                  <span className="text-[10px] font-mono-tabular text-slate-400 opacity-80 group-hover:opacity-100">
+                  <span className="text-[10px] font-mono-tabular text-[#96a3a8] opacity-85 group-hover:opacity-100">
                     {bucket.count}
                   </span>
                   <div
-                    className={`w-full rounded-t-md transition-all ${
+                    className={`w-full rounded-t-[3px] border border-[#05070a] transition-all ${
                       bucket.isPlayerBucket
-                        ? "bg-gradient-to-t from-[#c8a252] to-[#f0d068] shadow-[0_0_16px_rgba(212,175,55,0.45)]"
-                        : "bg-slate-700/70 group-hover:bg-slate-600/80"
+                        ? "bg-gradient-to-t from-[#a47321] via-[#d4a644] to-[#fde047] shadow-[0_0_16px_rgba(236,196,99,0.5)]"
+                        : "bg-gradient-to-t from-[#1a242c] to-[#2e3e49] group-hover:to-[#3f5361]"
                     }`}
                     style={{ height: `${heightPct}%` }}
                   />
@@ -314,7 +318,7 @@ export function RevealPanel({
             })}
           </div>
 
-          <div className="mt-2 flex items-center justify-between text-[10px] font-mono-tabular text-slate-500 border-t border-slate-800 pt-2">
+          <div className="mt-2 flex items-center justify-between text-[10px] font-mono-tabular text-[#78868c] border-t border-[#1e2a31] pt-2">
             <span>0</span>
             <span>3,500</span>
             <span>7,000</span>
@@ -322,17 +326,17 @@ export function RevealPanel({
           </div>
         </section>
 
-        <section className="lg:col-span-2 spire-panel rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+        <section className="lg:col-span-2 spire-panel rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <Sparkles className="w-4 h-4 text-[#d4af37]" />
-              <h2 className="font-display text-base sm:text-lg font-semibold text-[#f3ede0]">
+              <Sparkles className="w-4 h-4 text-[#ecc463]" />
+              <h2 className="font-display sts-text-emboss text-base sm:text-lg font-semibold text-[#f2e7cf]">
                 Share Your Ascent
               </h2>
             </div>
             <pre
               data-testid="share-grid-preview"
-              className="rounded-xl border border-slate-800 bg-[#090c12]/90 p-3.5 text-xs sm:text-sm font-mono text-slate-200 whitespace-pre-wrap break-words leading-relaxed"
+              className="rounded-md border border-[#2a363e] bg-[#070a0e] p-3.5 text-xs sm:text-sm font-mono text-[#e6dcc6] shadow-[0_0_0_1.5px_#05070a,inset_0_2px_6px_rgba(0,0,0,0.85)] whitespace-pre-wrap break-words leading-relaxed"
             >
               {reveal.shareText}
             </pre>
@@ -342,7 +346,7 @@ export function RevealPanel({
             type="button"
             data-testid="copy-share-btn"
             onClick={handleCopyShare}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#d4af37] px-4 py-2.5 text-sm font-semibold text-[#090c12] hover:bg-[#e1be4f] transition-colors cursor-pointer"
+            className="sts-btn-primary w-full inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-bold cursor-pointer"
           >
             {copied ? (
               <>
@@ -369,8 +373,8 @@ export function RevealPanel({
       />
 
       {/* 7-Round Breakdown */}
-      <section className="spire-panel rounded-2xl p-5 sm:p-6">
-        <h2 className="font-display text-lg font-semibold text-[#f3ede0] mb-4">
+      <section className="spire-panel rounded-lg p-5 sm:p-6">
+        <h2 className="font-display sts-text-emboss text-lg font-semibold text-[#f2e7cf] mb-4">
           7-Round Spire Breakdown
         </h2>
         <div className="space-y-4">
@@ -443,7 +447,7 @@ function RunFeedbackCard({
   return (
     <section
       data-testid="run-feedback-card"
-      className="spire-panel rounded-2xl p-5 sm:p-6 space-y-4"
+      className="spire-panel rounded-lg p-5 sm:p-6 space-y-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
@@ -533,7 +537,7 @@ function RunFeedbackCard({
             maxLength={500}
             rows={3}
             placeholder="e.g. Name a 0-cost card, Name a card that applies Vulnerable, Name a Shop-only relic..."
-            className="w-full rounded-xl border border-slate-700/80 bg-[#090c12]/90 px-3.5 py-2.5 text-sm text-[#f3ede0] placeholder:text-slate-500 focus:border-[#d4af37]/70 focus:outline-none focus:ring-1 focus:ring-[#d4af37]/30 transition-colors resize-y"
+            className="sts-input w-full rounded-md px-3.5 py-2.5 text-sm placeholder:text-[#68767d] resize-y"
           />
         </div>
 
@@ -546,7 +550,7 @@ function RunFeedbackCard({
             type="submit"
             data-testid="submit-feedback-btn"
             disabled={!canSubmit}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#d4af37] px-4 py-2 text-sm font-semibold text-[#090c12] hover:bg-[#e1be4f] disabled:opacity-50 transition-colors cursor-pointer"
+            className="sts-btn-primary inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-bold disabled:opacity-50 cursor-pointer"
           >
             <Send className="w-3.5 h-3.5" />
             <span>
@@ -614,7 +618,7 @@ function RevealRoundCard({ round }: { round: RevealRoundBreakdown }) {
   return (
     <div
       data-testid="reveal-round-row"
-      className="rounded-xl border border-slate-800/90 bg-[#0b1019]/90 p-4 space-y-3"
+      className="rounded-md border border-[#233038] bg-[#0a0e14]/95 p-4 space-y-3 shadow-[0_0_0_1.5px_#05070a]"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="min-w-0">
@@ -715,7 +719,7 @@ function RevealRoundCard({ round }: { round: RevealRoundBreakdown }) {
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search all answers..."
           aria-label={`Search all valid answers for Round ${round.roundIndex + 1}`}
-          className="w-full rounded-lg border border-slate-700/80 bg-[#090c12]/90 pl-8 pr-8 py-2 text-xs sm:text-sm text-[#f3ede0] placeholder:text-slate-500 focus:border-[#d4af37]/70 focus:outline-none focus:ring-1 focus:ring-[#d4af37]/30 transition-colors"
+          className="sts-input w-full rounded-md pl-8 pr-8 py-2 text-xs sm:text-sm placeholder:text-[#68767d]"
         />
         {searchQuery && (
           <button

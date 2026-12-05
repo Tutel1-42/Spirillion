@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { DailyPuzzleResponse } from "@spirillion/shared";
 import { GameBoard } from "@/components/GameBoard";
+import { StsPanelCorners } from "@/components/StsFrameDecor";
 import { fetchDailyPuzzle } from "@/lib/api-client";
 
 export default function DailyChallengePage() {
@@ -33,9 +34,10 @@ export default function DailyChallengePage() {
 
   if (loading) {
     return (
-      <div className="spire-panel rounded-2xl p-8 text-center space-y-3">
-        <div className="inline-block h-8 w-8 rounded-full border-2 border-[#d4af37] border-t-transparent animate-spin" />
-        <p className="text-sm text-slate-300">
+      <div className="spire-panel rounded-lg p-8 text-center space-y-3">
+        <StsPanelCorners />
+        <div className="inline-block h-8 w-8 rounded-full border-2 border-[#ecc463] border-t-transparent animate-spin" />
+        <p className="text-sm text-[#c7bca6]">
           Summoning today&apos;s Daily Spire Challenge...
         </p>
       </div>
@@ -44,8 +46,9 @@ export default function DailyChallengePage() {
 
   if (error || !data) {
     return (
-      <div className="spire-panel rounded-2xl p-8 text-center space-y-4">
-        <h1 className="font-display text-xl font-bold text-[#f3ede0]">
+      <div className="spire-panel rounded-lg p-8 text-center space-y-4">
+        <StsPanelCorners accent="crimson" />
+        <h1 className="font-display sts-text-emboss text-xl font-bold text-[#f2e7cf]">
           The Spire Gate Is Sealed
         </h1>
         <p className="text-sm text-red-300">
@@ -54,7 +57,7 @@ export default function DailyChallengePage() {
         <button
           type="button"
           onClick={() => void loadDaily()}
-          className="rounded-xl bg-[#d4af37] px-5 py-2.5 text-sm font-semibold text-[#090c12] hover:bg-[#e1be4f] transition-colors cursor-pointer"
+          className="sts-btn-primary rounded-md px-5 py-2.5 text-sm font-bold cursor-pointer"
         >
           Retry
         </button>

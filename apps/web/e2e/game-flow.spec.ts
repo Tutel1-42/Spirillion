@@ -78,8 +78,13 @@ test.describe.serial("Daily Challenge playthrough and reload persistence", () =>
       "Beta v0.114.0",
     );
 
-    // Homepage must NOT reveal prompts before starting the run
-    await expect(page.getByTestId("sealed-rounds-briefing")).toBeVisible();
+    // Homepage shows FAQ and must NOT reveal prompts before starting the run
+    const homeFaq = page.getByTestId("home-faq");
+    await expect(homeFaq).toBeVisible();
+    await expect(homeFaq).toContainText("How is rarity determined?");
+    await expect(homeFaq).toContainText("How are answer sets curated?");
+    await homeFaq.getByRole("button", { name: "How is rarity determined?" }).click();
+    await expect(homeFaq).toContainText("Bayesian-smoothed pick rate");
     await expect(page.getByText("7-Round Preview")).toHaveCount(0);
     await expect(page.getByText("Name an Ironclad Card")).toHaveCount(0);
     await expect(page.getByText("Name a Relic")).toHaveCount(0);
@@ -102,6 +107,9 @@ test.describe.serial("Daily Challenge playthrough and reload persistence", () =>
     await expect(page.getByTestId("round-indicator")).toContainText(
       "Round 1 / 7",
     );
+    await expect(
+      page.getByTestId("prompt-card").getByTestId("countdown-timer"),
+    ).toBeVisible();
     await expect(page.getByTestId("spire-climb-scene")).toBeVisible();
     await expect(page.getByTestId("spire-climber")).toHaveAttribute(
       "data-altitude-pct",
@@ -260,6 +268,7 @@ test("Archive & Practice Mode launches a pack and grades Round 1", async ({
 
   const firstPack = page.locator('[data-testid^="archive-pack-"]').first();
   await expect(firstPack).toBeVisible();
+  await expect(firstPack).toContainText("#1");
   await firstPack.click();
 
   await expect(page).toHaveURL(/\/play\/.+/);

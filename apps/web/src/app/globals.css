@@ -2,20 +2,25 @@
 
 @theme {
   --font-display: "Cinzel", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Kreon", Georgia, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-spire-obsidian: #090c12;
-  --color-spire-iron: #111723;
-  --color-spire-iron-light: #182132;
-  --color-spire-gold: #d4af37;
-  --color-spire-gold-muted: #c8a252;
-  --color-spire-parchment: #f3ede0;
-  --color-spire-ash: #9ca3af;
+  --color-spire-void: #05070a;
+  --color-spire-obsidian: #0a0d12;
+  --color-spire-basalt: #141b22;
+  --color-spire-iron: #141b22;
+  --color-spire-iron-light: #1e2a31;
+  --color-spire-gold: #c89b3c;
+  --color-spire-gold-bright: #ecc463;
+  --color-spire-gold-muted: #8f6b24;
+  --color-spire-crimson: #dc2626;
+  --color-spire-cyan: #38bdf8;
+  --color-spire-parchment: #f2e7cf;
+  --color-spire-ash: #96a3a8;
 
   --color-rarity-ancient: #a855f7;
   --color-rarity-rare: #eab308;
-  --color-rarity-uncommon: #3b82f6;
+  --color-rarity-uncommon: #38bdf8;
   --color-rarity-common: #94a3b8;
   --color-rarity-missed: #ef4444;
 }
@@ -26,17 +31,18 @@
 
 html,
 body {
-  background-color: #090c12;
-  color: #f3ede0;
+  background-color: #070a0e;
+  color: #f2e7cf;
   font-family: var(--font-sans);
   overflow-x: hidden;
 }
 
 body {
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 175, 55, 0.12), transparent 65%),
-    radial-gradient(ellipse 60% 40% at 85% 15%, rgba(168, 85, 247, 0.08), transparent 60%),
-    radial-gradient(ellipse 60% 50% at 15% 85%, rgba(59, 130, 246, 0.06), transparent 65%);
+    radial-gradient(ellipse 75% 45% at 50% -12%, rgba(220, 38, 38, 0.14), transparent 65%),
+    radial-gradient(ellipse 65% 40% at 88% 12%, rgba(56, 189, 248, 0.08), transparent 58%),
+    radial-gradient(ellipse 65% 50% at 12% 88%, rgba(200, 155, 60, 0.07), transparent 62%),
+    linear-gradient(180deg, #070a0e 0%, #0b1015 55%, #06080b 100%);
   min-height: 100vh;
 }
 
@@ -49,23 +55,172 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-.spire-panel {
-  background: linear-gradient(180deg, rgba(22, 30, 46, 0.92) 0%, rgba(15, 21, 33, 0.96) 100%);
-  border: 1px solid rgba(200, 162, 82, 0.24);
-  box-shadow:
-    0 18px 40px -18px rgba(0, 0, 0, 0.85),
-    inset 0 1px 0 rgba(243, 237, 224, 0.06);
+.sts-text-emboss {
+  text-shadow:
+    0 2px 0 rgba(5, 7, 10, 0.95),
+    0 0 18px rgba(0, 0, 0, 0.55);
 }
 
+/* Hand-inked StS2 stone & tarnished-brass chamber frame */
+.spire-panel {
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 2px,
+      transparent 2px,
+      transparent 9px
+    ),
+    linear-gradient(180deg, rgba(25, 34, 41, 0.96) 0%, rgba(14, 19, 25, 0.98) 60%, rgba(10, 13, 18, 0.99) 100%);
+  border: 1.5px solid rgba(200, 155, 60, 0.45);
+  box-shadow:
+    0 0 0 2px #05070a,
+    0 12px 0 -4px rgba(5, 7, 10, 0.88),
+    0 22px 44px -14px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(56, 189, 248, 0.2),
+    inset 0 0 0 1px rgba(200, 155, 60, 0.14),
+    inset 0 -3px 0 rgba(5, 7, 10, 0.65);
+}
+
+/* Forged dark basalt/iron HUD slab */
 .spire-panel-subtle {
-  background: rgba(17, 23, 35, 0.78);
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  position: relative;
+  background: linear-gradient(180deg, rgba(20, 28, 34, 0.92) 0%, rgba(11, 15, 20, 0.95) 100%);
+  border: 1.5px solid rgba(115, 134, 145, 0.32);
+  box-shadow:
+    0 0 0 2px #05070a,
+    0 10px 24px -8px rgba(0, 0, 0, 0.88),
+    inset 0 1px 0 rgba(56, 189, 248, 0.15),
+    inset 0 -2px 0 rgba(5, 7, 10, 0.6);
 }
 
 .spire-gold-glow {
   box-shadow:
-    0 0 20px rgba(212, 175, 55, 0.24),
-    inset 0 1px 0 rgba(255, 236, 179, 0.28);
+    0 4px 0 #05070a,
+    0 0 22px rgba(200, 155, 60, 0.34),
+    inset 0 1px 0 rgba(255, 246, 210, 0.68),
+    inset 0 -2px 0 rgba(78, 52, 12, 0.7);
+}
+
+.sts-btn-primary {
+  background: linear-gradient(180deg, #efd072 0%, #c89b3c 55%, #9a6f20 100%);
+  color: #0b0907;
+  border: 2px solid #05070a;
+  box-shadow:
+    0 4px 0 #05070a,
+    0 0 20px rgba(200, 155, 60, 0.28),
+    inset 0 1px 0 rgba(255, 248, 214, 0.72),
+    inset 0 -2px 0 rgba(74, 48, 10, 0.68);
+  transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sts-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow:
+    0 4px 0 #05070a,
+    0 0 26px rgba(236, 196, 99, 0.45),
+    inset 0 1px 0 rgba(255, 250, 224, 0.85),
+    inset 0 -2px 0 rgba(74, 48, 10, 0.68);
+}
+
+.sts-btn-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    0 2px 0 #05070a,
+    0 0 14px rgba(200, 155, 60, 0.3),
+    inset 0 1px 0 rgba(255, 248, 214, 0.6);
+}
+
+.sts-btn-iron {
+  background: linear-gradient(180deg, #222e36 0%, #131a21 100%);
+  color: #e6dcc6;
+  border: 2px solid #05070a;
+  box-shadow:
+    0 3px 0 #05070a,
+    inset 0 1px 0 rgba(56, 189, 248, 0.18),
+    inset 0 -2px 0 rgba(5, 7, 10, 0.65);
+  transition: transform 0.12s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sts-btn-iron:hover:not(:disabled) {
+  color: #f2e7cf;
+  box-shadow:
+    0 3px 0 #05070a,
+    0 0 14px rgba(200, 155, 60, 0.22),
+    inset 0 1px 0 rgba(236, 196, 99, 0.35),
+    inset 0 -2px 0 rgba(5, 7, 10, 0.65);
+}
+
+.sts-btn-iron:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow: 0 1.5px 0 #05070a;
+}
+
+.sts-btn-crimson {
+  background: linear-gradient(180deg, #26181c 0%, #150c0f 100%);
+  color: #d8c2c2;
+  border: 2px solid #05070a;
+  box-shadow:
+    0 3px 0 #05070a,
+    inset 0 1px 0 rgba(239, 68, 68, 0.25),
+    inset 0 -2px 0 rgba(5, 7, 10, 0.7);
+  transition: transform 0.12s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sts-btn-crimson:hover:not(:disabled) {
+  color: #fecaca;
+  box-shadow:
+    0 3px 0 #05070a,
+    0 0 16px rgba(220, 38, 38, 0.35),
+    inset 0 1px 0 rgba(248, 113, 113, 0.45),
+    inset 0 -2px 0 rgba(5, 7, 10, 0.7);
+}
+
+.sts-btn-crimson:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow: 0 1.5px 0 #05070a;
+}
+
+.sts-input {
+  background: #070a0e;
+  color: #f2e7cf;
+  border: 1.5px solid rgba(200, 155, 60, 0.42);
+  box-shadow:
+    0 0 0 2px #05070a,
+    inset 0 3px 8px rgba(0, 0, 0, 0.88);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sts-input:focus {
+  border-color: #ecc463;
+  outline: none;
+  box-shadow:
+    0 0 0 2px #05070a,
+    0 0 0 4px rgba(56, 189, 248, 0.18),
+    0 0 18px rgba(200, 155, 60, 0.25),
+    inset 0 3px 8px rgba(0, 0, 0, 0.88);
+}
+
+.sts-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(200, 155, 60, 0.48) 22%,
+    rgba(220, 38, 38, 0.55) 50%,
+    rgba(200, 155, 60, 0.48) 78%,
+    transparent 100%
+  );
+}
+
+.sts-badge {
+  background: linear-gradient(180deg, rgba(28, 37, 44, 0.95) 0%, rgba(15, 20, 26, 0.98) 100%);
+  border: 1.5px solid rgba(200, 155, 60, 0.48);
+  box-shadow:
+    0 0 0 1.5px #05070a,
+    inset 0 1px 0 rgba(56, 189, 248, 0.18);
 }
 
 @keyframes shake {
@@ -84,15 +239,32 @@ body {
 
 @keyframes spire-pulse-gold {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45);
+    box-shadow:
+      0 0 0 1.5px #05070a,
+      0 0 0 0 rgba(236, 196, 99, 0.52);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(212, 175, 55, 0);
+    box-shadow:
+      0 0 0 1.5px #05070a,
+      0 0 0 6px rgba(56, 189, 248, 0);
   }
 }
 
 .animate-spire-pulse-gold {
   animation: spire-pulse-gold 1.8s ease-in-out infinite;
+}
+
+@keyframes sts-ember-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 1.5px #05070a, 0 0 10px rgba(239, 68, 68, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 1.5px #05070a, 0 0 20px rgba(239, 68, 68, 0.85);
+  }
+}
+
+.animate-sts-ember-pulse {
+  animation: sts-ember-pulse 0.85s ease-in-out infinite;
 }
 
 @keyframes spire-shimmer {
@@ -129,6 +301,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-shake,
   .animate-spire-pulse-gold,
+  .animate-sts-ember-pulse,
   .animate-spire-shimmer,
   .animate-spire-twinkle {
     animation: none;

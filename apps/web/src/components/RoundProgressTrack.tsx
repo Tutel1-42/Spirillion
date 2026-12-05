@@ -24,14 +24,20 @@ export function RoundProgressTrack({
   return (
     <div
       aria-label="7-round Spire progress"
-      className="w-full flex items-center justify-between gap-1.5 sm:gap-2"
+      className="relative w-full flex items-center justify-between gap-1.5 sm:gap-2"
     >
+      {/* Dashed StS2 Spire map route connector */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-4 top-1/2 -translate-y-1/2 border-t border-dashed border-[#c89b3c]/35"
+      />
+
       {prompts.map((prompt, index) => {
         const result = resultsByIndex.get(index);
         const isCurrent = !isRunCompleted && index === currentRoundIndex;
 
         let nodeStyle =
-          "bg-[#111723] border-slate-700/80 text-slate-500";
+          "bg-gradient-to-b from-[#182128] to-[#0d1218] border-[#2d3b43] text-[#78868c] shadow-[0_0_0_1.5px_#05070a,inset_0_1px_0_rgba(56,189,248,0.1)]";
         let titleText = isCurrent
           ? `Round ${index + 1}: ${prompt.title}`
           : `Round ${index + 1}: Sealed`;
@@ -44,14 +50,17 @@ export function RoundProgressTrack({
             : `Round ${index + 1}: Missed (0 pts)`;
         } else if (isCurrent) {
           nodeStyle =
-            "bg-[#d4af37]/20 border-[#d4af37] text-[#d4af37] animate-spire-pulse-gold";
+            "bg-gradient-to-b from-[#403012] to-[#1f1609] border-[#ecc463] text-[#fde9a6] animate-spire-pulse-gold";
         }
 
         return (
-          <div key={prompt.promptId + index} className="flex-1 flex items-center gap-1.5 sm:gap-2">
+          <div
+            key={prompt.promptId + index}
+            className="relative z-10 flex-1 flex items-center"
+          >
             <div
               title={titleText}
-              className={`w-full h-9 sm:h-10 rounded-lg border flex items-center justify-center gap-1 px-1 text-xs font-semibold transition-all ${nodeStyle}`}
+              className={`w-full h-9 sm:h-10 rounded-[5px] border flex items-center justify-center gap-1 px-1 text-xs font-bold transition-all ${nodeStyle}`}
             >
               <span className="font-mono-tabular">{index + 1}</span>
               {result && (

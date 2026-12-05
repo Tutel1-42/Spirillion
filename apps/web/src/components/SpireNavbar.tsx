@@ -28,6 +28,7 @@ import { useClimberCharacter } from "@/lib/climber-character";
 import { useLocalStats } from "@/lib/local-stats";
 import { playSoundEffect, useSoundSettings } from "@/lib/sound-effects";
 import { CharacterPicker } from "./CharacterPicker";
+import { StsPanelCorners } from "./StsFrameDecor";
 import { RARITY_STYLES } from "./rarity-ui";
 
 export function SpireNavbar() {
@@ -118,24 +119,24 @@ export function SpireNavbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[#c8a252]/20 bg-[#090c12]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b-2 border-[#05070a] bg-[#080b10]/95 shadow-[0_1px_0_rgba(200,155,60,0.38),0_10px_28px_rgba(0,0,0,0.8)] backdrop-blur-md">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <Link
               href="/"
-              className="flex items-center gap-2 group focus:outline-none"
+              className="flex items-center gap-2.5 group focus:outline-none"
             >
-              <span className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#d4af37]/30 to-purple-500/20 border border-[#d4af37]/45 flex items-center justify-center text-[#d4af37] shadow-[0_0_16px_rgba(212,175,55,0.2)] group-hover:border-[#d4af37] transition-colors shrink-0">
-                <Sparkles className="w-4 h-4" />
+              <span className="h-8 w-8 rotate-45 rounded-[4px] bg-gradient-to-br from-[#3a2a12] via-[#1b140b] to-[#261116] border border-[#c89b3c]/75 flex items-center justify-center text-[#ecc463] shadow-[0_0_0_1.5px_#05070a,0_0_14px_rgba(200,155,60,0.28)] group-hover:border-[#ecc463] transition-colors shrink-0">
+                <Sparkles className="w-4 h-4 -rotate-45" />
               </span>
-              <span className="font-display text-lg sm:text-xl font-bold tracking-wider text-[#f3ede0] group-hover:text-[#d4af37] transition-colors truncate">
+              <span className="font-display sts-text-emboss text-lg sm:text-xl font-bold tracking-widest text-[#f2e7cf] group-hover:text-[#ecc463] transition-colors truncate">
                 SPIRILLION
               </span>
             </Link>
 
             <span
               data-testid="beta-patch-badge"
-              className="inline-flex items-center rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-[#d4af37] whitespace-nowrap"
+              className="sts-badge inline-flex items-center rounded-md px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-[#ecc463] whitespace-nowrap"
             >
               Beta {CATALOG_PATCH_VERSION}
             </span>
@@ -144,10 +145,10 @@ export function SpireNavbar() {
           <nav className="flex items-center gap-1.5 sm:gap-2">
             <Link
               href="/"
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold transition-all ${
                 isDailyActive
-                  ? "bg-[#d4af37]/15 text-[#d4af37] border border-[#d4af37]/40"
-                  : "text-slate-300 hover:text-[#f3ede0] hover:bg-slate-800/60 border border-transparent"
+                  ? "bg-gradient-to-b from-[#332510] to-[#1a1308] text-[#ecc463] border border-[#c89b3c]/70 shadow-[0_0_0_1.5px_#05070a,inset_0_1px_0_rgba(236,196,99,0.25)]"
+                  : "text-[#c7bca6] hover:text-[#f2e7cf] hover:bg-[#161f26] border border-transparent"
               }`}
             >
               <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -156,10 +157,10 @@ export function SpireNavbar() {
 
             <Link
               href="/archive"
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold transition-all ${
                 isArchiveActive
-                  ? "bg-[#d4af37]/15 text-[#d4af37] border border-[#d4af37]/40"
-                  : "text-slate-300 hover:text-[#f3ede0] hover:bg-slate-800/60 border border-transparent"
+                  ? "bg-gradient-to-b from-[#332510] to-[#1a1308] text-[#ecc463] border border-[#c89b3c]/70 shadow-[0_0_0_1.5px_#05070a,inset_0_1px_0_rgba(236,196,99,0.25)]"
+                  : "text-[#c7bca6] hover:text-[#f2e7cf] hover:bg-[#161f26] border border-transparent"
               }`}
             >
               <Archive className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -172,11 +173,11 @@ export function SpireNavbar() {
                   ? `Daily Streak: ${stats.dailyStreak} | Best Score: ${stats.bestScore.toLocaleString()}`
                   : "Daily Streak"
               }
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-slate-700/70 bg-[#111723] px-2.5 py-1.5 text-xs font-medium text-slate-200"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-[#2a363e] bg-[#10161c] px-2.5 py-1.5 text-xs font-semibold text-[#f2e7cf] shadow-[0_0_0_1.5px_#05070a]"
             >
               <Flame
                 className={`w-3.5 h-3.5 ${
-                  stats.dailyStreak > 0 ? "text-amber-400" : "text-slate-500"
+                  stats.dailyStreak > 0 ? "text-[#ff6b4a]" : "text-[#68767d]"
                 }`}
               />
               <span className="font-mono-tabular">
@@ -192,10 +193,10 @@ export function SpireNavbar() {
                 aria-label={`Climber character: ${character.name}`}
                 aria-expanded={characterMenuOpen}
                 title={`Climber: ${character.name} (click to switch)`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/70 bg-[#111723] px-2 py-1 text-xs font-medium text-slate-200 hover:border-[#d4af37]/50 transition-colors cursor-pointer"
+                className="sts-btn-iron inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium cursor-pointer"
               >
                 <span
-                  className="flex items-center justify-center h-6 w-6 rounded-full border bg-[#090c12] overflow-hidden"
+                  className="flex items-center justify-center h-6 w-6 rounded-full border-2 bg-[#070a0e] overflow-hidden"
                   style={{ borderColor: character.accentHex }}
                 >
                   <Image
@@ -210,12 +211,12 @@ export function SpireNavbar() {
               </button>
 
               {characterMenuOpen && (
-                <div className="spire-panel absolute right-0 mt-2 w-64 rounded-2xl p-3 shadow-2xl z-50">
+                <div className="spire-panel absolute right-0 mt-2 w-64 rounded-lg p-3.5 shadow-2xl z-50">
                   <div className="mb-2 flex items-center justify-between">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#d4af37]">
+                    <span className="font-display text-[11px] font-bold uppercase tracking-wider text-[#ecc463]">
                       Choose Climber
                     </span>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-[#96a3a8]">
                       {character.name}
                     </span>
                   </div>
@@ -244,13 +245,13 @@ export function SpireNavbar() {
                     ? "Sound muted (click to adjust)"
                     : `Sound volume: ${soundSettings.volume}%`
                 }
-                className="inline-flex items-center justify-center rounded-lg border border-slate-700/70 bg-[#111723] p-1.5 text-slate-200 hover:border-[#d4af37]/50 hover:text-[#f3ede0] transition-colors cursor-pointer"
+                className="sts-btn-iron inline-flex items-center justify-center rounded-md p-1.5 cursor-pointer"
               >
                 <VolumeIcon
                   className={`w-4 h-4 ${
                     soundSettings.muted || soundSettings.volume === 0
-                      ? "text-slate-500"
-                      : "text-[#d4af37]"
+                      ? "text-[#68767d]"
+                      : "text-[#ecc463]"
                   }`}
                 />
               </button>
@@ -258,13 +259,13 @@ export function SpireNavbar() {
               {volumeMenuOpen && (
                 <div
                   data-testid="volume-popover"
-                  className="spire-panel absolute right-0 mt-2 w-60 rounded-2xl p-3.5 shadow-2xl z-50 space-y-3"
+                  className="spire-panel absolute right-0 mt-2 w-60 rounded-lg p-3.5 shadow-2xl z-50 space-y-3"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#d4af37]">
+                    <span className="font-display text-[11px] font-bold uppercase tracking-wider text-[#ecc463]">
                       Sound Effects
                     </span>
-                    <span className="font-mono-tabular text-xs font-semibold text-slate-300">
+                    <span className="font-mono-tabular text-xs font-semibold text-[#c7bca6]">
                       {soundSettings.muted ? "Muted" : `${soundSettings.volume}%`}
                     </span>
                   </div>
@@ -275,7 +276,7 @@ export function SpireNavbar() {
                       data-testid="volume-mute-btn"
                       onClick={toggleMuted}
                       aria-label={soundSettings.muted ? "Unmute sound" : "Mute sound"}
-                      className="rounded-lg border border-slate-700/80 bg-[#0b1019] p-1.5 text-slate-300 hover:border-[#d4af37]/50 hover:text-[#f3ede0] transition-colors cursor-pointer shrink-0"
+                      className="sts-btn-iron rounded-md p-1.5 cursor-pointer shrink-0"
                     >
                       <VolumeIcon className="w-4 h-4" />
                     </button>
@@ -288,7 +289,7 @@ export function SpireNavbar() {
                       onChange={(e) => setVolume(Number(e.target.value))}
                       data-testid="volume-slider"
                       aria-label="Sound effects volume"
-                      className="w-full accent-[#d4af37] cursor-pointer"
+                      className="w-full accent-[#c89b3c] cursor-pointer"
                     />
                   </div>
 
@@ -297,7 +298,7 @@ export function SpireNavbar() {
                     data-testid="volume-test-btn"
                     data-silent-click="true"
                     onClick={() => playSoundEffect("promptEnter")}
-                    className="w-full rounded-lg border border-slate-700/80 bg-[#0b1019] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-[#d4af37]/50 hover:text-[#d4af37] transition-colors cursor-pointer"
+                    className="sts-btn-iron w-full rounded-md px-3 py-1.5 text-xs font-semibold text-[#ecc463] cursor-pointer"
                   >
                     Test Sound
                   </button>
@@ -309,9 +310,9 @@ export function SpireNavbar() {
               type="button"
               onClick={() => setHowToPlayOpen(true)}
               aria-label="How to Play"
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-700/70 bg-[#111723] px-2.5 py-1.5 text-xs sm:text-sm font-medium text-slate-200 hover:border-[#d4af37]/50 hover:text-[#f3ede0] transition-colors cursor-pointer"
+              className="sts-btn-iron inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs sm:text-sm font-semibold cursor-pointer"
             >
-              <HelpCircle className="w-4 h-4 text-[#d4af37]" />
+              <HelpCircle className="w-4 h-4 text-[#ecc463]" />
               <span className="hidden md:inline">Rules</span>
             </button>
           </nav>
@@ -320,119 +321,124 @@ export function SpireNavbar() {
 
       {howToPlayOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
           onClick={() => setHowToPlayOpen(false)}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="how-to-play-title"
-            className="spire-panel w-full max-w-lg rounded-2xl p-6 text-[#f3ede0] relative max-h-[90vh] overflow-y-auto"
+            className="spire-panel w-full max-w-lg rounded-lg p-6 text-[#f2e7cf] relative max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 mb-4">
-              <div>
-                <h2
-                  id="how-to-play-title"
-                  className="font-display text-xl font-bold text-[#d4af37]"
+            <StsPanelCorners />
+            <div className="relative z-20">
+              <div className="flex items-start justify-between gap-4 mb-4">
+                <div>
+                  <h2
+                    id="how-to-play-title"
+                    className="font-display sts-text-emboss text-xl font-bold text-[#ecc463]"
+                  >
+                    How to Climb the Spire
+                  </h2>
+                  <p className="text-xs text-[#96a3a8] mt-0.5">
+                    Slay the Spire 2 • Beta {CATALOG_PATCH_VERSION}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setHowToPlayOpen(false)}
+                  aria-label="Close How to Play"
+                  className="sts-btn-iron rounded-md p-1.5 text-[#96a3a8] hover:text-[#f2e7cf] cursor-pointer"
                 >
-                  How to Climb the Spire
-                </h2>
-                <p className="text-xs text-slate-400 mt-0.5">
-                  Slay the Spire 2 • Beta {CATALOG_PATCH_VERSION}
-                </p>
+                  <X className="w-4 h-4" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setHowToPlayOpen(false)}
-                aria-label="Close How to Play"
-                className="rounded-lg p-1.5 text-slate-400 hover:text-[#f3ede0] hover:bg-slate-800/70 transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
 
-            <div className="space-y-4 text-sm text-slate-200">
-              <ul className="space-y-2 list-disc list-inside text-slate-300">
-                <li>
-                  Every run has{" "}
-                  <strong className="text-[#f3ede0]">
-                    {ROUNDS_PER_RUN} rounds
-                  </strong>{" "}
-                  with{" "}
-                  <strong className="text-[#f3ede0]">
-                    {ROUND_DURATION_MS / 1000} seconds
-                  </strong>{" "}
-                  per round.
-                </li>
-                <li>
-                  Name any valid Slay the Spire 2 card, relic, potion, or
-                  encounter matching the prompt (including legacy/removed
-                  entities like Doormaker).{" "}
-                  <strong className="text-[#f3ede0]">
-                    Rarer correct answers earn more points
-                  </strong>{" "}
-                  (up to {MAX_POINTS_PER_ROUND.toLocaleString()} per round,{" "}
-                  {MAX_TOTAL_SCORE.toLocaleString()} max).
-                </li>
-                <li>
-                  Matching is{" "}
-                  <strong className="text-[#f3ede0]">
-                    case-insensitive with autocorrect suggestions
-                  </strong>
-                  . Close typos show a{" "}
-                  <strong className="text-[#d4af37]">
-                    &ldquo;Did you mean...?&rdquo;
-                  </strong>{" "}
-                  prompt you can apply with Enter before locking. Wrong,
-                  duplicate, or ambiguous guesses show a hint without deducting
-                  points or time.
-                </li>
-                <li>
-                  Skipping a round or letting the timer expire locks it as{" "}
-                  <strong className="text-red-400">Missed (0 pts)</strong>.
-                </li>
-              </ul>
+              <div className="sts-divider mb-4" />
 
-              <div className="border-t border-slate-800 pt-4">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">
-                  Rarity Scoring Tiers
-                </h3>
-                <div className="grid grid-cols-1 gap-2">
-                  {RARITY_TIERS.map((tier) => {
-                    const meta = RARITY_META[tier];
-                    const style = RARITY_STYLES[tier];
-                    return (
-                      <div
-                        key={tier}
-                        className="flex items-center justify-between gap-3 rounded-lg bg-[#0b1019] border border-slate-800/80 px-3 py-2"
-                      >
-                        <div className="flex items-center gap-2">
-                          <span>{meta.emoji}</span>
-                          <span
-                            className={`text-xs font-semibold px-2 py-0.5 rounded border ${style.badgeClass}`}
-                          >
-                            {meta.label}
+              <div className="space-y-4 text-sm text-[#d4c4a2]">
+                <ul className="space-y-2 list-disc list-inside text-[#c7bca6]">
+                  <li>
+                    Every run has{" "}
+                    <strong className="text-[#f2e7cf]">
+                      {ROUNDS_PER_RUN} rounds
+                    </strong>{" "}
+                    with{" "}
+                    <strong className="text-[#f2e7cf]">
+                      {ROUND_DURATION_MS / 1000} seconds
+                    </strong>{" "}
+                    per round.
+                  </li>
+                  <li>
+                    Name any valid Slay the Spire 2 card, relic, potion, or
+                    encounter matching the prompt (including legacy/removed
+                    entities like Doormaker).{" "}
+                    <strong className="text-[#f2e7cf]">
+                      Rarer correct answers earn more points
+                    </strong>{" "}
+                    (up to {MAX_POINTS_PER_ROUND.toLocaleString()} per round,{" "}
+                    {MAX_TOTAL_SCORE.toLocaleString()} max).
+                  </li>
+                  <li>
+                    Matching is{" "}
+                    <strong className="text-[#f2e7cf]">
+                      case-insensitive with autocorrect suggestions
+                    </strong>
+                    . Close typos show a{" "}
+                    <strong className="text-[#ecc463]">
+                      &ldquo;Did you mean...?&rdquo;
+                    </strong>{" "}
+                    prompt you can apply with Enter before locking. Wrong,
+                    duplicate, or ambiguous guesses show a hint without deducting
+                    points or time.
+                  </li>
+                  <li>
+                    Skipping a round or letting the timer expire locks it as{" "}
+                    <strong className="text-red-400">Missed (0 pts)</strong>.
+                  </li>
+                </ul>
+
+                <div className="border-t border-[#1e2a31] pt-4">
+                  <h3 className="font-display text-xs font-bold uppercase tracking-widest text-[#c89b3c] mb-2.5">
+                    Rarity Scoring Tiers
+                  </h3>
+                  <div className="grid grid-cols-1 gap-2">
+                    {RARITY_TIERS.map((tier) => {
+                      const meta = RARITY_META[tier];
+                      const style = RARITY_STYLES[tier];
+                      return (
+                        <div
+                          key={tier}
+                          className="flex items-center justify-between gap-3 rounded-md bg-[#0a0e14] border border-[#233038] px-3 py-2 shadow-[0_0_0_1px_#05070a]"
+                        >
+                          <div className="flex items-center gap-2">
+                            <span>{meta.emoji}</span>
+                            <span
+                              className={`text-xs font-semibold px-2 py-0.5 rounded border ${style.badgeClass}`}
+                            >
+                              {meta.label}
+                            </span>
+                          </div>
+                          <span className="text-xs text-[#96a3a8] text-right">
+                            {meta.description}
                           </span>
                         </div>
-                        <span className="text-xs text-slate-400 text-right">
-                          {meta.description}
-                        </span>
-                      </div>
-                    );
-                  })}
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="mt-5 flex justify-end">
-              <button
-                type="button"
-                onClick={() => setHowToPlayOpen(false)}
-                className="rounded-lg bg-[#d4af37] px-4 py-2 text-sm font-semibold text-[#090c12] hover:bg-[#e1be4f] transition-colors cursor-pointer"
-              >
-                Ready to Climb
-              </button>
+              <div className="mt-5 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setHowToPlayOpen(false)}
+                  className="sts-btn-primary rounded-md px-5 py-2 text-sm font-bold cursor-pointer"
+                >
+                  Ready to Climb
+                </button>
+              </div>
             </div>
           </div>
         </div>

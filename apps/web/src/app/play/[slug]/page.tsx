@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import type { PuzzleSummary } from "@spirillion/shared";
 import { GameBoard } from "@/components/GameBoard";
+import { StsPanelCorners } from "@/components/StsFrameDecor";
 import { fetchArchivePuzzles } from "@/lib/api-client";
 
 export default function PlayArchivePackPage() {
@@ -49,25 +50,27 @@ export default function PlayArchivePackPage() {
 
   if (loading) {
     return (
-      <div className="spire-panel rounded-2xl p-8 text-center space-y-3">
-        <div className="inline-block h-8 w-8 rounded-full border-2 border-[#d4af37] border-t-transparent animate-spin" />
-        <p className="text-sm text-slate-300">Loading Spire pack...</p>
+      <div className="spire-panel rounded-lg p-8 text-center space-y-3">
+        <StsPanelCorners />
+        <div className="inline-block h-8 w-8 rounded-full border-2 border-[#ecc463] border-t-transparent animate-spin" />
+        <p className="text-sm text-[#c7bca6]">Loading Spire pack...</p>
       </div>
     );
   }
 
   if (error || !puzzle) {
     return (
-      <div className="spire-panel rounded-2xl p-8 text-center space-y-4">
-        <h1 className="font-display text-xl font-bold text-[#f3ede0]">
+      <div className="spire-panel rounded-lg p-8 text-center space-y-4">
+        <StsPanelCorners accent="crimson" />
+        <h1 className="font-display sts-text-emboss text-xl font-bold text-[#f2e7cf]">
           Pack Not Found
         </h1>
-        <p className="text-sm text-slate-300">
+        <p className="text-sm text-[#c7bca6]">
           {error ?? "This practice pack could not be located."}
         </p>
         <Link
           href="/archive"
-          className="inline-flex items-center gap-2 rounded-xl bg-[#d4af37] px-5 py-2.5 text-sm font-semibold text-[#090c12] hover:bg-[#e1be4f] transition-colors"
+          className="sts-btn-primary inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-sm font-bold"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Archive</span>
@@ -81,7 +84,7 @@ export default function PlayArchivePackPage() {
       <div>
         <Link
           href="/archive"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-[#d4af37] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#96a3a8] hover:text-[#ecc463] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Archive</span>

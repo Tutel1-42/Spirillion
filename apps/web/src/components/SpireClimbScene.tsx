@@ -271,12 +271,27 @@ export function SpireClimbScene({
                 opacity="0.45"
               />
 
-              {/* Tall, slender, narrow twisted Spire monolith */}
+              {/* Tall, slender, hand-inked faceted Spire monolith */}
               <path
-                d="M97 338 L99 262 L98 205 L100 142 L101 80 L103 26 L110 22 L117 26 L119 80 L120 142 L122 205 L121 262 L123 338 Z"
+                d="M95 338 L98 262 L96 205 L99 142 L100 80 L103 26 L110 20 L117 26 L120 80 L121 142 L124 205 L122 262 L125 338 Z"
                 fill="url(#bgNarrowSpireShaft)"
-                stroke="url(#bgNarrowSpireRim)"
-                strokeWidth="1.2"
+                stroke="#05070a"
+                strokeWidth="3.2"
+              />
+              {/* Crisp ember-left & spectral-cyan-right StS2 rim-lighting */}
+              <path
+                d="M97 336 L99 262 L98 205 L100 142 L101 80 L104 27 L110 22"
+                fill="none"
+                stroke="#ef4444"
+                strokeOpacity="0.65"
+                strokeWidth="1.4"
+              />
+              <path
+                d="M123 336 L121 262 L122 205 L120 142 L119 80 L116 27 L110 22"
+                fill="none"
+                stroke="#38bdf8"
+                strokeOpacity="0.6"
+                strokeWidth="1.4"
               />
 
               {/* Subtle coiled / twisted diagonal stone bands wrapping up the narrow shaft */}
@@ -301,15 +316,15 @@ export function SpireClimbScene({
                 />
               ))}
 
-              {/* Base citadel / coastal city domes, flanking towers & hanging bridges */}
-              <g fill="#121420" stroke="#334155" strokeOpacity="0.3" strokeWidth="0.8">
+              {/* Base citadel / angular dark-fantasy battlements & hanging bridges */}
+              <g fill="#0b0e14" stroke="#05070a" strokeWidth="1.8">
                 <rect x="74" y="302" width="7" height="38" />
                 <polygon points="73,302 77.5,291 82,302" />
-                <path d="M81 312 Q90 318 98 313" fill="none" stroke="#475569" strokeWidth="1" />
+                <path d="M81 312 Q90 318 98 313" fill="none" stroke="#38bdf8" strokeOpacity="0.35" strokeWidth="1.1" />
 
                 <rect x="139" y="306" width="7" height="34" />
                 <polygon points="138,306 142.5,296 147,306" />
-                <path d="M122 316 Q131 321 139 316" fill="none" stroke="#475569" strokeWidth="1" />
+                <path d="M122 316 Q131 321 139 316" fill="none" stroke="#ef4444" strokeOpacity="0.35" strokeWidth="1.1" />
 
                 <path d="M46 342 L46 328 Q56 314 66 328 L66 342 Z" />
                 <path d="M62 342 L62 322 L76 322 L76 342 Z" />
@@ -497,7 +512,7 @@ export function SpireClimbScene({
                         duration: calloutDuration,
                         times: [0, 0.1, 0.82, 1],
                       }}
-                      className={`pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#d4af37]/55 bg-[#090c12]/92 px-3 py-1 font-mono-tabular text-xs font-extrabold shadow-xl ${accent.badgeText}`}
+                      className={`pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-[#c89b3c]/75 bg-[#080b10]/95 px-3 py-1 font-mono-tabular text-xs font-extrabold shadow-[0_0_0_1.5px_#05070a,0_6px_16px_rgba(0,0,0,0.85)] ${accent.badgeText}`}
                     >
                       +{latestRound.pointsAwarded.toLocaleString()} pts
                     </motion.div>
@@ -561,7 +576,7 @@ export function SpireClimbScene({
       data-testid="spire-climb-scene"
       data-stage={stage.id}
       aria-label={`Spire ascent progress: ${stage.displayName}, Floor ${floorNumber} of 50, ${totalScore.toLocaleString()} points`}
-      className={`spire-panel relative overflow-hidden rounded-2xl flex flex-col justify-between select-none ${
+      className={`spire-panel relative overflow-hidden rounded-lg flex flex-col justify-between select-none ${
         isSummary
           ? "h-[192px] sm:h-[212px] w-full max-w-md mx-auto mt-5"
           : "h-[168px] sm:h-[188px] lg:h-full lg:min-h-[400px] w-full"
@@ -693,12 +708,26 @@ export function SpireClimbScene({
             opacity="0.45"
           />
 
-          {/* Tall, slender, narrow twisted Spire monolith */}
+          {/* Tall, slender, hand-inked faceted Spire monolith */}
           <path
-            d="M97 338 L99 262 L98 205 L100 142 L101 80 L103 26 L110 22 L117 26 L119 80 L120 142 L122 205 L121 262 L123 338 Z"
+            d="M95 338 L98 262 L96 205 L99 142 L100 80 L103 26 L110 20 L117 26 L120 80 L121 142 L124 205 L122 262 L125 338 Z"
             fill="url(#narrowSpireShaft)"
-            stroke="url(#narrowSpireRim)"
-            strokeWidth="1.2"
+            stroke="#05070a"
+            strokeWidth="3.2"
+          />
+          <path
+            d="M97 336 L99 262 L98 205 L100 142 L101 80 L104 27 L110 22"
+            fill="none"
+            stroke="#ef4444"
+            strokeOpacity="0.65"
+            strokeWidth="1.4"
+          />
+          <path
+            d="M123 336 L121 262 L122 205 L120 142 L119 80 L116 27 L110 22"
+            fill="none"
+            stroke="#38bdf8"
+            strokeOpacity="0.6"
+            strokeWidth="1.4"
           />
 
           {/* Subtle coiled / twisted diagonal stone bands wrapping up the narrow shaft */}

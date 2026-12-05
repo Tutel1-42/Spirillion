@@ -14,7 +14,6 @@ import {
   ArrowRight,
   Calendar,
   CornerDownLeft,
-  Lock,
   Play,
   SkipForward,
   Sparkles,
@@ -49,7 +48,9 @@ import { CountdownTimer } from "./CountdownTimer";
 import { RevealPanel } from "./RevealPanel";
 import { RoundProgressTrack } from "./RoundProgressTrack";
 import { SpireClimbScene } from "./SpireClimbScene";
+import { SpireFaq } from "./SpireFaq";
 import { SpireStageBackdrop } from "./SpireStageBackdrop";
+import { StsPanelCorners } from "./StsFrameDecor";
 import { CATEGORY_META, RARITY_STYLES } from "./rarity-ui";
 import {
   computeClimbDurationSec,
@@ -541,9 +542,10 @@ export function GameBoard({
   if (session?.status === "completed" && !isClimbing) {
     if (loadingReveal && !reveal) {
       return (
-        <div className="spire-panel rounded-2xl p-8 text-center space-y-3">
-          <div className="inline-block h-8 w-8 rounded-full border-2 border-[#d4af37] border-t-transparent animate-spin" />
-          <p className="text-sm text-slate-300">
+        <div className="spire-panel rounded-lg p-8 text-center space-y-3">
+          <StsPanelCorners />
+          <div className="inline-block h-8 w-8 rounded-full border-2 border-[#ecc463] border-t-transparent animate-spin" />
+          <p className="text-sm text-[#c7bca6]">
             Calculating Spire percentiles and deep-cut stats...
           </p>
         </div>
@@ -561,14 +563,15 @@ export function GameBoard({
     }
 
     return (
-      <div className="spire-panel rounded-2xl p-6 text-center space-y-4">
+      <div className="spire-panel rounded-lg p-6 text-center space-y-4">
+        <StsPanelCorners accent="crimson" />
         <p className="text-red-300 text-sm">
           {errorBanner ?? "Unable to load reveal summary."}
         </p>
         <button
           type="button"
           onClick={() => setSession({ ...session })}
-          className="rounded-lg bg-[#d4af37] px-4 py-2 text-sm font-semibold text-[#090c12] cursor-pointer"
+          className="sts-btn-primary rounded-md px-4 py-2 text-sm font-bold cursor-pointer"
         >
           Retry Reveal
         </button>
@@ -595,102 +598,72 @@ export function GameBoard({
           transition={{ duration: 0.25 }}
           className="relative z-10 space-y-6"
         >
-        <section className="spire-panel rounded-2xl p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 px-3 py-1 text-xs font-semibold text-[#d4af37]">
-                <Calendar className="w-3.5 h-3.5" />
-                <span>
-                  {mode === "daily" ? "Daily Spire Challenge" : "Archive Practice Pack"}
+        <section className="spire-panel rounded-lg p-6 sm:p-8">
+          <StsPanelCorners />
+          <div className="relative z-20">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="sts-badge inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-semibold text-[#ecc463]">
+                  <Calendar className="w-3.5 h-3.5" />
+                  <span>
+                    {mode === "daily" ? "Daily Spire Challenge" : "Archive Practice Pack"}
+                  </span>
                 </span>
-              </span>
-              <span className="inline-flex items-center rounded-full border border-purple-400/35 bg-purple-500/10 px-2.5 py-1 text-xs font-medium text-purple-200">
-                Beta {initialPuzzle.patchVersion || CATALOG_PATCH_VERSION}
-              </span>
-            </div>
-
-            {initialPuzzle.scheduledDate && (
-              <span className="font-mono-tabular text-xs text-slate-400">
-                {initialPuzzle.scheduledDate}
-              </span>
-            )}
-          </div>
-
-          <h1 className="font-display text-2xl sm:text-4xl font-bold text-[#f3ede0] tracking-wide">
-            {initialPuzzle.title}
-          </h1>
-          <p className="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl">
-            {initialPuzzle.description}
-          </p>
-
-          {errorBanner && (
-            <div className="mt-4 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
-              {errorBanner}
-            </div>
-          )}
-
-          <div className="mt-5 space-y-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Choose Your Climber
-            </span>
-            <CharacterPicker value={characterId} onChange={setCharacterId} />
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              data-testid="start-run-btn"
-              disabled={isStarting}
-              onClick={handleStartRun}
-              className="inline-flex items-center gap-2.5 rounded-xl bg-[#d4af37] px-6 py-3 text-sm sm:text-base font-bold text-[#090c12] hover:bg-[#e1be4f] disabled:opacity-60 transition-all cursor-pointer spire-gold-glow"
-            >
-              <Play className="w-4 h-4 fill-current" />
-              <span>
-                {isStarting ? "Entering the Spire..." : "Start 7-Round Run"}
-              </span>
-            </button>
-            <span className="text-xs sm:text-sm text-slate-400">
-              30 seconds per round • Rarer picks earn up to 1,500 pts
-            </span>
-          </div>
-        </section>
-
-        <section
-          data-testid="sealed-rounds-briefing"
-          className="spire-panel-subtle rounded-2xl p-5 sm:p-6 space-y-4"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-[#d4af37]">
-                7 Sealed Rounds
-              </h2>
-              <p className="mt-1 text-xs sm:text-sm text-slate-400">
-                Prompts stay hidden until each 30-second floor begins — quick
-                thinking is part of the climb.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-7 gap-2">
-            {Array.from({ length: ROUNDS_PER_RUN }, (_, index) => (
-              <div
-                key={index}
-                className="rounded-xl border border-slate-800/90 bg-[#0b1019]/85 py-3 px-1 flex flex-col items-center justify-center gap-1.5 text-slate-400"
-              >
-                <Lock className="w-3.5 h-3.5 text-[#c8a252]/70" />
-                <span className="font-mono-tabular text-[11px] font-semibold text-slate-300">
-                  {index + 1}
+                <span className="inline-flex items-center rounded-md border border-purple-400/45 bg-[#1b1228]/90 px-2.5 py-1 text-xs font-medium text-purple-200 shadow-[0_0_0_1.5px_#05070a]">
+                  Beta {initialPuzzle.patchVersion || CATALOG_PATCH_VERSION}
                 </span>
               </div>
-            ))}
-          </div>
 
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-800/70 pt-3 text-xs text-slate-400">
-            <span>• 30s quick-think timer per floor</span>
-            <span>• No duplicate answers across rounds</span>
-            <span>• Earn up to 10,500 pts to reach the Summit</span>
+              {initialPuzzle.scheduledDate && (
+                <span className="font-mono-tabular text-xs text-[#96a3a8]">
+                  {initialPuzzle.scheduledDate}
+                </span>
+              )}
+            </div>
+
+            <h1 className="font-display sts-text-emboss text-2xl sm:text-4xl font-bold text-[#f2e7cf] tracking-wide">
+              {initialPuzzle.title}
+            </h1>
+            <p className="mt-2 text-sm sm:text-base text-[#c7bca6] max-w-2xl">
+              {initialPuzzle.description}
+            </p>
+
+            {errorBanner && (
+              <div className="mt-4 rounded-md border border-red-500/50 bg-[#240d10]/90 px-4 py-3 text-sm text-red-200 shadow-[0_0_0_1.5px_#05070a]">
+                {errorBanner}
+              </div>
+            )}
+
+            <div className="sts-divider my-5" />
+
+            <div className="space-y-2.5">
+              <span className="font-display text-xs font-semibold uppercase tracking-widest text-[#c89b3c]">
+                Choose Your Climber
+              </span>
+              <CharacterPicker value={characterId} onChange={setCharacterId} />
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                data-testid="start-run-btn"
+                disabled={isStarting}
+                onClick={handleStartRun}
+                className="sts-btn-primary inline-flex items-center gap-2.5 rounded-md px-6 py-3 text-sm sm:text-base font-bold disabled:opacity-60 cursor-pointer"
+              >
+                <Play className="w-4 h-4 fill-current" />
+                <span>
+                  {isStarting ? "Entering the Spire..." : "Start 7-Round Run"}
+                </span>
+              </button>
+              <span className="text-xs sm:text-sm text-[#96a3a8]">
+                30 seconds per round • Rarer picks earn up to 1,500 pts
+              </span>
+            </div>
           </div>
         </section>
+
+        {mode === "daily" && <SpireFaq />}
       </motion.div>
       </>
     );
@@ -732,79 +705,68 @@ export function GameBoard({
         characterId={characterId}
       />
       <div className="relative z-10 max-w-2xl mx-auto min-h-[calc(100vh-11rem)] flex flex-col justify-between gap-5">
-        {/* Progress Track & Score / Timer Header */}
+        {/* Progress Track & Score / Biome HUD Header */}
         <div
-          className={`spire-panel-subtle backdrop-blur-md rounded-2xl p-4 sm:p-5 space-y-4 transition-opacity duration-500 ${
+          className={`spire-panel-subtle backdrop-blur-md rounded-lg p-3.5 sm:p-4 space-y-3.5 transition-opacity duration-500 ${
             isClimbing ? "opacity-75" : "opacity-100"
           }`}
         >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 flex-wrap">
-              <div className="relative">
-                <motion.div
-                  key={`score-pill-${session.totalScore}`}
-                  initial={session.totalScore > 0 ? { scale: 1.08 } : false}
-                  animate={{ scale: 1 }}
-                  transition={{ type: "spring", stiffness: 280, damping: 18 }}
-                  className="rounded-xl border border-[#d4af37]/30 bg-[#0b1019] px-3 py-1.5 flex items-center gap-2"
-                >
-                  <Trophy className="w-4 h-4 text-[#d4af37]" />
-                  <span className="text-xs text-slate-400">Score</span>
-                  <span
-                    data-testid="live-total-score"
-                    className="font-mono-tabular text-base font-bold text-[#f3ede0]"
-                  >
-                    {session.totalScore.toLocaleString()}
-                  </span>
-                </motion.div>
-
-                <AnimatePresence>
-                  {pointsPop && (
-                    <motion.span
-                      key={pointsPop.key}
-                      aria-hidden="true"
-                      initial={{ opacity: 0, y: 4, scale: 0.85 }}
-                      animate={{ opacity: [0, 1, 1, 0], y: -20, scale: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 1.25, times: [0, 0.15, 0.7, 1] }}
-                      className={`pointer-events-none absolute -top-2 right-1 font-mono-tabular text-xs font-extrabold ${
-                        RARITY_STYLES[pointsPop.rarityTier].textClass
-                      }`}
-                    >
-                      +{pointsPop.points.toLocaleString()}
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              <span className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/70 bg-[#0b1019]/80 px-2.5 py-1.5 text-xs text-slate-300">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="relative">
+              <motion.div
+                key={`score-pill-${session.totalScore}`}
+                initial={session.totalScore > 0 ? { scale: 1.08 } : false}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 280, damping: 18 }}
+                className="sts-badge rounded-md px-3 py-1.5 flex items-center gap-2"
+              >
+                <Trophy className="w-4 h-4 text-[#ecc463]" />
+                <span className="text-xs uppercase tracking-wider text-[#96a3a8]">
+                  Score
+                </span>
                 <span
-                  className="h-2 w-2 rounded-full shrink-0"
-                  style={{
-                    backgroundColor: currentStage.accentHex,
-                    boxShadow: `0 0 8px ${currentStage.accentHex}`,
-                  }}
-                />
-                <span className="font-display font-semibold text-[#f3ede0]">
-                  {currentStage.displayName}
+                  data-testid="live-total-score"
+                  className="font-mono-tabular text-base font-bold text-[#f2e7cf]"
+                >
+                  {session.totalScore.toLocaleString()}
                 </span>
-                <span className="text-slate-500">•</span>
-                <span className="font-mono-tabular font-semibold text-[#d4af37]">
-                  Floor {currentFloor} / 50
-                </span>
-              </span>
+              </motion.div>
+
+              <AnimatePresence>
+                {pointsPop && (
+                  <motion.span
+                    key={pointsPop.key}
+                    aria-hidden="true"
+                    initial={{ opacity: 0, y: 4, scale: 0.85 }}
+                    animate={{ opacity: [0, 1, 1, 0], y: -20, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 1.25, times: [0, 0.15, 0.7, 1] }}
+                    className={`pointer-events-none absolute -top-2 right-1 font-mono-tabular text-xs font-extrabold ${
+                      RARITY_STYLES[pointsPop.rarityTier].textClass
+                    }`}
+                  >
+                    +{pointsPop.points.toLocaleString()}
+                  </motion.span>
+                )}
+              </AnimatePresence>
             </div>
 
-            <CountdownTimer
-              expiresAt={session.currentRoundExpiresAt}
-              serverNow={session.serverNow}
-              isActive={
-                session.status === "active" &&
-                session.currentRoundStatus === "active"
-              }
-              roundKey={`${session.sessionId}-${session.currentRoundIndex}`}
-              onExpire={() => void handleTimeoutOrSkip(false)}
-            />
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-[#2a363e] bg-[#0b0f15]/90 px-2.5 py-1.5 text-xs text-[#c7bca6] shadow-[0_0_0_1.5px_#05070a,inset_0_1px_0_rgba(56,189,248,0.12)]">
+              <span
+                className="h-2 w-2 rounded-full shrink-0"
+                style={{
+                  backgroundColor: currentStage.accentHex,
+                  boxShadow: `0 0 8px ${currentStage.accentHex}`,
+                }}
+              />
+              <span className="font-display font-semibold text-[#f2e7cf]">
+                {currentStage.displayName}
+              </span>
+              <span className="text-[#5d6c73]">•</span>
+              <span className="font-mono-tabular font-bold text-[#ecc463]">
+                Floor {currentFloor} / 50
+              </span>
+            </span>
           </div>
 
           <RoundProgressTrack
@@ -816,12 +778,12 @@ export function GameBoard({
         </div>
 
         {errorBanner && (
-          <div className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+          <div className="rounded-md border border-red-500/50 bg-[#240d10]/90 px-4 py-3 text-sm text-red-200 shadow-[0_0_0_1.5px_#05070a]">
             {errorBanner}
           </div>
         )}
 
-        {/* Main Prompt Card (hidden during valid climb & round reveal so Spire takes focus) */}
+        {/* Main Prompt Card with Integrated Countdown Timer */}
         <AnimatePresence mode="wait">
           {!isRevealed && session.status === "active" ? (
             <motion.section
@@ -831,152 +793,164 @@ export function GameBoard({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12, scale: 0.97 }}
               transition={{ duration: 0.24, ease: "easeOut" }}
-              className="spire-panel backdrop-blur-md rounded-2xl p-6 sm:p-8 my-auto"
+              className="spire-panel backdrop-blur-md rounded-lg p-5 sm:p-8 my-auto"
             >
-              <div className="flex items-center justify-between gap-2 mb-4">
-                <span
-                  data-testid="round-indicator"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#d4af37]/35 bg-[#d4af37]/10 px-3 py-1 text-xs font-semibold text-[#d4af37]"
+              <StsPanelCorners />
+              <div className="relative z-20">
+                <CountdownTimer
+                  expiresAt={session.currentRoundExpiresAt}
+                  serverNow={session.serverNow}
+                  isActive={
+                    session.status === "active" &&
+                    session.currentRoundStatus === "active"
+                  }
+                  roundKey={`${session.sessionId}-${session.currentRoundIndex}`}
+                  onExpire={() => void handleTimeoutOrSkip(false)}
+                  headerLeft={
+                    <span
+                      data-testid="round-indicator"
+                      className="sts-badge inline-flex items-center gap-2 rounded-md px-3 py-1 text-xs font-semibold text-[#ecc463]"
+                    >
+                      <CategoryIcon className="w-3.5 h-3.5" />
+                      <span>
+                        Round {session.currentRoundIndex + 1} / {ROUNDS_PER_RUN}
+                      </span>
+                      <span className="text-[#8f6b24]">•</span>
+                      <span>{catMeta.label}</span>
+                    </span>
+                  }
+                />
+
+                <div className="sts-divider my-4" />
+
+                <h1
+                  data-testid="prompt-title"
+                  className="font-display sts-text-emboss text-2xl sm:text-3xl font-bold text-[#f2e7cf]"
                 >
-                  <CategoryIcon className="w-3.5 h-3.5" />
-                  <span>
-                    Round {session.currentRoundIndex + 1} / {ROUNDS_PER_RUN}
-                  </span>
-                  <span className="text-[#c8a252]/70">•</span>
-                  <span>{catMeta.label}</span>
-                </span>
-              </div>
+                  {currentPrompt.title}
+                </h1>
 
-              <h1
-                data-testid="prompt-title"
-                className="font-display text-2xl sm:text-3xl font-bold text-[#f3ede0]"
-              >
-                {currentPrompt.title}
-              </h1>
-              <p className="mt-1.5 text-sm sm:text-base text-slate-300">
-                {currentPrompt.subtitle}
-              </p>
-
-              <form onSubmit={handleGuessSubmit} className="mt-6 space-y-4">
-                <div
-                  key={shakeCount}
-                  className={shakeCount > 0 ? "animate-shake" : ""}
-                >
-                  <label htmlFor="spire-guess-input" className="sr-only">
-                    Your Slay the Spire 2 guess
-                  </label>
-                  <input
-                    ref={inputRef}
-                    id="spire-guess-input"
-                    data-testid="guess-input"
-                    type="text"
-                    autoComplete="off"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    placeholder="Type an exact or close Slay the Spire 2 name..."
-                    value={guessInput}
-                    onChange={(e) => {
-                      setGuessInput(e.target.value);
-                      if (suggestion) {
-                        setSuggestion(null);
-                      }
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === "Escape" && suggestion) {
-                        e.preventDefault();
-                        setSuggestion(null);
-                      }
-                    }}
-                    readOnly={isSubmitting}
-                    aria-busy={isSubmitting}
-                    className="w-full rounded-xl border border-[#c8a252]/35 bg-[#090c12]/90 px-4 py-3.5 text-base text-[#f3ede0] placeholder:text-slate-500 focus:border-[#d4af37] focus:outline-none focus:ring-2 focus:ring-[#d4af37]/25 read-only:opacity-75 transition-all"
-                  />
-                </div>
-
-                {suggestion && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.16 }}
-                    data-testid="guess-suggestion"
-                    role="status"
-                    className="rounded-xl border border-[#d4af37]/50 bg-[#d4af37]/10 px-4 py-3 text-sm text-[#f3ede0] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+                <form onSubmit={handleGuessSubmit} className="mt-5 space-y-4">
+                  <div
+                    key={shakeCount}
+                    className={shakeCount > 0 ? "animate-shake" : ""}
                   >
-                    <div className="flex items-start gap-2.5 min-w-0">
-                      <Wand2 className="w-4 h-4 text-[#d4af37] shrink-0 mt-0.5" />
-                      <div className="min-w-0">
-                        <div>
-                          Did you mean{" "}
-                          <strong className="text-[#d4af37]">
-                            {suggestion.suggestedAnswer}
-                          </strong>
-                          ?
+                    <label htmlFor="spire-guess-input" className="sr-only">
+                      Your Slay the Spire 2 guess
+                    </label>
+                    <input
+                      ref={inputRef}
+                      id="spire-guess-input"
+                      data-testid="guess-input"
+                      type="text"
+                      autoComplete="off"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      placeholder="Type an exact or close Slay the Spire 2 name..."
+                      value={guessInput}
+                      onChange={(e) => {
+                        setGuessInput(e.target.value);
+                        if (suggestion) {
+                          setSuggestion(null);
+                        }
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Escape" && suggestion) {
+                          e.preventDefault();
+                          setSuggestion(null);
+                        }
+                      }}
+                      readOnly={isSubmitting}
+                      aria-busy={isSubmitting}
+                      className="sts-input w-full rounded-md px-4 py-3.5 text-base placeholder:text-[#68767d] read-only:opacity-75"
+                    />
+                  </div>
+
+                  {suggestion && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.16 }}
+                      data-testid="guess-suggestion"
+                      role="status"
+                      className="rounded-md border border-[#c89b3c]/60 bg-[#1c160b]/95 px-4 py-3 text-sm text-[#f2e7cf] shadow-[0_0_0_1.5px_#05070a,inset_0_1px_0_rgba(236,196,99,0.25)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+                    >
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        <Wand2 className="w-4 h-4 text-[#ecc463] shrink-0 mt-0.5" />
+                        <div className="min-w-0">
+                          <div>
+                            Did you mean{" "}
+                            <strong className="text-[#ecc463]">
+                              {suggestion.suggestedAnswer}
+                            </strong>
+                            ?
+                          </div>
+                          <p className="text-xs text-[#c7bca6] mt-0.5">
+                            Press Enter to apply, or keep typing to edit.
+                          </p>
                         </div>
-                        <p className="text-xs text-slate-300/90 mt-0.5">
-                          Press Enter to apply, or keep typing to edit.
-                        </p>
                       </div>
+                      <button
+                        type="button"
+                        data-testid="accept-suggestion-btn"
+                        onClick={applySuggestion}
+                        className="sts-btn-iron inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold text-[#ecc463] cursor-pointer shrink-0"
+                      >
+                        <span>Use &ldquo;{suggestion.suggestedAnswer}&rdquo;</span>
+                        <CornerDownLeft className="w-3.5 h-3.5" />
+                      </button>
+                    </motion.div>
+                  )}
+
+                  {feedback && (
+                    <div
+                      data-testid="guess-feedback"
+                      role="status"
+                      className={`rounded-md border px-4 py-2.5 text-sm shadow-[0_0_0_1.5px_#05070a] flex items-center gap-2.5 ${
+                        feedback.outcome === "duplicate" ||
+                        feedback.outcome === "ambiguous"
+                          ? "border-amber-500/55 bg-[#21170a]/95 text-amber-200"
+                          : "border-red-500/55 bg-[#240d10]/95 text-rose-200"
+                      }`}
+                    >
+                      <AlertTriangle className="w-4 h-4 shrink-0" />
+                      <span>{feedback.message}</span>
                     </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <button
+                      type="submit"
+                      data-testid="submit-guess-btn"
+                      disabled={isSubmitting}
+                      className="sts-btn-primary inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-bold disabled:opacity-60 cursor-pointer"
+                    >
+                      {isSuggestionReady ? (
+                        <>
+                          <CornerDownLeft className="w-4 h-4" />
+                          <span>Use Suggestion</span>
+                        </>
+                      ) : (
+                        <>
+                          <Sparkles className="w-4 h-4" />
+                          <span>{isSubmitting ? "Checking..." : "Submit"}</span>
+                        </>
+                      )}
+                    </button>
+
                     <button
                       type="button"
-                      data-testid="accept-suggestion-btn"
-                      onClick={applySuggestion}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#d4af37]/60 bg-[#090c12]/80 px-3 py-1.5 text-xs font-semibold text-[#d4af37] hover:bg-[#d4af37] hover:text-[#090c12] transition-colors cursor-pointer shrink-0"
+                      data-testid="skip-round-btn"
+                      disabled={isSubmitting}
+                      onClick={() => void handleTimeoutOrSkip(true)}
+                      className="sts-btn-crimson inline-flex items-center gap-1.5 rounded-md px-4 py-3 text-sm font-medium disabled:opacity-60 cursor-pointer"
                     >
-                      <span>Use &ldquo;{suggestion.suggestedAnswer}&rdquo;</span>
-                      <CornerDownLeft className="w-3.5 h-3.5" />
+                      <SkipForward className="w-4 h-4" />
+                      <span>Skip (0 pts)</span>
                     </button>
-                  </motion.div>
-                )}
-
-                {feedback && (
-                  <div
-                    data-testid="guess-feedback"
-                    role="status"
-                    className={`rounded-xl border px-4 py-2.5 text-sm flex items-center gap-2.5 ${
-                      feedback.outcome === "duplicate" ||
-                      feedback.outcome === "ambiguous"
-                        ? "border-amber-500/45 bg-amber-500/10 text-amber-200"
-                        : "border-rose-500/45 bg-rose-500/10 text-rose-200"
-                    }`}
-                  >
-                    <AlertTriangle className="w-4 h-4 shrink-0" />
-                    <span>{feedback.message}</span>
                   </div>
-                )}
-
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <button
-                    type="submit"
-                    data-testid="submit-guess-btn"
-                    disabled={isSubmitting}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#d4af37] px-6 py-3 text-sm font-bold text-[#090c12] hover:bg-[#e1be4f] disabled:opacity-60 transition-colors cursor-pointer spire-gold-glow"
-                  >
-                    {isSuggestionReady ? (
-                      <>
-                        <CornerDownLeft className="w-4 h-4" />
-                        <span>Use Suggestion</span>
-                      </>
-                    ) : (
-                      <>
-                        <Sparkles className="w-4 h-4" />
-                        <span>{isSubmitting ? "Checking..." : "Submit"}</span>
-                      </>
-                    )}
-                  </button>
-
-                  <button
-                    type="button"
-                    data-testid="skip-round-btn"
-                    disabled={isSubmitting}
-                    onClick={() => void handleTimeoutOrSkip(true)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#111723] px-4 py-3 text-sm font-medium text-slate-300 hover:border-red-500/50 hover:text-red-300 disabled:opacity-60 transition-colors cursor-pointer"
-                  >
-                    <SkipForward className="w-4 h-4" />
-                    <span>Skip (0 pts)</span>
-                  </button>
-                </div>
-              </form>
+                </form>
+              </div>
             </motion.section>
           ) : isClimbing && latestRevealedRound ? (
             <motion.div
@@ -986,13 +960,13 @@ export function GameBoard({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.25 }}
-              className={`mt-auto rounded-2xl border backdrop-blur-md bg-[#090c12]/80 px-4 py-3 sm:px-5 sm:py-3.5 flex flex-wrap items-center justify-between gap-3 ${
+              className={`spire-panel-subtle mt-auto rounded-lg backdrop-blur-md px-4 py-3 sm:px-5 sm:py-3.5 flex flex-wrap items-center justify-between gap-3 ${
                 RARITY_STYLES[latestRevealedRound.rarityTier].borderClass
               }`}
             >
               <div className="flex items-center gap-2.5 flex-wrap min-w-0">
                 <span
-                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+                  className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 text-xs font-semibold ${
                     RARITY_STYLES[latestRevealedRound.rarityTier].badgeClass
                   }`}
                 >
@@ -1003,23 +977,23 @@ export function GameBoard({
                     {RARITY_STYLES[latestRevealedRound.rarityTier].label}
                   </span>
                 </span>
-                <span className="font-display text-base sm:text-lg font-bold text-[#f3ede0] truncate">
+                <span className="font-display sts-text-emboss text-base sm:text-lg font-bold text-[#f2e7cf] truncate">
                   {latestRevealedRound.entityName}
                 </span>
-                <span className="font-mono-tabular text-sm sm:text-base font-extrabold text-[#d4af37]">
+                <span className="font-mono-tabular text-sm sm:text-base font-extrabold text-[#ecc463]">
                   +{latestRevealedRound.pointsAwarded.toLocaleString()} pts
                 </span>
               </div>
 
               <div className="flex items-center gap-3 ml-auto">
-                <span className="text-xs text-slate-300 font-mono-tabular">
+                <span className="text-xs text-[#c7bca6] font-mono-tabular">
                   Climbing to Floor {currentFloor}...
                 </span>
                 <button
                   type="button"
                   data-testid="skip-climb-btn"
                   onClick={finishClimbNow}
-                  className="rounded-lg border border-slate-700/80 bg-[#111723]/90 px-2.5 py-1 text-xs font-medium text-slate-300 hover:border-[#d4af37]/50 hover:text-[#f3ede0] transition-colors cursor-pointer"
+                  className="sts-btn-iron rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer"
                 >
                   Skip
                 </button>
@@ -1035,27 +1009,32 @@ export function GameBoard({
                 exit={{ opacity: 0, y: 10 }}
                 transition={{ duration: 0.24, ease: "easeOut" }}
                 data-testid="round-revealed-panel"
-                className={`relative overflow-hidden mt-auto rounded-2xl border backdrop-blur-md bg-[#0b1019]/90 p-5 sm:p-6 space-y-4 ${
+                className={`spire-panel relative overflow-hidden mt-auto rounded-lg backdrop-blur-md p-5 sm:p-6 space-y-4 ${
                   RARITY_STYLES[latestRevealedRound.rarityTier].borderClass
                 }`}
               >
+                <StsPanelCorners
+                  accent={
+                    latestRevealedRound.status === "locked" ? "gold" : "crimson"
+                  }
+                />
                 {latestRevealedRound.status === "locked" && (
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-[#d4af37]/20 to-transparent animate-spire-shimmer"
+                    className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-[#ecc463]/20 to-transparent animate-spire-shimmer"
                   />
                 )}
 
-                <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="relative z-20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <span className="text-xs uppercase tracking-wider text-slate-400">
+                    <span className="text-xs uppercase tracking-widest text-[#96a3a8]">
                       {latestRevealedRound.status === "locked"
                         ? "Locked Answer"
                         : "Round Missed"}
                     </span>
                     <h2
                       data-testid="revealed-entity-name"
-                      className="font-display text-2xl font-bold text-[#f3ede0] mt-0.5"
+                      className="font-display sts-text-emboss text-2xl font-bold text-[#f2e7cf] mt-0.5"
                     >
                       {latestRevealedRound.entityName ?? "Missed (0 pts)"}
                     </h2>
@@ -1075,7 +1054,7 @@ export function GameBoard({
                         damping: 18,
                       }}
                       data-testid="revealed-rarity-badge"
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${
+                      className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1 text-xs font-semibold ${
                         RARITY_STYLES[latestRevealedRound.rarityTier].badgeClass
                       }`}
                     >
@@ -1100,23 +1079,23 @@ export function GameBoard({
                         delay: 0.05,
                       }}
                       data-testid="revealed-points"
-                      className="font-mono-tabular text-xl font-extrabold text-[#d4af37]"
+                      className="font-mono-tabular text-xl font-extrabold text-[#ecc463]"
                     >
                       +{latestRevealedRound.pointsAwarded.toLocaleString()} pts
                     </motion.span>
                   </div>
                 </div>
 
-                <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-4">
-                  <div className="text-xs sm:text-sm text-slate-400">
+                <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 border-t border-[#1e2a31] pt-4">
+                  <div className="text-xs sm:text-sm text-[#96a3a8]">
                     {latestRevealedRound.effectiveRate !== null ? (
                       <span>
                         Effective pick rate:{" "}
-                        <strong className="font-mono-tabular text-slate-200">
+                        <strong className="font-mono-tabular text-[#f2e7cf]">
                           {(latestRevealedRound.effectiveRate * 100).toFixed(1)}%
                         </strong>
                         {latestRevealedRound.matchType === "fuzzy" && (
-                          <span className="ml-2 text-[#d4af37]">
+                          <span className="ml-2 text-[#ecc463]">
                             (Fuzzy match)
                           </span>
                         )}
@@ -1131,7 +1110,7 @@ export function GameBoard({
                     data-testid="next-round-btn"
                     disabled={isAdvancing}
                     onClick={() => void handleNextRound()}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#d4af37] px-5 py-2.5 text-sm font-bold text-[#090c12] hover:bg-[#e1be4f] disabled:opacity-60 transition-colors cursor-pointer spire-gold-glow"
+                    className="sts-btn-primary inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-sm font-bold disabled:opacity-60 cursor-pointer"
                   >
                     <span>
                       {isAdvancing
